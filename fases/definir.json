@@ -1,0 +1,3232 @@
+{
+ "charter": {
+  "proyecto": "Metodologia DMAIC aplicada en la optimización del Sistema de Manufactura del Smart Motion Vehicle (Juguetes Con-Sentidos)",
+  "problema": "El proceso de ensamble del Smart Motion Vehicle presenta una capacidad insuficiente para cumplir con especificaciones establecidas",
+  "evidencia": [
+   "Scrap= 94.44% equivalente a 17 de 18 carros",
+   "Capacidad a Largo plazo: Pp 0.19 y Ppk -0.13 (clase 4, < 0.67)"
+  ],
+  "enfoque": [
+   "Optimización de tiempo",
+   "Satisfacción del cliente",
+   "Mejora de proceso"
+  ],
+  "ys": [
+   "Y1: Tiempo de ciclo del proceso ( LIE: 296.66 s,LSE = 540 s , Takt Time=540 s)",
+   "Y2: Nivel de defectos del proceso (PPM de ciclos >  540s) — línea base: 708997.50 PPM"
+  ],
+  "xs": [
+   "X1: Tiempo de abastecimiento / reabastecimiento de material (nominal 900 s; +217.24 s por ciclo afectado)",
+   "X2: Problemas de abastecimiento (6 de 50 ciclos = 12 %; desabasto de la parte 2 desde la Est. 1)",
+   "X3: Tiempo de espera entre estaciones (Est. 6)",
+   "X4: WIP entre estaciones (pendiente de medir en la fase Mejorar)",
+   "X5: Balanceo de cargas de trabajo (holgura en Est. 1, 2 y 4 vs. saturación en Est. 3, 5 y 6)",
+   "X6: Tiempos de inspección, empaque y transporte (Est. 6)",
+   "X7: Método de trabajo y calidad de componentes (estandarización, diferencias entre operadores, tuercas barridas, retrabajo)"
+  ],
+  "ctq_producto": "Variables de producto (CTQ): distancia recorrida 200 ± 5 cm, desviación lateral ± 5 cm, scrap ≤ 5 %",
+  "metas": [
+   "Cp y Cpk ≥ 1.33 (LSE = 720 s)",
+   "Reducir de 708997.50   PPM a 3.4 PPM (Z = 6σ)",
+   "Distancia 200 ± 5 cm; desviación lateral ± 5 cm",
+   "Scrap ≤ 5 %; productividad ≥ 5 pzas/hora"
+  ],
+  "alcance": "Inicio: Kitting / abastecimiento de material · Fin: carrito probado y empacado (Est. 6)",
+  "dentro_fuera": "Dentro: diseño de proceso y línea (Kitting + 6 estaciones), análisis estadístico y control de calidad,  logística/empaque, documentación (SOP/BOM), balanceo de línea y abastecimiento Kanban.\nFuera: fabricación de materia prima por proveedores, uso por el cliente final, automatización/motorización y expansión a otras líneas de producto.",
+  "beneficios": "Beneficios: cumplir el Takt Time de 540 s y la productividad ≥ 5 pzas/hora; recuperar en promedio 217.24 s en cada ciclo con reabastecimiento; eliminar los cuellos de botella de las Est. 3, 5 y 6 aprovechando la holgura de las Est. 1, 2 y 4 (p. ej., Est. 4: 233 s vs. 540 s); reducir esperas, WIP, retrabajo y scrap (≤ 5 %); reducir el Lead Time actual de 2,705.88 s; mayor satisfacción del cliente.\nCostos actuales: $43,166.40  MXN/semana · $1,726.66  MXN/unidad.  Costos de la mejora: bajos — contenedores y tarjetas Kanban, hojas de trabajo estandarizado, capacitación y horas-hombre del equipo; no requiere inversión en maquinaria.",
+  "hitos": [
+   [
+    "Definir:",
+    "Completado",
+    "22/10/2026"
+   ],
+   [
+    "Medir:",
+    "Completado",
+    "22/10/2026"
+   ],
+   [
+    "Analizar:",
+    "Siguiente fase"
+   ],
+   [
+    "Mejorar:",
+    "En planeación"
+   ],
+   [
+    "Controlar:",
+    "Pendiente"
+   ],
+   [
+    "Cierre:",
+    "Industrial Validation Day"
+   ]
+  ],
+  "integrantes": [
+   "Frade Caballero Jimena",
+   "Hernández Ferrer María José",
+   "Padilla Paniagua Valeria",
+   "Ruiz Ruiz Diana",
+   "Santoyo García Saúl",
+   "Vargas Canales Lizeth"
+  ],
+  "complemento": [
+   {
+    "titulo": "Datos generales",
+    "filas": [
+     [
+      "Cliente",
+      "Juguetes Con-Sentidos"
+     ],
+     [
+      "Sponsor",
+      "Dirección Operativa de Operaciones Globales"
+     ],
+     [
+      "Líder",
+      "Equipo Consultor de Ing. Industrial (Equipo 1)"
+     ],
+     [
+      "Metodología",
+      "Lean Six Sigma (DMAIC)"
+     ],
+     [
+      "Cierre",
+      "Industrial Validation Day"
+     ]
+    ],
+    "texto": ""
+   },
+   {
+    "titulo": "Caso de negocio",
+    "filas": [],
+    "texto": "Juguetes Con-Sentidos creció aceleradamente en distribución nacional e internacional, lo que expuso problemas de control de calidad y estabilidad en su producto experimental Smart Motion Vehicle (vehículo didáctico impulsado por energía potencial, sin motores ni electrónica). Las pruebas mostraron variabilidad en distancia y tiempos de recorrido, desviaciones laterales, defectos de ensamble, estaciones desbalanceadas y exceso de scrap, por lo que se contrató a un equipo de Ingeniería Industrial bajo Lean Six Sigma."
+   },
+   {
+    "titulo": "Objetivo",
+    "filas": [],
+    "texto": "Diseñar, medir, analizar, mejorar y controlar el sistema integral de manufactura del Smart Motion Vehicle mediante Lean Six Sigma (DMAIC), para reducir la variabilidad, mejorar el flujo del proceso y garantizar el cumplimiento de los requerimientos del cliente."
+   },
+   {
+    "titulo": "CTQ's del cliente",
+    "filas": [
+     [
+      "CTQ",
+      "Especificación"
+     ],
+     [
+      "Distancia recorrida",
+      "200 cm ± 5 cm"
+     ],
+     [
+      "Desviación lateral",
+      "± 5 cm"
+     ],
+     [
+      "Tiempo de recorrido",
+      "Estandarizado y repetible (t₁ = t₂ = t₃ = t₄ = t₅)"
+     ],
+     [
+      "Tiempo de ciclo",
+      "LSE = 720 s ; LIE = 278s"
+     ],
+     [
+      "Scrap máximo",
+      "≤ 5 %"
+     ],
+     [
+      "Productividad mínima",
+      "5 pzas/hora"
+     ],
+     [
+      "Capacidad del proceso",
+      "Cp y Cpk ≥ 1.33"
+     ],
+     [
+      "Seguridad estructural",
+      "Sin desprendimientos"
+     ],
+     [
+      "Empaque",
+      "Resiste caída de 1 m"
+     ]
+    ],
+    "texto": ""
+   },
+   {
+    "titulo": "Línea base",
+    "filas": [
+     [
+      "Indicador",
+      "Valor"
+     ],
+     [
+      "Lead Time total (VSM)",
+      "9.16 días"
+     ],
+     [
+      "TVA",
+      "3,060.94 s"
+     ],
+     [
+      "Cuello de botella (VSM)",
+      "Estación 5 (691.86 s)"
+     ],
+     [
+      "Capacidad por estación (LSE = 540 s)",
+      "Largo plazo: Pp 0.19 y Ppk -0.13 (clase 4, < 0.67);"
+     ],
+     [
+      "Defectos del proceso completo",
+      "708997.50 PPM largo plazo"
+     ],
+     [
+      "Paros por reabastecimiento",
+      "6 de 50 ciclos (12 %); +217.24 s en promedio por ciclo (Mann-Whitney, p < .001)"
+     ],
+     [
+      "Sistema de medición (Gage R&R)",
+      "Flexómetro: %GRR 0.79 %, nc 179 · Cámara  %GRR 0.0 %, nc · Báscula nc 17"
+     ],
+     [
+      "Costo total semanal / unitario",
+      "$43,166.40  MXN/semana · $1,726.66  MXN/unidad."
+     ]
+    ],
+    "texto": ""
+   },
+   {
+    "titulo": "Hitos DMAIC",
+    "filas": [
+     [
+      "Fase",
+      "Estado"
+     ],
+     [
+      "Definir",
+      "Completado (QFD, CTQ's, diagramas, Charter, A3, costos)"
+     ],
+     [
+      "Medir",
+      "Completado (Gage R&R, análisis de capacidad y línea base)"
+     ],
+     [
+      "Analizar",
+      "Siguiente fase (análisis de causas raíz)"
+     ],
+     [
+      "Mejorar",
+      "En planeación (Kanban / dos contenedores, rebalanceo de línea, contramedidas del A3)"
+     ],
+     [
+      "Controlar",
+      "Pendiente"
+     ],
+     [
+      "Cierre",
+      "Industrial Validation Day"
+     ]
+    ],
+    "texto": ""
+   },
+   {
+    "titulo": "Riesgos principales",
+    "filas": [
+     [
+      "Riesgo",
+      "Descripción"
+     ],
+     [
+      "Proveedores",
+      "Dependencia de 5 proveedores externos sin estandarización de recepción"
+     ],
+     [
+      "Estación 5",
+      "Sobrecargada → WIP acumulado y tiempos muertos en E6"
+     ],
+     [
+      "Estación 3",
+      "Variabilidad/desalineación → riesgo de Cpk < 1.33"
+     ],
+     [
+      "Abastecimiento",
+      "Desabasto de material (parte 2 desde E1) → paros de +217 s y ciclos fuera del takt"
+     ],
+     [
+      "Método",
+      "Falta de estandarización del método de ensamble entre operadores"
+     ]
+    ],
+    "texto": ""
+   },
+   {
+    "titulo": "Equipo y roles",
+    "filas": [
+     [
+      "Rol",
+      "Responsabilidad"
+     ],
+     [
+      "Sponsor",
+      "Autoriza, asigna recursos y da seguimiento a CTQ's"
+     ],
+     [
+      "Equipo consultor (Equipo 1)",
+      "Diseña, analiza, mejora y controla el sistema (DMAIC): Frade Caballero Jimena, Hernández Ferrer María José, Padilla Paniagua Valeria, Ruiz Ruiz Diana, Santoyo García Saúl, Vargas Canales Lizeth"
+     ],
+     [
+      "Depto. Ingeniería",
+      "SOP, BOM por estación"
+     ],
+     [
+      "Operador (E6)",
+      "Ejecutan ensamble, prueba y empaque"
+     ],
+     [
+      "Proveedores (9)",
+      "Los proveedores son: Truper, Metal Mecanica S.A, Los Mapaches S.A, Play whit tools, Papelera Mapaching S.A, Paqueteria azul S.A, Stanley S.A e Impresiones 3D S.A."
+     ]
+    ],
+    "texto": ""
+   },
+   {
+    "titulo": "Aprobación",
+    "filas": [
+     [
+      "Mejía Villaseñor J. Antonio\n_______________________\nSponsor",
+      "Ruiz Ruiz Diana\n_______________________\nLíder del Proyecto"
+     ]
+    ],
+    "texto": ""
+   }
+  ]
+ },
+ "qfd1": {
+  "comos": [
+   "Alineacion y balanceo de los ejes",
+   "Sistema de frenado",
+   "Masa total del carrito",
+   "Ajustar las piezas con precisión",
+   "Estandarizar proceso",
+   "Balanceo de linea",
+   "Control estadistico del proceso",
+   "Abastecimiento JIT",
+   "Material resistente del empaque",
+   "Diseño óptimo del empaque"
+  ],
+  "ques": [
+   {
+    "que": "Cumplimiento de una distancia recorrida en línea recta perpendicular al punto de partida de (200 cm ± 5 cm) tras salir de la rampa.",
+    "prioridad": 5.0,
+    "rel": [
+     1.0,
+     9.0,
+     3.0,
+     1.0,
+     3.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "1",
+     "2",
+     "4"
+    ]
+   },
+   {
+    "que": "Control de la trayectoria con una desviación máxima de (5 cm) respecto a la vertical.",
+    "prioridad": 4.0,
+    "rel": [
+     9.0,
+     3.0,
+     3.0,
+     1.0,
+     3.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "3",
+     "3",
+     "4"
+    ]
+   },
+   {
+    "que": "Que cumpla con el tiempo de recorrido estandarizado y repetible.",
+    "prioridad": 4.0,
+    "rel": [
+     3.0,
+     9.0,
+     3.0,
+     1.0,
+     3.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "1",
+     "1",
+     "3"
+    ]
+   },
+   {
+    "que": "Operación puramente mecánica, libre de motores eléctricos, componentes electrónicos o automatización externa.",
+    "prioridad": 2.0,
+    "rel": [
+     3.0,
+     9.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "1",
+     "1",
+     "2"
+    ]
+   },
+   {
+    "que": "Integridad estructural del vehículo durante las pruebas.",
+    "prioridad": 2.0,
+    "rel": [
+     3.0,
+     1.0,
+     3.0,
+     9.0,
+     3.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "4",
+     "3",
+     "4"
+    ]
+   },
+   {
+    "que": "Condiciones operacionales estandarizadas",
+    "prioridad": 4.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     9.0,
+     9.0,
+     3.0,
+     3.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "1",
+     "3",
+     "4"
+    ]
+   },
+   {
+    "que": "Tasa de desperdicio menor al  ≤ 5%.",
+    "prioridad": 3.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     9.0,
+     3.0,
+     3.0,
+     3.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "5",
+     "3",
+     "4"
+    ]
+   },
+   {
+    "que": "Producción de línea optimizada",
+    "prioridad": 3.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     9.0,
+     9.0,
+     9.0,
+     9.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "3",
+     "3",
+     "4"
+    ]
+   },
+   {
+    "que": "Cumplimiento de una productividad mínima de 5 pz. por hora",
+    "prioridad": 4.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     3.0,
+     9.0,
+     9.0,
+     3.0,
+     9.0,
+     1.0,
+     3.0
+    ],
+    "competidores": [
+     "5",
+     "4",
+     "3"
+    ]
+   },
+   {
+    "que": "Empaque resistente y funcional capaz de proteger el vehículo contra daños por manipulación y transporte.",
+    "prioridad": 3.0,
+    "rel": [
+     1.0,
+     1.0,
+     3.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     9.0,
+     9.0
+    ],
+    "competidores": [
+     "3",
+     "5",
+     "4"
+    ]
+   },
+   {
+    "que": "Optimización del espacio y facilitación del almacenamiento.",
+    "prioridad": 3.0,
+    "rel": [
+     1.0,
+     1.0,
+     3.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     3.0,
+     9.0
+    ],
+    "competidores": [
+     "4",
+     "5",
+     "2"
+    ]
+   }
+  ],
+  "cuantificacion": [
+   {
+    "marca": "Cuantificación de los comos Marca Propia",
+    "valores": [
+     "Alineación fija",
+     "Retención con hilo",
+     "186 +/-10g",
+     "Fija",
+     "Ensamble secuencial",
+     "Enstaciones de trabajo",
+     "Six sigma",
+     "JIT",
+     "Cartón corrugado",
+     "Caja compacta reforzada"
+    ]
+   },
+   {
+    "marca": "Mattel",
+    "valores": [
+     "Alineación fija",
+     "Sin freno",
+     "35-50 g",
+     "Remache",
+     "Producción en serie",
+     "Línea automatizada",
+     "Control dimensional",
+     "Global",
+     "Cartón y plástico",
+     "Blíster protector"
+    ]
+   },
+   {
+    "marca": "LEGO",
+    "valores": [
+     "Alineación ajustable",
+     "Fricción mecánica",
+     "150-250g",
+     "Fricción",
+     "Ensamble modular",
+     "Estaciones de ensamble",
+     "Inspección por lotes",
+     "Automatizado",
+     "Cartón corrugado",
+     "Caja con divisiones"
+    ]
+   },
+   {
+    "marca": "Thames & Kosmos",
+    "valores": [
+     "Alineación manual",
+     "Freno mecánico",
+     "400g",
+     "Tornillo",
+     "Ensamble manual",
+     "Distribución manual",
+     "Verificación manual",
+     "Integrado",
+     "Cartón convencional",
+     "Caja con protección interna"
+    ]
+   }
+  ],
+  "competidores": [
+   "Hot Wheels (Mattel )",
+   "LEGO TECHNIC (Lego )",
+   "Physics Car (Thames & Kosmos)"
+  ],
+  "indicadores": {
+   "Puntuación absoluta": [
+    62.0,
+    74.0,
+    60.0,
+    66.0,
+    82.0,
+    74.0,
+    62.0,
+    66.0,
+    58.0,
+    66.0
+   ],
+   "Coeficiente de Dificultad": [
+    3.0,
+    3.0,
+    4.0,
+    3.0,
+    1.0,
+    1.0,
+    2.0,
+    3.0,
+    3.0,
+    3.0
+   ],
+   "Puntuación total": [
+    186.0,
+    222.0,
+    240.0,
+    198.0,
+    82.0,
+    74.0,
+    124.0,
+    198.0,
+    174.0,
+    198.0
+   ],
+   "Puntuación relativa": [
+    0.10966981132075472,
+    0.13089622641509435,
+    0.14150943396226415,
+    0.11674528301886793,
+    0.04834905660377359,
+    0.04363207547169811,
+    0.07311320754716981,
+    0.11674528301886793,
+    0.10259433962264151,
+    0.11674528301886793
+   ],
+   "Priorización de los cómo´s": [
+    6.0,
+    2.0,
+    1.0,
+    3.0,
+    9.0,
+    10.0,
+    8.0,
+    4.0,
+    7.0,
+    5.0
+   ]
+  },
+  "ctqs": [
+   "Distancia recorrida de 200cm ± 5cm",
+   "Desviación máxima de la vertical de ±5cm",
+   "Tiempo de recorrido estandarizado",
+   "Scrap máximo ≤ 5%",
+   "Productividad mínima de 5 piezas/hora",
+   "Capacidad del proceso Cp y Cpk ≥1.33",
+   "6 estaciones de trabajo",
+   "Seguridad estructural sin desprendimientos",
+   "Empaque resistente y funcional"
+  ]
+ },
+ "qfd2": {
+  "comos": [
+   "Implementación de gomas a presión en los eje de los carritos",
+   "Retención con hilo de longitud exacta",
+   "Establecer peso del carrito en 186gr ± 10gr",
+   "Controlar el torque",
+   "Hojas verificación y gráficos de control P, NP, R, XR e IMR",
+   "Tiempos de ciclo",
+   "índices (Cp, Cpk >=1.33)",
+   "Sistema Kanban",
+   "Base de carton corrugado",
+   "Realizar diseño a la medida",
+   "Eliminar cuello de botella",
+   "Refuerzo de cartón base, para estabilizar el carrito"
+  ],
+  "ques": [
+   {
+    "que": "Alineacion y balanceo de los ejes (Alineacion fija)",
+    "prioridad": 6.0,
+    "rel": [
+     9.0,
+     3.0,
+     3.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "Alineació fija",
+     "Alineación ajustable",
+     "Alineación manual",
+     "Alineación fija"
+    ]
+   },
+   {
+    "que": "Sistema de frenado (retencion de hilo)",
+    "prioridad": 2.0,
+    "rel": [
+     3.0,
+     9.0,
+     3.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "Sin freno",
+     "Fricción mecánica",
+     "Freno mecánico",
+     "Retención con hilo"
+    ]
+   },
+   {
+    "que": "Masa total del carrito (186 ± 10g)",
+    "prioridad": 1.0,
+    "rel": [
+     3.0,
+     3.0,
+     9.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "competidores": [
+     "35 - 50 g",
+     "150 - 250 g",
+     "400 g",
+     "186 g +/-10g"
+    ]
+   },
+   {
+    "que": "Ajustar las piezas con precisión (Fija)",
+    "prioridad": 3.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     9.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     3.0,
+     1.0
+    ],
+    "competidores": [
+     "Remache",
+     "Fricción",
+     "Tornillo",
+     "Fija"
+    ]
+   },
+   {
+    "que": "Estandarizar proceso (ensamble secuencial)",
+    "prioridad": 9.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     9.0,
+     9.0,
+     9.0,
+     3.0,
+     1.0,
+     1.0,
+     9.0,
+     1.0
+    ],
+    "competidores": [
+     "Producción en serie",
+     "Ensamble modular",
+     "Ensamble manual",
+     "Ensamble secuencial"
+    ]
+   },
+   {
+    "que": "Balanceo de lineas (estacion de trabajo)",
+    "prioridad": 10.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     9.0,
+     9.0,
+     9.0,
+     3.0,
+     1.0,
+     1.0,
+     9.0,
+     1.0
+    ],
+    "competidores": [
+     "Línea automatizada",
+     "Estaciones de ensamble",
+     "Distribución manual",
+     "Estaciones de trabajo"
+    ]
+   },
+   {
+    "que": "Control estadistico del proceso (Six sigma)",
+    "prioridad": 8.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     9.0,
+     9.0,
+     9.0,
+     1.0,
+     1.0,
+     1.0,
+     9.0,
+     1.0
+    ],
+    "competidores": [
+     "Control dimensional",
+     "Inspección por lotes",
+     "Verificación manual",
+     "Six sigma"
+    ]
+   },
+   {
+    "que": "Abastecimiento JIT",
+    "prioridad": 4.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     3.0,
+     9.0,
+     3.0,
+     9.0,
+     1.0,
+     1.0,
+     3.0,
+     1.0
+    ],
+    "competidores": [
+     "Global",
+     "Automatizado",
+     "Integrado",
+     "JIT"
+    ]
+   },
+   {
+    "que": "Material resistente del empaque (Carton corrugado)",
+    "prioridad": 7.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     9.0,
+     3.0,
+     1.0,
+     9.0
+    ],
+    "competidores": [
+     "Cartón y plástico",
+     "Cartón corrugado",
+     "Cartón convencional",
+     "Cartón corrugado"
+    ]
+   },
+   {
+    "que": "Diseño óptimo del empaque (caja completa reforzada)",
+    "prioridad": 5.0,
+    "rel": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     3.0,
+     9.0,
+     1.0,
+     9.0
+    ],
+    "competidores": [
+     "Blíster protector",
+     "Caja con divisiones",
+     "Caja con protección interna",
+     "Caja compacta reforzada"
+    ]
+   }
+  ],
+  "cuantificacion": [
+   {
+    "marca": "Play with Tools (marca propia)",
+    "valores": [
+     "Gomas con di de 0.297cm, hechas de elastomero semi-duro",
+     "41.72 cm",
+     "186 g ± 10 g",
+     "Torquimetro",
+     "Control P y NP",
+     "Flujo continuo",
+     "≥ 1.33",
+     "Kit completo",
+     "Cartón",
+     "Refuerzo estructural",
+     "Balanceo de línea y distribución de operaciones",
+     "Refuerzo de cartón cartón corrugado kraften en la base"
+    ]
+   },
+   {
+    "marca": "Hot Wheels (Mattel )",
+    "valores": [
+     "Plástico liso",
+     "no aplica",
+     "35–50 g",
+     "Remache",
+     "Inspección visual",
+     "Automatizado",
+     "≥ 1.33",
+     "Piezas preensambladas",
+     "Cartón/Plástico",
+     "Blíster protector",
+     "Automatización y flujo continuo de producción",
+     "Base de cartón con blíster protector"
+    ]
+   },
+   {
+    "marca": "LEGO TECHNIC (Lego )",
+    "valores": [
+     "Goma blanda",
+     "no aplica",
+     "150–250 g",
+     "Fricción",
+     "Control dimensional",
+     "Ensamble modular",
+     "≥ 1.33",
+     "Kit clasificado",
+     "Cartón",
+     "Divisiones internas",
+     "Ensamble modular y estandarización de procesos",
+     "Refuerzos internos de cartón"
+    ]
+   },
+   {
+    "marca": "Physics Car (Thames & Kosmos)",
+    "valores": [
+     "Tornillo",
+     "no aplica",
+     "400 g",
+     "Tornillo",
+     "Six Sigma",
+     "Ensamble manual",
+     "No determinado",
+     "Kit de componentes",
+     "Caja básica",
+     "Protección básica",
+     "Distribución de tareas en ensamble manual",
+     "Base de cartón con soportes internos"
+    ]
+   }
+  ],
+  "competidores": [
+   "Hot Wheels (Mattel )",
+   "LEGO TECHNIC (Lego )",
+   "Physics Car (Thames & Kosmos)",
+   "Play with Tools (marca propia)"
+  ],
+  "indicadores": {
+   "Puntuación absoluta": [
+    109.0,
+    85.0,
+    79.0,
+    79.0,
+    279.0,
+    303.0,
+    279.0,
+    125.0,
+    121.0,
+    109.0,
+    285.0,
+    151.0
+   ],
+   "Coeficiente de Dificultad": [
+    4.0,
+    3.0,
+    5.0,
+    4.0,
+    2.0,
+    1.0,
+    1.0,
+    1.0,
+    4.0,
+    3.0,
+    1.0,
+    5.0
+   ],
+   "Puntuación total": [
+    436.0,
+    255.0,
+    395.0,
+    316.0,
+    558.0,
+    303.0,
+    279.0,
+    125.0,
+    484.0,
+    327.0,
+    285.0,
+    755.0
+   ],
+   "Puntuación relativa": [
+    0.09650287737937141,
+    0.05644090305444887,
+    0.08742806551571491,
+    0.06994245241257194,
+    0.12350597609561753,
+    0.06706507304116865,
+    0.061752988047808766,
+    0.027667109340416114,
+    0.10712704736609119,
+    0.07237715803452856,
+    0.06308100929614874,
+    0.16710934041611333
+   ],
+   "Priorización de los cómo´s": [
+    5.0,
+    11.0,
+    6.0,
+    7.0,
+    3.0,
+    8.0,
+    10.0,
+    12.0,
+    2.0,
+    4.0,
+    9.0,
+    1.0
+   ]
+  },
+  "specs": [
+   [
+    "Gomas a presion en los ejes de los carritos",
+    "Diametro interior de gomas de 0.297cm, diametro exterior de 1cm, material de elastomero semi-duro"
+   ],
+   [
+    "Retención con hilo de longitud exacta",
+    "Grosor:0.25–0.35 mm  Longitud:41.72cm"
+   ],
+   [
+    "Peso total del carrito",
+    "Peso en báscula de 186 gr ± 10gr"
+   ],
+   [
+    "Controlar el torque",
+    "A  traves de un torquimetro con 2 clicks o 1.5 -2.5 N·m"
+   ],
+   [
+    "Hojas de verificación y graficos de control",
+    "En las hojas de verificación se lleva el registro completo de las inspecciones, toma de tiempos, número de defectuosos, en el gráfico P se controla la proporción o porcentaje de unidades defectuosas, gráfico NP para controlar la cantidad de unidades defectuosas en muestras de tamaño constante, gráfico R para analizar la variabilidad dentro de subgrupos mediante la diferencia entre el valor máximo y mínimo, gráfico XR para controlar simultáneamente el promedio y el rango de mediciones de una característica continua, gráfico IMR para controlar mediciones individuales y la variación entre observaciones consecutivas."
+   ],
+   [
+    "Tiempos de ciclo",
+    "Cronometraje por video desde el inicio hasta el final del ciclo, expresado en segundos"
+   ],
+   [
+    "Indices",
+    "Cálculo de porcentaje de defectos, rendimiento y capacidad del proceso mediante registros de producción"
+   ],
+   [
+    "Sistema kanban",
+    "Conteo de tarjetas kanban, tiempo de reposicion, inventario de seguridad, registro de faltantes y unidades WIP"
+   ],
+   [
+    "Base de cartón corrugado",
+    "Tipo Kraften con gramaje total de 550 g/m² ± 10 %, espesor de 2.5–3.2 mm y composición 3 capas (2 liners y 1 médium corrugado)"
+   ],
+   [
+    "Realizar diseño a la medida",
+    "Medición de largo, ancho y altura mediante vernier (mm)"
+   ],
+   [
+    "Eliminar cuello de botella",
+    "Estudio de tiempos por estación, cálculo de capacidad (piezas/hora) e identificación del mayor tiempo de ciclo"
+   ],
+   [
+    "Refuerzo de cartón base para estabilizar el carrito",
+    "Prueba de estabilidad, medición de deformación vertical (mm) y prueba de carga estática"
+   ]
+  ]
+ },
+ "sipoc": [
+  {
+   "proceso": "Kitting",
+   "operador": "Operador de kitting",
+   "metodo": "BOM",
+   "actividades": [
+    "Armado de kitting estación 1",
+    "Armado de kitting estación 2",
+    "Armado de kitting estación 3",
+    "Armado de kitting estación 4",
+    "Armado de kitting estación 5",
+    "Armado de kitting estación 6"
+   ],
+   "salidas": [
+    "Entrega kitting estación 1",
+    "Entrega kitting estación 2",
+    "Entrega kitting estación 3",
+    "Entrega kitting estación 4",
+    "Entrega kitting estación 5",
+    "Entrega kitting estación 6"
+   ],
+   "requerimientos": "Materiales completos, cantidades correctas conforme al BOM, piezas identificadas y libres de daños o deformaciones",
+   "cliente": "Estaciones 1, 2, 3, 4, 5 y 6",
+   "entradas": [
+    {
+     "proveedor": "Truper",
+     "entrada": "Tornillo estándar (1027)",
+     "tipo": "S",
+     "cantidad": 31.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:8mm"
+    },
+    {
+     "proveedor": "Truper",
+     "entrada": "Tuerca hexagonal (1028)",
+     "tipo": "S",
+     "cantidad": 43.0,
+     "req_general": "Hexágono exterior íntegro",
+     "req_tecnico": "Lado:5mm. Altura:2mm Diametro interno:4mm. Diametro externo: 6mm"
+    },
+    {
+     "proveedor": "Truper",
+     "entrada": "Tornillo largo (1065)",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:19mm"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Tira metálica curveada (3041)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Sin abolladuras",
+     "req_tecnico": "Longitud:62mm. Ancho: 10mm. 1 orificio alargado. 4 orificios circulares"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Tira metalica 7 orificios (1005)",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:70mm. Ancho:10mm. 7 orificios circulares"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Soporte angular (1021)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Orificios despejados",
+     "req_tecnico": "Diametro:15mm. Altura: 8mm"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Tornillo mediano (1025)",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:15mm"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Codo de doble orificio (1035)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Eje recto, sin curvaturas",
+     "req_tecnico": "Longitud:20mm. Altura: 17mm. Ancho:10mm"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Tira metalica 4 orificios (1047)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:40mm"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Tira metalica 5 orificios (1006)",
+     "tipo": "S",
+     "cantidad": 7.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:50mm"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Codo curveado (3020)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Orificios despejados",
+     "req_tecnico": "Longitud:13mm. Altura:11mm.Ancho:10mm. 1 orificio alargado. 1 orificio circular"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Tira roja de 5 orificios(3057)",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:48mm Ancho:12mm. Grosor:2mm"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Tira de enlace 4 orificios (3035)",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Sin deformaciones, orificios despejados",
+     "req_tecnico": "Longitud:38mm Ancho:10mm. 4 orificios circulares"
+    },
+    {
+     "proveedor": "Los Mapaches S.A",
+     "entrada": "Gomas (1020)",
+     "tipo": "S",
+     "cantidad": 12.0,
+     "req_general": "Sin deformaciones",
+     "req_tecnico": "Diametro externo:10mm. Diámetro interno:4mm. Altura:5mm"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Codo (1036)",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Orificios despejados",
+     "req_tecnico": "Longitud:15mm. Alto:15mm. Ancho:10mm. 2 orificios alargados"
+    },
+    {
+     "proveedor": "Los Mapaches S.A",
+     "entrada": "Asiento (1014)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Sin deformaciones",
+     "req_tecnico": "Longitud:33mm. Ancho inferior: 28mm. Ancho superior:32mm. Grosor inferior:3mm. Grosor superior:6mm"
+    },
+    {
+     "proveedor": "Play whit tools",
+     "entrada": "Sub-ensamble 1",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud superior:70mm. Longitud inferior:19mm. Ancho:67mm.Altura:18mm"
+    },
+    {
+     "proveedor": "Play whit tools",
+     "entrada": "Sub-ensamble 2",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud:63mm. Ancho:55mm. Altura:17mm"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Tira metalica 9 orificios (1060)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:90mm. Ancho 10mm. 9 orificios circulares"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Soporte U (1032)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Orificios despejados",
+     "req_tecnico": "Longitud:51mm .Ancho:10mm. Altura:10mm"
+    },
+    {
+     "proveedor": "Metal Mecanica S.A",
+     "entrada": "Varilla (1041)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:80mm"
+    },
+    {
+     "proveedor": "Los Mapaches S.A",
+     "entrada": "Llanta de caucho (3075)",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Con rines, sin deformaciones",
+     "req_tecnico": "Diametro:40mm. Ancho:16mm"
+    },
+    {
+     "proveedor": "Papelera Mapaching S.A",
+     "entrada": "Cinta",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Buena adherencia",
+     "req_tecnico": "Grosor:5mm"
+    },
+    {
+     "proveedor": "Papelera Mapaching S.A",
+     "entrada": "Hilo",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Resistente",
+     "req_tecnico": "0.25.0.35 mm"
+    },
+    {
+     "proveedor": "Papelera Mapaching S.A",
+     "entrada": "Tijeras",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Punta redonda",
+     "req_tecnico": "Longitud:145mm"
+    },
+    {
+     "proveedor": "Paqueteria azul S.A",
+     "entrada": "Empaque",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Capacitación en control CTQ",
+     "req_tecnico": "Longitud:"
+    },
+    {
+     "proveedor": "Stanley S.A",
+     "entrada": "Flexometro",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Buena adherencia",
+     "req_tecnico": "Grosor:10mm"
+    },
+    {
+     "proveedor": "Impresiones 3D S.A",
+     "entrada": "Flexometro",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Rectitud perfecta",
+     "req_tecnico": "Longitud:800mm"
+    },
+    {
+     "proveedor": "Los Mapaches S.A",
+     "entrada": "Láser",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Fija",
+     "req_tecnico": "Impresa en 3d"
+    },
+    {
+     "proveedor": "Papelera Mapaching S.A",
+     "entrada": "Escuadra",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Nivelado, luz visible",
+     "req_tecnico": "Precisión:1mm. Distancia de medición:500mm"
+    }
+   ]
+  },
+  {
+   "proceso": "Estación 1",
+   "operador": "Operador E1",
+   "metodo": "Manual E1",
+   "actividades": [
+    "Verificar piezas completas y sin daños",
+    "Ensamblar soportes parte 4",
+    "Verificar parte 4",
+    "Ensamblar placa parte 5",
+    "Verificar parte 5",
+    "Ensamblar placa parte 1",
+    "Verificar parte 1",
+    "Ensamblar placa parte 2",
+    "Verificar parte 2"
+   ],
+   "salidas": [
+    "Parte 1 y 2 / 4 y 5"
+   ],
+   "requerimientos": "Piezas ensambladas conforme al manual E1, tornillería completa, uniones firmes, componentes alineados y sin deformaciones.",
+   "cliente": "ESTACIÓN 3 Y 4",
+   "entradas": [
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tornillo estándar (1027)",
+     "tipo": "S",
+     "cantidad": 6.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:8mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tuerca hexagonal (1028)",
+     "tipo": "S",
+     "cantidad": 8.0,
+     "req_general": "Hexágono exterior íntegro",
+     "req_tecnico": "Lado:5mm. Altura:2mm Diametro interno:4mm. Diametro externo: 6mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tornillo largo (1065)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:19mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira metálica curveada (3041)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Sin abolladuras",
+     "req_tecnico": "Longitud:62mm. Ancho: 10mm. 1 orificio alargado. 4 orificios circulares"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira metalica 7 orificios (1005)",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:70mm. Ancho:10mm. 7 orificios circulares"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Soporte angular (1021)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Orificios despejados",
+     "req_tecnico": "Diametro:15mm. Altura: 8mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tornillo mediano (1025)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:15mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Codo de doble orificio (1035)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Eje recto, sin curvaturas",
+     "req_tecnico": "Longitud:20mm. Altura: 17mm. Ancho:10mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira metalica 4 orificios (1047)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:40mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira metalica 5 orificios (1006)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:50mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Codo curveado (3020)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Orificios despejados",
+     "req_tecnico": "Longitud:13mm. Altura:11mm.Ancho:10mm. 1 orificio alargado. 1 orificio circular"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira roja de 5 orificios(3057)",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:48mm Ancho:12mm. Grosor:2mm"
+    },
+    {
+     "proveedor": "",
+     "entrada": "Decibeles",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Luxos",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Temperatura",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    }
+   ]
+  },
+  {
+   "proceso": "Estación 2",
+   "operador": "Operador E2",
+   "metodo": "Manual E2",
+   "actividades": [
+    "Verificar piezas completas y sin daños",
+    "Ensamblar base inicial base macro",
+    "Inspección intermedia",
+    "Cerrar marco y fijar escuadras",
+    "Verificar parte 6"
+   ],
+   "salidas": [
+    "Parte 6"
+   ],
+   "requerimientos": "Estructura ensamblada conforme al manual 2, correctamente ensamblada, marco alineado, uniones ajustadas, estabilidad estructural.",
+   "cliente": "ESTACIÓN 3",
+   "entradas": [
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira metalica 5 orificios (1006)",
+     "tipo": "S",
+     "cantidad": 5.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:50mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira de enlace 4 orificios (3035)",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Sin deformaciones, orificios despejados",
+     "req_tecnico": "Longitud:38mm Ancho:10mm. 4 orificios circulares"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tornillo estándar (1027)",
+     "tipo": "S",
+     "cantidad": 6.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:8mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tuerca hexagonal (1028)",
+     "tipo": "S",
+     "cantidad": 10.0,
+     "req_general": "Hexágono exterior íntegro",
+     "req_tecnico": "Lado:5mm. Altura:2mm Diametro interno:4mm. Diametro externo: 6mm"
+    },
+    {
+     "proveedor": "",
+     "entrada": "Decibeles",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Luxos",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Temperatura",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    }
+   ]
+  },
+  {
+   "proceso": "Estación 3",
+   "operador": "Operador E3",
+   "metodo": "Manual E3",
+   "actividades": [
+    "Verificar piezas completas y sin daños",
+    "Armar asientos",
+    "Verificar parte 4+5",
+    "Tomar parte 4+5+subemsamble 2",
+    "Armar ensamble 2",
+    "Verificar ensamble 2",
+    "Tomar parte 6+7",
+    "Armar parte 6+7",
+    "Verificar ensamble 3"
+   ],
+   "salidas": [
+    "Ensamble 2 y 3"
+   ],
+   "requerimientos": "Estructura ensamblada conforme al manual 3, ensambles completos, asientos correctamente posicionados, gomas instaladas, tornillería ajustada y componentes sin movimientos no deseados.",
+   "cliente": "ESTACIÓN 5",
+   "entradas": [
+    {
+     "proveedor": "Kitting",
+     "entrada": "Gomas (1020)",
+     "tipo": "S",
+     "cantidad": 8.0,
+     "req_general": "Sin deformaciones",
+     "req_tecnico": "Diametro externo:10mm. Diámetro interno:4mm. Altura:5mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tornillo estándar (1027)",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:8mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tornillo mediano (1025)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:15mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tornillo largo (1065)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:19mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tuerca hexagonal (1028)",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Hexágono exterior íntegro",
+     "req_tecnico": "Lado:5mm. Altura:2mm Diametro interno:4mm. Diametro externo: 6mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Codo (1036)",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Orificios despejados",
+     "req_tecnico": "Longitud:15mm. Alto:15mm. Ancho:10mm. 2 orificios alargados"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Asiento (1014)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Sin deformaciones",
+     "req_tecnico": "Longitud:33mm. Ancho inferior: 28mm. Ancho superior:32mm. Grosor inferior:3mm. Grosor superior:6mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Sub-ensamble 2",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud:63mm. Ancho:55mm. Altura:17mm"
+    },
+    {
+     "proveedor": "Estacion 1",
+     "entrada": "Pieza 4",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud:70mm.Ancho:16mmAltura:27mm"
+    },
+    {
+     "proveedor": "Estacion 2",
+     "entrada": "Pieza 5",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud inferior:40mm Longitud superior(abertura):70mm.Ancho:11mm"
+    },
+    {
+     "proveedor": "Estacion 2",
+     "entrada": "Pieza 6",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud:110mm.Ancho:50mm. 45 orificios circulares(6 atornillados)"
+    },
+    {
+     "proveedor": "",
+     "entrada": "Decibeles",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Luxos",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Temperatura",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    }
+   ]
+  },
+  {
+   "proceso": "Estación 4",
+   "operador": "Operador E4",
+   "metodo": "Manual E4",
+   "actividades": [
+    "Verificar piezas completas y sin daños",
+    "Armar parte 3",
+    "Verificar ensamble 1",
+    "Tomar parte 3+1+2+subensamble 1",
+    "Hacer ensamble 1",
+    "Verificar ensamble 1"
+   ],
+   "salidas": [
+    "Ensamble 1"
+   ],
+   "requerimientos": "Estructura ensamblada conforme al manual E4, partes 1, 2 y 3 correctamente integradas, uniones firmes y alineación adecuada.",
+   "cliente": "ESTACIÓN 5",
+   "entradas": [
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tornillo estándar (1027)",
+     "tipo": "S",
+     "cantidad": 7.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:8mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tuerca hexagonal (1028)",
+     "tipo": "S",
+     "cantidad": 7.0,
+     "req_general": "Hexágono exterior íntegro",
+     "req_tecnico": "Lado:5mm. Altura:2mm Diametro interno:4mm. Diametro externo: 6mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira metalica 7 orificios (1005)",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:70mm. Ancho:10mm. 7 orificios circulares"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Codo dos orificios (3010)",
+     "tipo": "S",
+     "cantidad": 3.0,
+     "req_general": "Sin deformaciones",
+     "req_tecnico": "Longitud:28mm. 2 orificios alargados"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira metalica 3 orificios (1037)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:30mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Sub-ensamble 1",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud superior:70mm. Longitud inferior:19mm. Ancho:67mm.Altura:18mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Gomas (1020)",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Sin deformaciones",
+     "req_tecnico": "Diametro externo:10mm. Diámetro interno:4mm. Altura:5mm"
+    },
+    {
+     "proveedor": "Estacion 1",
+     "entrada": "Parte 1",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud:50mm. Ancho:10mm. Abertura de tiras a lo ancho: 70mm"
+    },
+    {
+     "proveedor": "Estacion 1",
+     "entrada": "Parte 2",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud:62mm.Ancho:23mm.Altura:20mm"
+    },
+    {
+     "proveedor": "",
+     "entrada": "Decibeles",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Luxos",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Temperatura",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    }
+   ]
+  },
+  {
+   "proceso": "Estación 5",
+   "operador": "Operador E5",
+   "metodo": "Manual E5",
+   "actividades": [
+    "Verificar piezas completas y sin daños",
+    "Tomar parte 8",
+    "Hacer parte 8",
+    "Realizar ensamble 4",
+    "Tomar Ensamble 4+1+2+3",
+    "Armar ensamble final",
+    "Verificar ensamble final"
+   ],
+   "salidas": [
+    "Ensamble final (carrito terminado)"
+   ],
+   "requerimientos": "Estructura ensamblada conforme al manual 5, carrito completamente ensamblado, ruedas correctamente instaladas, ejes firmes, tornillería ajustada, estructura estable y ruedas con giro libre.",
+   "cliente": "ESTACIÓN 6",
+   "entradas": [
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira metalica 9 orificios (1060)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:90mm. Ancho 10mm. 9 orificios circulares"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tira metalica 7 orificios (1005)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:70mm. Ancho:10mm. 7 orificios circulares"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Soporte U (1032)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Orificios despejados",
+     "req_tecnico": "Longitud:51mm .Ancho:10mm. Altura:10mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tuerca hexagonal (1028)",
+     "tipo": "S",
+     "cantidad": 14.0,
+     "req_general": "Hexágono exterior íntegro",
+     "req_tecnico": "Lado:5mm. Altura:2mm Diametro interno:4mm. Diametro externo: 6mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tornillo estándar (1027)",
+     "tipo": "S",
+     "cantidad": 8.0,
+     "req_general": "Cabeza de cruz, rosca fina, sin barrer",
+     "req_tecnico": "Longitud:8mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Varilla (1041)",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Totalmente recta",
+     "req_tecnico": "Longitud:80mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Llanta de caucho (3075)",
+     "tipo": "S",
+     "cantidad": 2.0,
+     "req_general": "Con rines, sin deformaciones",
+     "req_tecnico": "Diametro:40mm. Ancho:16mm"
+    },
+    {
+     "proveedor": "Estacion 4",
+     "entrada": "Ensamble 1",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud:90mm.Ancho:70mm"
+    },
+    {
+     "proveedor": "Estacion 3",
+     "entrada": "Ensamble 2",
+     "tipo": "S",
+     "cantidad": 4.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud extremo a extremo:87mm.Ancho máximo:70mm.Alto:36mm"
+    },
+    {
+     "proveedor": "Estacion 3",
+     "entrada": "Ensamble 3",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Sin deformaciones, piezas fijas",
+     "req_tecnico": "Longitud:110mm.Ancho:50mm. Altura:50mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Cinta",
+     "tipo": "C",
+     "cantidad": 1.0,
+     "req_general": "Buena adherencia",
+     "req_tecnico": "Grosor:5mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Hilo",
+     "tipo": "C",
+     "cantidad": 1.0,
+     "req_general": "Resistente",
+     "req_tecnico": "0.25.0.35 mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Tijeras",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Punta redonda",
+     "req_tecnico": "Longitud:145mm"
+    },
+    {
+     "proveedor": "",
+     "entrada": "Decibeles",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Luxos",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Temperatura",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    }
+   ]
+  },
+  {
+   "proceso": "Estación 6",
+   "operador": "Operador E6",
+   "metodo": "Manual E6",
+   "actividades": [
+    "Verificar empaques sin daños y completos",
+    "Tomar ensamble final",
+    "Inspeccionar seguridad estructural",
+    "Tensar hilo de sistema de frenado",
+    "Pesar carro",
+    "A rampa",
+    "Prueba de rampa",
+    "Colocar laser",
+    "Medir distancia con flexómetro",
+    "A mesa de trabajo",
+    "Inspeccionar seguridad estructural",
+    "Realizar empaque",
+    "Fin"
+   ],
+   "salidas": [
+    "Vehículo Empacado"
+   ],
+   "requerimientos": "Carrito aprobado en inspección estructural, prueba de rampa y verificación de peso y distancia; empaque íntegro, dimensiones conformes al diseño y producto protegido.",
+   "cliente": "CLIENTE FINAL",
+   "entradas": [
+    {
+     "proveedor": "Estacion 5",
+     "entrada": "Ensamble final",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Ensamble completo",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Empaque",
+     "tipo": "C",
+     "cantidad": 1.0,
+     "req_general": "Capacitación en control CTQ",
+     "req_tecnico": "Longitud:"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Cinta",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Buena adherencia",
+     "req_tecnico": "Grosor:10mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Flexometro",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Rectitud perfecta",
+     "req_tecnico": "Longitud:800mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Base de laser",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Fija",
+     "req_tecnico": "Impresa en 3d"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Láser",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Nivelado, luz visible",
+     "req_tecnico": "Precisión:1mm. Distancia de medición:500mm"
+    },
+    {
+     "proveedor": "Kitting",
+     "entrada": "Escuadra",
+     "tipo": "S",
+     "cantidad": 1.0,
+     "req_general": "Recta, Números visibles",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Distancia de recorrido",
+     "tipo": "X",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Desviacion estandar",
+     "tipo": "X",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Decibeles",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Luxos",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    },
+    {
+     "proveedor": "",
+     "entrada": "Temperatura",
+     "tipo": "N",
+     "cantidad": null,
+     "req_general": "",
+     "req_tecnico": ""
+    }
+   ]
+  }
+ ],
+ "mrp": {
+  "datos": [
+   [
+    "Concepto",
+    null,
+    "Unidad"
+   ],
+   [
+    "Demanda semanal",
+    25.0,
+    "carritos/semana"
+   ],
+   [
+    "Días laborales por semana",
+    5.0,
+    "días"
+   ],
+   [
+    "Producción diaria requerida",
+    5.0,
+    "carritos/día"
+   ],
+   [
+    "Jornada laboral",
+    3600.0,
+    "s/día"
+   ],
+   [
+    "Tiempo destinado a kitting",
+    900.0,
+    "s/día"
+   ],
+   [
+    "Tiempo disponible para producción",
+    2700.0,
+    "s/día"
+   ],
+   [
+    "Takt time",
+    540.0,
+    "s/carrito"
+   ],
+   [
+    "Horizonte de planificación",
+    30.0,
+    "días hábiles"
+   ]
+  ],
+  "ldm": [
+   [
+    0.0,
+    "CAR",
+    "Carrito terminado (Estación 6: empaque e inspección final)",
+    "-",
+    null
+   ],
+   [
+    1.0,
+    "E5",
+    "Ensamble final (Estación 5)",
+    "CAR",
+    1.0
+   ],
+   [
+    2.0,
+    "E4",
+    "Ensamble 1 (Estación 4)",
+    "E5",
+    1.0
+   ],
+   [
+    3.0,
+    "E1",
+    "Partes 1, 2, 4 y 5 (Estación 1)",
+    "E4",
+    1.0
+   ],
+   [
+    2.0,
+    "E3",
+    "Ensambles 2 y 3 (Estación 3)",
+    "E5",
+    1.0
+   ],
+   [
+    3.0,
+    "E1",
+    "Partes 1, 2, 4 y 5 (Estación 1)",
+    "E3",
+    1.0
+   ],
+   [
+    3.0,
+    "E2",
+    "Parte 6 (Estación 2)",
+    "E3",
+    1.0
+   ]
+  ],
+  "materia_prima": [
+   {
+    "codigo": "1005",
+    "descripcion": "Barra metálica 1005",
+    "por_estacion": [
+     1.0,
+     0,
+     0,
+     1.0,
+     2.0,
+     0
+    ],
+    "por_carrito": 4.0,
+    "semanal": 100.0
+   },
+   {
+    "codigo": "1006",
+    "descripcion": "Barra metálica 1006",
+    "por_estacion": [
+     2.0,
+     5.0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 7.0,
+    "semanal": 175.0
+   },
+   {
+    "codigo": "1014",
+    "descripcion": "Pieza 1014",
+    "por_estacion": [
+     0,
+     0,
+     2.0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "1020",
+    "descripcion": "Pieza 1020",
+    "por_estacion": [
+     0,
+     0,
+     8.0,
+     4.0,
+     0,
+     0
+    ],
+    "por_carrito": 12.0,
+    "semanal": 300.0
+   },
+   {
+    "codigo": "1021",
+    "descripcion": "Pieza 1021",
+    "por_estacion": [
+     2.0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "1025",
+    "descripcion": "Tornillo 1025",
+    "por_estacion": [
+     2.0,
+     0,
+     2.0,
+     0,
+     4.0,
+     0
+    ],
+    "por_carrito": 8.0,
+    "semanal": 200.0
+   },
+   {
+    "codigo": "1027",
+    "descripcion": "Tornillo 1027",
+    "por_estacion": [
+     6.0,
+     6.0,
+     4.0,
+     7.0,
+     12.0,
+     0
+    ],
+    "por_carrito": 35.0,
+    "semanal": 875.0
+   },
+   {
+    "codigo": "1028",
+    "descripcion": "Tuerca 1028",
+    "por_estacion": [
+     8.0,
+     6.0,
+     4.0,
+     7.0,
+     20.0,
+     0
+    ],
+    "por_carrito": 45.0,
+    "semanal": 1125.0
+   },
+   {
+    "codigo": "1032",
+    "descripcion": "Barra metálica 1032",
+    "por_estacion": [
+     0,
+     0,
+     0,
+     0,
+     2.0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "1035",
+    "descripcion": "Pieza 1035",
+    "por_estacion": [
+     2.0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "1036",
+    "descripcion": "Pieza 1036",
+    "por_estacion": [
+     0,
+     0,
+     1.0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 1.0,
+    "semanal": 25.0
+   },
+   {
+    "codigo": "1037",
+    "descripcion": "Barra metálica 1037",
+    "por_estacion": [
+     0,
+     0,
+     0,
+     2.0,
+     0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "1041",
+    "descripcion": "Barra circular 1041",
+    "por_estacion": [
+     0,
+     0,
+     0,
+     0,
+     2.0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "1047",
+    "descripcion": "Barra metálica 1047",
+    "por_estacion": [
+     2.0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "1055",
+    "descripcion": "Tornillo 1055",
+    "por_estacion": [
+     2.0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "1060",
+    "descripcion": "Barra metálica 1060",
+    "por_estacion": [
+     0,
+     0,
+     0,
+     0,
+     2.0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "1065",
+    "descripcion": "Tornillo 1065",
+    "por_estacion": [
+     0,
+     0,
+     2.0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "3010",
+    "descripcion": "Pieza 3010",
+    "por_estacion": [
+     0,
+     0,
+     0,
+     3.0,
+     0,
+     0
+    ],
+    "por_carrito": 3.0,
+    "semanal": 75.0
+   },
+   {
+    "codigo": "3020",
+    "descripcion": "Pieza 3020",
+    "por_estacion": [
+     2.0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "3035",
+    "descripcion": "Barra metálica 3035",
+    "por_estacion": [
+     0,
+     4.0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 4.0,
+    "semanal": 100.0
+   },
+   {
+    "codigo": "3041",
+    "descripcion": "Barra metálica curva 3041",
+    "por_estacion": [
+     2.0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 2.0,
+    "semanal": 50.0
+   },
+   {
+    "codigo": "3057",
+    "descripcion": "Pieza 3057",
+    "por_estacion": [
+     1.0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "por_carrito": 1.0,
+    "semanal": 25.0
+   },
+   {
+    "codigo": "3075",
+    "descripcion": "Pieza 3075",
+    "por_estacion": [
+     0,
+     0,
+     0,
+     0,
+     4.0,
+     0
+    ],
+    "por_carrito": 4.0,
+    "semanal": 100.0
+   },
+   {
+    "codigo": "EMP",
+    "descripcion": "Empaque",
+    "por_estacion": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1.0
+    ],
+    "por_carrito": 1.0,
+    "semanal": 25.0
+   }
+  ],
+  "compras": [
+   {
+    "codigo": "1005",
+    "descripcion": "Barra metálica 1005",
+    "espera": 5.0,
+    "lote": 25.0,
+    "disp": 15.0,
+    "atraso": 100.0,
+    "semanas": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     0
+    ],
+    "total": 600.0,
+    "precio": 25.0,
+    "costo": 15000.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1006",
+    "descripcion": "Barra metálica 1006",
+    "espera": 3.0,
+    "lote": 35.0,
+    "disp": 25.0,
+    "atraso": 105.0,
+    "semanas": [
+     175.0,
+     175.0,
+     175.0,
+     175.0,
+     175.0,
+     70.0
+    ],
+    "total": 1050.0,
+    "precio": 18.3,
+    "costo": 19215.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1014",
+    "descripcion": "Pieza 1014",
+    "espera": 4.0,
+    "lote": 10.0,
+    "disp": 8.0,
+    "atraso": 40.0,
+    "semanas": [
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     10.0
+    ],
+    "total": 300.0,
+    "precio": 1.3,
+    "costo": 390.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1020",
+    "descripcion": "Pieza 1020",
+    "espera": 5.0,
+    "lote": 60.0,
+    "disp": 32.0,
+    "atraso": 300.0,
+    "semanas": [
+     300.0,
+     300.0,
+     300.0,
+     300.0,
+     300.0,
+     0
+    ],
+    "total": 1800.0,
+    "precio": 3.33,
+    "costo": 5994.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1021",
+    "descripcion": "Pieza 1021",
+    "espera": 5.0,
+    "lote": 10.0,
+    "disp": 8.0,
+    "atraso": 50.0,
+    "semanas": [
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     0
+    ],
+    "total": 300.0,
+    "precio": 15.0,
+    "costo": 4500.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1025",
+    "descripcion": "Tornillo 1025",
+    "espera": 3.0,
+    "lote": 60.0,
+    "disp": 36.0,
+    "atraso": 120.0,
+    "semanas": [
+     180.0,
+     240.0,
+     180.0,
+     180.0,
+     240.0,
+     60.0
+    ],
+    "total": 1200.0,
+    "precio": 2.65,
+    "costo": 3180.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1027",
+    "descripcion": "Tornillo 1027",
+    "espera": 4.0,
+    "lote": 190.0,
+    "disp": 114.0,
+    "atraso": 760.0,
+    "semanas": [
+     760.0,
+     950.0,
+     760.0,
+     950.0,
+     950.0,
+     190.0
+    ],
+    "total": 5320.0,
+    "precio": 2.5,
+    "costo": 13300.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1028",
+    "descripcion": "Tuerca 1028",
+    "espera": 2.0,
+    "lote": 275.0,
+    "disp": 166.0,
+    "atraso": 550.0,
+    "semanas": [
+     1100.0,
+     1100.0,
+     1100.0,
+     1100.0,
+     1100.0,
+     550.0
+    ],
+    "total": 6600.0,
+    "precio": 2.0,
+    "costo": 13200.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1032",
+    "descripcion": "Barra metálica 1032",
+    "espera": 1.0,
+    "lote": 10.0,
+    "disp": 25.0,
+    "atraso": 0.0,
+    "semanas": [
+     40.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     40.0
+    ],
+    "total": 280.0,
+    "precio": 14.0,
+    "costo": 3920.0,
+    "accion": "Según plan"
+   },
+   {
+    "codigo": "1035",
+    "descripcion": "Pieza 1035",
+    "espera": 4.0,
+    "lote": 10.0,
+    "disp": 20.0,
+    "atraso": 20.0,
+    "semanas": [
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     10.0
+    ],
+    "total": 280.0,
+    "precio": 1.8,
+    "costo": 504.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1036",
+    "descripcion": "Pieza 1036",
+    "espera": 1.0,
+    "lote": 5.0,
+    "disp": 20.0,
+    "atraso": 0.0,
+    "semanas": [
+     10.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     20.0
+    ],
+    "total": 130.0,
+    "precio": 2.55,
+    "costo": 331.5,
+    "accion": "Según plan"
+   },
+   {
+    "codigo": "1037",
+    "descripcion": "Barra metálica 1037",
+    "espera": 2.0,
+    "lote": 10.0,
+    "disp": 6.0,
+    "atraso": 20.0,
+    "semanas": [
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     30.0
+    ],
+    "total": 300.0,
+    "precio": 17.4,
+    "costo": 5220.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1041",
+    "descripcion": "Barra circular 1041",
+    "espera": 5.0,
+    "lote": 10.0,
+    "disp": 2.0,
+    "atraso": 50.0,
+    "semanas": [
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     0
+    ],
+    "total": 300.0,
+    "precio": 2.15,
+    "costo": 645.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1047",
+    "descripcion": "Barra metálica 1047",
+    "espera": 4.0,
+    "lote": 10.0,
+    "disp": 0.0,
+    "atraso": 40.0,
+    "semanas": [
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     10.0
+    ],
+    "total": 300.0,
+    "precio": 16.66,
+    "costo": 4998.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1055",
+    "descripcion": "Tornillo 1055",
+    "espera": 3.0,
+    "lote": 60.0,
+    "disp": 36.0,
+    "atraso": 0.0,
+    "semanas": [
+     60.0,
+     60.0,
+     60.0,
+     60.0,
+     60.0,
+     0
+    ],
+    "total": 300.0,
+    "precio": 2.75,
+    "costo": 825.0,
+    "accion": "Según plan"
+   },
+   {
+    "codigo": "1060",
+    "descripcion": "Barra metálica 1060",
+    "espera": 2.0,
+    "lote": 10.0,
+    "disp": 10.0,
+    "atraso": 10.0,
+    "semanas": [
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     30.0
+    ],
+    "total": 290.0,
+    "precio": 13.58,
+    "costo": 3938.2,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "1065",
+    "descripcion": "Tornillo 1065",
+    "espera": 4.0,
+    "lote": 20.0,
+    "disp": 16.0,
+    "atraso": 40.0,
+    "semanas": [
+     40.0,
+     60.0,
+     40.0,
+     60.0,
+     40.0,
+     20.0
+    ],
+    "total": 300.0,
+    "precio": 2.75,
+    "costo": 825.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "3010",
+    "descripcion": "Pieza 3010",
+    "espera": 1.0,
+    "lote": 20.0,
+    "disp": 22.0,
+    "atraso": 0.0,
+    "semanas": [
+     80.0,
+     80.0,
+     60.0,
+     80.0,
+     80.0,
+     60.0
+    ],
+    "total": 440.0,
+    "precio": 16.5,
+    "costo": 7260.0,
+    "accion": "Según plan"
+   },
+   {
+    "codigo": "3020",
+    "descripcion": "Pieza 3020",
+    "espera": 2.0,
+    "lote": 40.0,
+    "disp": 100.0,
+    "atraso": 0.0,
+    "semanas": [
+     0,
+     40.0,
+     40.0,
+     40.0,
+     80.0,
+     0
+    ],
+    "total": 200.0,
+    "precio": 9.9,
+    "costo": 1980.0,
+    "accion": "Según plan"
+   },
+   {
+    "codigo": "3035",
+    "descripcion": "Barra metálica 3035",
+    "espera": 4.0,
+    "lote": 20.0,
+    "disp": 34.0,
+    "atraso": 60.0,
+    "semanas": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     20.0
+    ],
+    "total": 580.0,
+    "precio": 5.0,
+    "costo": 2900.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "3041",
+    "descripcion": "Barra metálica curva 3041",
+    "espera": 3.0,
+    "lote": 10.0,
+    "disp": 10.0,
+    "atraso": 20.0,
+    "semanas": [
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     50.0,
+     20.0
+    ],
+    "total": 290.0,
+    "precio": 22.2,
+    "costo": 6438.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "3057",
+    "descripcion": "Pieza 3057",
+    "espera": 3.0,
+    "lote": 5.0,
+    "disp": 0.0,
+    "atraso": 15.0,
+    "semanas": [
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     10.0
+    ],
+    "total": 150.0,
+    "precio": 3.1,
+    "costo": 465.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "3075",
+    "descripcion": "Pieza 3075",
+    "espera": 3.0,
+    "lote": 20.0,
+    "disp": 12.0,
+    "atraso": 60.0,
+    "semanas": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     40.0
+    ],
+    "total": 600.0,
+    "precio": 11.2,
+    "costo": 6720.0,
+    "accion": "Liberar de inmediato"
+   },
+   {
+    "codigo": "EMP",
+    "descripcion": "Empaque",
+    "espera": 1.0,
+    "lote": 10.0,
+    "disp": 0.0,
+    "atraso": 10.0,
+    "semanas": [
+     20.0,
+     30.0,
+     20.0,
+     30.0,
+     20.0,
+     20.0
+    ],
+    "total": 150.0,
+    "precio": 50.0,
+    "costo": 7500.0,
+    "accion": "Liberar de inmediato"
+   }
+  ],
+  "compras_total": 129248.7,
+  "herramientas": [
+   {
+    "codigo": "1001",
+    "descripcion": "Llave",
+    "uso": "Est. 1, 2, 4 y 5",
+    "cantidad": 10.0,
+    "frecuencia": "Única",
+    "precio": 51.22,
+    "costo": 512.2
+   },
+   {
+    "codigo": "1002",
+    "descripcion": "Desarmador",
+    "uso": "Est. 1, 2, 4 y 5",
+    "cantidad": 10.0,
+    "frecuencia": "Única",
+    "precio": 98.01,
+    "costo": 980.1
+   },
+   {
+    "codigo": "-",
+    "descripcion": "Regla",
+    "uso": "Est. 5",
+    "cantidad": 1.0,
+    "frecuencia": "Única",
+    "precio": 50.0,
+    "costo": 50.0
+   },
+   {
+    "codigo": "-",
+    "descripcion": "Tijeras",
+    "uso": "Est. 5",
+    "cantidad": 1.0,
+    "frecuencia": "Única",
+    "precio": 35.5,
+    "costo": 35.5
+   },
+   {
+    "codigo": "-",
+    "descripcion": "Cinta",
+    "uso": "Todos los carritos",
+    "cantidad": 1.0,
+    "frecuencia": "Mensual",
+    "precio": 15.0,
+    "costo": 15.0
+   },
+   {
+    "codigo": "-",
+    "descripcion": "Hilo",
+    "uso": "Todos los carritos",
+    "cantidad": 1.0,
+    "frecuencia": "Mensual",
+    "precio": 12.5,
+    "costo": 12.5
+   }
+  ]
+ },
+ "vsm": {
+  "encabezado": {
+   "Jornada laboral": "45 min",
+   "Días laborales": "5 días",
+   "Tiempo disponible diario": "2,700 s",
+   "Takt time": "540 s"
+  },
+  "lead_time_dias": 9.16,
+  "tva_s": 3060.94,
+  "takt_s": 540,
+  "cliente": "5 carritos/día · 0.2 carritos buenos/día",
+  "proveedor": "Material para 55 carritos/semana",
+  "kitting": "Tiempo de preparación: 900 s + 659.73 s = 1,559.73 s",
+  "estaciones": [
+   {
+    "estacion": "Estación 1",
+    "tc": 245.58,
+    "tcp": 7.71,
+    "tf": 89.65,
+    "scrap": "0 %"
+   },
+   {
+    "estacion": "Estación 2",
+    "tc": 267.0,
+    "tcp": 7.0,
+    "tf": 86.48,
+    "scrap": "2 %"
+   },
+   {
+    "estacion": "Estación 3",
+    "tc": 256.65,
+    "tcp": 3.68,
+    "tf": 96.41,
+    "scrap": "2.17 % (1 de 46)"
+   },
+   {
+    "estacion": "Estación 4",
+    "tc": 268.0,
+    "tcp": 5.94,
+    "tf": 96.41,
+    "scrap": "0 %"
+   },
+   {
+    "estacion": "Estación 5",
+    "tc": 691.86,
+    "tcp": 7.75,
+    "tf": 100.0,
+    "scrap": "0 %"
+   },
+   {
+    "estacion": "Estación 6",
+    "tc": 285.7,
+    "tcp": null,
+    "tf": 86.0,
+    "scrap": "94.44 % (17 de 18)"
+   }
+  ],
+  "escalera": [
+   [
+    "Almacén MP (20 carritos)",
+    4.0,
+    "Kitting",
+    0.0
+   ],
+   [
+    "Kitting → E1/E2",
+    0.4,
+    "E2",
+    267.0
+   ],
+   [
+    "E2 → E3",
+    0.4,
+    "E3",
+    256.65
+   ],
+   [
+    "E3/E4 → E5",
+    2.6,
+    "E5",
+    691.86
+   ],
+   [
+    "E5 → E6",
+    1.0,
+    "E6",
+    285.7
+   ],
+   [
+    "Almacén PT (1 carrito)",
+    0.2,
+    "",
+    null
+   ]
+  ],
+  "alertas": [
+   "Estación 5: TC > takt (128 % de carga)",
+   "Estación 6: calidad 94.44 % de scrap"
+  ]
+ }
+}

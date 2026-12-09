@@ -20,6 +20,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+import fase_definir
 import procesamiento as pr
 
 # =============================================================================
@@ -44,7 +45,14 @@ BIEN, MAL, GRIS = "#0aac23", "#dc3c3d", "#b9b9b9"
 TINTA, TINTA2, REJILLA = "#191919", "#5f6470", "#eceef2"
 AZULES = ["#0f4a96", "#1b64be", "#338ced", "#6aabf1", "#9dc8f7"]
 
-st.set_page_config(page_title="Dashboard Lean · CII", page_icon="🏭", layout="wide",
+FASES = ["Definir", "Medir", "Analizar", "Mejorar", "Controlar"]
+FASES_LISTAS = {"Definir", "Analizar"}          # agrega aquí una fase cuando tenga su página
+SUB_FASE = {
+    "Definir": "Smart Motion Vehicle — Project Charter, QFD, SIPOC, VSM y MRP del proyecto",
+    "Analizar": SUBTITULO,
+}
+
+st.set_page_config(page_title="Dashboard DMAIC · CII", page_icon="🏭", layout="wide",
                    initial_sidebar_state="expanded")
 RAIZ = Path(__file__).parent
 
@@ -106,6 +114,12 @@ h1, h2, h3, h4 {{font-family: 'Montserrat', 'Segoe UI', sans-serif !important; c
 .stTabs [data-baseweb="tab"] {{background: #eef2f8; border-radius: 12px 12px 0 0; padding: 8px 16px; font-weight: 600;}}
 .stTabs [aria-selected="true"] {{background: {MARINO} !important; color: white !important;}}
 section[data-testid="stSidebar"] {{background: #f5f7fb;}}
+div[class*="st-key-nav_"] button {{border-radius: 12px; font-family: 'Montserrat'; font-weight: 700;
+    border: 1px solid #d9e2f1; background: #eef2f8; color: {MARINO}; min-height: 46px;}}
+div[class*="st-key-nav_"] button:hover {{border-color: {NARANJA_MARCA}; color: {NARANJA_MARCA};}}
+div[class*="st-key-nav_"] button[kind="primary"], div[class*="st-key-nav_"] button[data-testid="stBaseButton-primary"] {{
+    background: {AMBAR_MARCA}; color: {VINO}; border-color: {AMBAR_MARCA}; box-shadow: 0 6px 16px rgba(248,176,32,.35);}}
+div[class*="st-key-nav_"] button:disabled {{opacity: .55;}}
 .pie {{text-align:center; color:{TINTA2}; font-size:.8rem; margin-top: 28px; padding-top: 12px; border-top: 1px solid #e3e7ef;}}
 </style>""", unsafe_allow_html=True)
 
@@ -279,19 +293,63 @@ periodo = f"{f0:%d/%m/%Y} – {f1_:%d/%m/%Y}" if hasattr(f0, "strftime") else ""
 # =============================================================================
 # ENCABEZADO
 # =============================================================================
+if "fase" not in st.session_state or st.session_state["fase"] not in FASES_LISTAS:
+    st.session_state["fase"] = "Analizar"
+FASE = st.session_state["fase"]
+titulo_h = TITULO if FASE == "Analizar" else f"Dashboard DMAIC · Fase {FASE.upper()}"
+if FASE == "Definir":
+    CHIPS = ('<span class="chip">🧸 Cliente: Juguetes Con-Sentidos</span><span class="chip">✅ Completada el 22/10/2026</span>'
+             '<span class="chip">⏱️ Takt 540 s (línea de 6 estaciones)</span><span class="chip">👥 Equipo 1</span>'
+             f'<span class="chip">📍 {SEDE}</span>')
+else:
+    CHIPS = (f'<span class="chip">📅 {periodo}</span><span class="chip">{len(dias)} jornadas · {R["horas_total"]:.2f} h reales</span>'
+             f'<span class="chip">⏱️ Takt {TAKT:.0f} s</span><span class="chip">📍 {SEDE}</span>'
+             f'<span class="chip">🔄 {FUENTE} · {HORA}</span>')
 st.markdown(f"""
 <div class="hero">
   {'<div class="logo"><img src="data:image/png;base64,' + LOGO + '"></div>' if LOGO else ''}
   <div class="txt">
     <div class="eyebrow">{EMPRESA}</div>
-    <h1>{TITULO}</h1>
-    <p>{SUBTITULO}</p>
-    <div class="dmaic"><span>Definir</span><span>Medir</span><span class="on">Analizar</span><span>Mejorar</span><span>Controlar</span></div>
-    <div class="chips"><span class="chip">📅 {periodo}</span><span class="chip">{len(dias)} jornadas · {R['horas_total']:.2f} h reales</span>
-      <span class="chip">⏱️ Takt {TAKT:.0f} s</span><span class="chip">📍 {SEDE}</span><span class="chip">🔄 {FUENTE} · {HORA}</span></div>
+    <h1>{titulo_h}</h1>
+    <p>{SUB_FASE.get(FASE, SUBTITULO)}</p>
+    <div class="chips">{CHIPS}</div>
   </div>
   {'<div class="car"><img src="data:image/png;base64,' + CARRO + '"></div>' if CARRO else ''}
 </div>""", unsafe_allow_html=True)
+
+
+def ir_a(f):
+    st.session_state["fase"] = f
+
+
+nav = st.columns(len(FASES))
+for col, f in zip(nav, FASES):
+    lista_ = f in FASES_LISTAS
+    etiqueta = f"{['①', '②', '③', '④', '⑤'][FASES.index(f)]} {f}" + ("" if lista_ else " · pronto")
+    with col:
+        kw = dict(key=f"nav_{f}", type="primary" if f == FASE else "secondary", disabled=not lista_,
+                  on_click=ir_a, args=(f,), help=None if lista_ else "Próximamente")
+        try:
+            st.button(etiqueta, width="stretch", **kw)
+        except TypeError:
+            st.button(etiqueta, use_container_width=True, **kw)
+
+
+def imagen(ruta):
+    try:
+        st.image(str(ruta), width="stretch")
+    except Exception:  # noqa: BLE001
+        st.image(str(ruta), use_container_width=True)
+
+
+if FASE == "Definir":
+    fase_definir.render(st, {
+        "estilo": estilo, "mostrar": mostrar, "tabla": tabla, "kpi": kpi, "kgrid": kgrid, "seccion": seccion,
+        "seguro": seguro, "imagen": imagen, "MARINO": MARINO, "NARANJA": NARANJA_MARCA, "AMBAR": AMBAR_MARCA,
+        "VINO": VINO, "AQUA": C_EST["E3"], "MAL": MAL, "BIEN": BIEN, "TINTA2": TINTA2})
+    st.markdown(f'<div class="pie">{EMPRESA} · {SEDE}<br>Proyecto DMAIC — Fase Definir (Capítulo 1, Equipo 1)</div>',
+                unsafe_allow_html=True)
+    st.stop()
 
 tabs = st.tabs(["🏠 Resumen ejecutivo", "⏱️ Tiempos y desempeño", "🏭 Producción y productividad",
                 "🔍 Defectos y calidad", "♻️ Desperdicios y eficiencia", "🗂️ Datos", "⬇️ Exportar"])
