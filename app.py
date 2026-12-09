@@ -50,8 +50,11 @@ RAIZ = Path(__file__).parent
 
 
 def b64(ruta: str) -> str:
-    p = RAIZ / ruta
-    return base64.b64encode(p.read_bytes()).decode() if p.exists() else ""
+    """Busca la imagen en assets/ o junto a app.py (por si se subió sin la carpeta)."""
+    for p in (RAIZ / ruta, RAIZ / Path(ruta).name):
+        if p.exists():
+            return base64.b64encode(p.read_bytes()).decode()
+    return ""
 
 
 LOGO, CARRO = b64("assets/logo_cii.png"), b64("assets/carrito.png")
@@ -183,8 +186,8 @@ def f1(x, d=1):
 def linea_takt(fig, takt, horizontal=True):
     if horizontal:
         fig.add_hline(y=takt, line=dict(color=MAL, dash="dash", width=2),
-                      annotation_text=f"Takt {takt:.0f} s", annotation_position="top left",
-                      annotation_font=dict(color=MAL, size=12))
+                      annotation_text=f"<b>Takt {takt:.0f} s</b>", annotation_position="top right",
+                      annotation_font=dict(color=MAL, size=12), annotation_bgcolor="rgba(255,255,255,0.85)")
     else:
         fig.add_vline(x=takt, line=dict(color=MAL, dash="dash", width=2), annotation_text=f"Takt {takt:.0f} s",
                       annotation_font=dict(color=MAL, size=12))
@@ -321,10 +324,13 @@ with tabs[0]:
             x=[NOM_EST[e].split(" · ")[0] for e in r["Estación"]], y=r["Media"],
             marker_color=[C_EST[e] for e in r["Estación"]], marker_line=dict(color="white", width=2),
             error_y=dict(type="data", array=r["Desv"], color="#8a8f99", thickness=1.5, width=6),
-            text=[f"{v:.0f} s" for v in r["Media"]], textposition="outside", cliponaxis=False,
+            text=[f"<b>{v:.0f} s</b>" for v in r["Media"]], textposition="inside", insidetextanchor="start",
+            textfont=dict(color="white", size=14),
             hovertemplate="%{x}<br>Ciclo medio: %{y:.1f} s<extra></extra>"))
         linea_takt(fig, TAKT)
-        estilo(fig, "Tiempo de ciclo promedio por estación vs takt (barra de error = 1 desv. est.)", 400)
+        estilo(fig, "Ciclo promedio por estación vs takt", 430)
+        fig.add_annotation(text="Barra de error = ±1 desviación estándar", xref="paper", yref="paper", x=0, y=1.06,
+                           showarrow=False, xanchor="left", font=dict(size=11, color=TINTA2))
         fig.update_yaxes(title="Segundos", range=[0, max(r["Media"] + r["Desv"]) * 1.2])
         mostrar(fig, "Resumen", "Ciclo promedio por estación vs takt")
 
