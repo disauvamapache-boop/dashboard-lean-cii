@@ -116,16 +116,19 @@ TABLAS: list[tuple[str, str, pd.DataFrame]] = []
 # =============================================================================
 # UTILIDADES DE PRESENTACIÓN
 # =============================================================================
-def estilo(fig: go.Figure, titulo: str | None = None, alto: int = 400) -> go.Figure:
+def estilo(fig: go.Figure, titulo: str | None = None, alto: int = 400, sub: str | None = None) -> go.Figure:
+    texto = titulo
+    if titulo and sub:
+        texto = f"{titulo}<br><span style='font-size:11.5px;color:{TINTA2};font-family:Inter'>{sub}</span>"
     fig.update_layout(
         template="plotly_white", height=alto,
-        title=dict(text=titulo, x=0, xanchor="left", font=dict(size=15, color=MARINO, family="Montserrat, sans-serif"))
-        if titulo else None,
+        title=dict(text=texto, x=0.01, xanchor="left", y=0.985, yref="container", yanchor="top",
+                   font=dict(size=15, color=MARINO, family="Montserrat, sans-serif")) if titulo else None,
         font=dict(family="Inter, Segoe UI, sans-serif", size=12.5, color=TINTA),
-        margin=dict(l=10, r=10, t=54 if titulo else 14, b=10),
+        margin=dict(l=10, r=10, t=(105 if sub else 88) if titulo else 30, b=10),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         hoverlabel=dict(bgcolor="white", font_size=12, bordercolor="#d0d4dc"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1, title_text=""),
+        legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1, title_text=""),
         barcornerradius=4, bargap=0.28,
     )
     fig.update_xaxes(gridcolor=REJILLA, zeroline=False, linecolor="#d0d4dc", title_font=dict(color=TINTA2))
@@ -328,9 +331,7 @@ with tabs[0]:
             textfont=dict(color="white", size=14),
             hovertemplate="%{x}<br>Ciclo medio: %{y:.1f} s<extra></extra>"))
         linea_takt(fig, TAKT)
-        estilo(fig, "Ciclo promedio por estación vs takt", 430)
-        fig.add_annotation(text="Barra de error = ±1 desviación estándar", xref="paper", yref="paper", x=0, y=1.06,
-                           showarrow=False, xanchor="left", font=dict(size=11, color=TINTA2))
+        estilo(fig, "Ciclo promedio por estación vs takt", 440, sub="Barra de error = ±1 desviación estándar")
         fig.update_yaxes(title="Segundos", range=[0, max(r["Media"] + r["Desv"]) * 1.2])
         mostrar(fig, "Resumen", "Ciclo promedio por estación vs takt")
 
@@ -359,7 +360,7 @@ with tabs[1]:
                                  marker=dict(size=6, opacity=.75, line=dict(color="white", width=1)),
                                  customdata=g["Ciclo"], hovertemplate="Carro %{customdata}<br>%{y:.1f} s<extra></extra>"))
         linea_takt(fig, TAKT)
-        estilo(fig, "Distribución del tiempo de ciclo (cada punto es un carro; ┄ = media)", 420)
+        estilo(fig, "Distribución del tiempo de ciclo", 450, sub="Cada punto es un carro · línea punteada = media")
         fig.update_layout(showlegend=False)
         fig.update_yaxes(title="Segundos")
         mostrar(fig, "Tiempos y desempeño", "Distribución del tiempo de ciclo")
@@ -373,7 +374,9 @@ with tabs[1]:
                                      marker=dict(size=7, line=dict(color="white", width=1.5)),
                                      hovertemplate="Carro %{x}<br>%{y:.1f} s<extra>" + e + "</extra>"))
         linea_takt(fig, TAKT)
-        estilo(fig, "Tiempo de ciclo por carro y estación", 420)
+        estilo(fig, "Tiempo de ciclo por carro y estación", 450, sub="Línea roja = takt")
+        fig.update_layout(legend=dict(orientation="h", y=-0.28, yanchor="top", x=0, xanchor="left"),
+                          margin=dict(b=70))
         fig.update_xaxes(title="Número de carro (ciclo)", dtick=2)
         fig.update_yaxes(title="Segundos")
         mostrar(fig, "Tiempos y desempeño", "Tiempo de ciclo por carro")
@@ -408,7 +411,7 @@ with tabs[1]:
                        marker=dict(symbol="diamond", size=10, color=NARANJA_MARCA, line=dict(color="white", width=1.5)),
                        hovertemplate="%{x}<br>Fabricación: %{y:.1f} min<extra></extra>"),
         ])
-        estilo(fig, "Lead time y tiempo de fabricación por carro", 420)
+        estilo(fig, "Lead time y tiempo de fabricación por carro", 440)
         fig.update_yaxes(title="Minutos")
         fig.update_xaxes(tickangle=-60)
         mostrar(fig, "Tiempos y desempeño", "Lead time por carro")
@@ -450,8 +453,8 @@ with tabs[1]:
                                text=[f"{n} eventos · {s / 60:.1f} min" for n, s in zip(g["n"], g["s"])],
                                textposition="outside", cliponaxis=False,
                                hovertemplate="%{y}<br>%{x:.2f} min<extra></extra>"))
-        estilo(fig, "Tiempo de espera por causa", 330)
-        fig.update_xaxes(title="Minutos", range=[0, (g["s"].max() / 60) * 1.45])
+        estilo(fig, "Tiempo de espera por causa", 360)
+        fig.update_xaxes(title="Minutos", range=[0, (g["s"].max() / 60) * 2.1])
         mostrar(fig, "Tiempos y desempeño", "Esperas por causa")
 
     def e4_desglose():
@@ -462,7 +465,7 @@ with tabs[1]:
             fig.add_trace(go.Bar(x=c["Código"], y=c[col], name=nom, marker_color=colr,
                                  marker_line=dict(color="white", width=1),
                                  hovertemplate="%{x}<br>" + nom + ": %{y:.1f} s<extra></extra>"))
-        estilo(fig, "Estación 4: inspección, transporte y empaque por carro", 330)
+        estilo(fig, "Estación 4: tiempo por carro", 360, sub="Inspección + transporte + empaque")
         fig.update_layout(barmode="stack")
         fig.update_yaxes(title="Segundos")
         fig.update_xaxes(tickangle=-60)
@@ -493,11 +496,13 @@ with tabs[1]:
         fig = go.Figure(go.Bar(
             x=[f"Día {d}<br>{f:%d/%m}" if hasattr(f, "strftime") else f"Día {d}" for d, f in zip(jor["Día"], jor["Fecha"])],
             y=jor["Duración real (s)"] / 60, marker_color=MARINO,
-            text=[f"{v / 60:.0f} min" for v in jor["Duración real (s)"]], textposition="outside", cliponaxis=False,
+            text=[f"<b>{v / 60:.0f} min</b>" for v in jor["Duración real (s)"]], textposition="inside",
+            insidetextanchor="start", textfont=dict(color="white", size=13),
             hovertemplate="%{x}<br>%{y:.1f} min<extra></extra>"))
-        fig.add_hline(y=PLAN / 60, line=dict(color=MAL, dash="dash", width=2), annotation_text=f"Plan {PLAN / 60:.0f} min",
-                      annotation_font=dict(color=MAL))
-        estilo(fig, "Duración real de cada jornada (de la primera a la última marca de tiempo)", 330)
+        fig.add_hline(y=PLAN / 60, line=dict(color=MAL, dash="dash", width=2), annotation_text=f"<b>Plan {PLAN / 60:.0f} min</b>",
+                      annotation_position="top left", annotation_font=dict(color=MAL),
+                      annotation_bgcolor="rgba(255,255,255,0.85)")
+        estilo(fig, "Duración real de cada jornada", 380, sub="De la primera a la última marca de tiempo del día")
         fig.update_yaxes(title="Minutos", range=[0, max(jor["Duración real (s)"].max(), PLAN) / 60 * 1.2])
         mostrar(fig, "Tiempos y desempeño", "Duración de jornadas")
 
@@ -505,7 +510,12 @@ with tabs[1]:
     with a:
         seguro(jornadas_graf)
     with b:
-        tabla(paros.assign(**{"Duración (s)": paros["Duración (s)"].round(2)}), "Tiempos y desempeño", "Paros", alto=330)
+        pt = paros.assign(**{"Duración (s)": paros["Duración (s)"].round(1),
+                             "Ciclo": paros["Ciclo"].map(lambda c: "—" if pd.isna(c) else str(int(c)))})
+        pt["Duración (s)"] = pt["Duración (s)"].map(lambda v: "—" if pd.isna(v) else f"{v:.1f}")
+        pt.loc[~pt["Medida"] & (pt["Tipo de paro"] == "No programado"), "Duración (s)"] = "sin medir"
+        tabla(pt[["Tipo de paro", "Estación", "Día", "Ciclo", "Duración (s)", "Causa detallada"]],
+              "Tiempos y desempeño", "Paros", alto=380)
     jt = jor.assign(Inicio=jor["Inicio"].map(pr.hhmm), Fin=jor["Fin"].map(pr.hhmm),
                     **{"Duración real (min)": (jor["Duración real (s)"] / 60).round(1)})
     tabla(jt[["Día", "Fecha", "Inicio", "Fin", "Duración real (min)", "Diferencia vs plan (min)"]].round(1),
@@ -567,7 +577,7 @@ with tabs[2]:
         ])
         fig.add_hline(y=R["capacidad_takt"], line=dict(color=MAL, dash="dash", width=2),
                       annotation_text=f"Requerido por takt: {R['capacidad_takt']:.0f} carros/h", annotation_font=dict(color=MAL))
-        estilo(fig, "Productividad diaria (con la duración real de cada jornada)", 380)
+        estilo(fig, "Productividad diaria", 400, sub="Con la duración real de cada jornada")
         fig.update_yaxes(title="Carros por hora", range=[0, R["capacidad_takt"] * 1.25])
         mostrar(fig, "Producción y productividad", "Productividad diaria")
 
@@ -582,7 +592,7 @@ with tabs[2]:
         ])
         fig.add_hline(y=R["capacidad_takt"], line=dict(color=MAL, dash="dash", width=2),
                       annotation_text="Requerido por takt", annotation_font=dict(color=MAL))
-        estilo(fig, "Capacidad por estación vs producción real (carros/h)", 380)
+        estilo(fig, "Capacidad vs producción real", 400, sub="Carros por hora · capacidad = 3600 / ciclo medio")
         fig.update_yaxes(title="Carros por hora")
         mostrar(fig, "Producción y productividad", "Capacidad por estación")
 
@@ -641,7 +651,7 @@ with tabs[3]:
         ])
         fig.add_hline(y=80, line=dict(color=MAL, dash="dot", width=1.5), annotation_text="80 %",
                       annotation_font=dict(color=MAL))
-        estilo(fig, "Pareto de defectos de proceso (azul = pocos vitales)", 460)
+        estilo(fig, "Pareto de defectos de proceso", 480, sub="Azul = pocos vitales (≈80 % de los casos)")
         fig.update_yaxes(title="Porcentaje (%)", range=[0, 108])
         fig.update_xaxes(tickangle=-30)
         mostrar(fig, "Defectos y calidad", "Pareto de defectos de proceso")
@@ -675,7 +685,7 @@ with tabs[3]:
                                      hovertemplate="%{customdata}<br>Distancia %{x} cm<br>Desviación %{y} cm<extra></extra>"))
         fig.add_annotation(x=200, y=pr.LIM_DESV, text="Zona de especificación", showarrow=False, yshift=10,
                            font=dict(color="#006c10", size=11))
-        estilo(fig, "Distancia vs desviación lateral de cada carro (CTQ: 200 ± 5 cm · desviación ≤ 5 cm)", 440)
+        estilo(fig, "Distancia vs desviación lateral por carro", 460, sub="CTQ: 200 ± 5 cm y desviación ≤ 5 cm · zona verde = cumple")
         fig.update_xaxes(title="Distancia recorrida (cm)")
         fig.update_yaxes(title="Desviación lateral (cm)")
         mostrar(fig, "Defectos y calidad", "Distancia vs desviación")
@@ -684,7 +694,7 @@ with tabs[3]:
         t = R["defectos_producto"]
         fig = go.Figure(go.Bar(x=t["Frecuencia"], y=t["Defecto de producto"], orientation="h", marker_color=MAL,
                                text=t["Frecuencia"], textposition="outside", cliponaxis=False))
-        estilo(fig, "Defectos del producto terminado", 440)
+        estilo(fig, "Defectos del producto terminado", 460)
         fig.update_xaxes(title="Carros", range=[0, max(t["Frecuencia"].max(), 1) * 1.3])
         mostrar(fig, "Defectos y calidad", "Defectos de producto")
 
@@ -746,7 +756,7 @@ with tabs[4]:
                                text=[f"{c} · {p:.1f} %" for c, p in zip(v["Clasificación"], v["%"])],
                                textposition="outside", cliponaxis=False,
                                hovertemplate="%{y}<br>%{x:.1f} min<extra></extra>"))
-        estilo(fig, "Tiempo por actividad (azul = VA, naranja = NVA)", 380)
+        estilo(fig, "Tiempo por actividad", 400, sub="Azul = agrega valor (VA) · naranja = no agrega valor (NVA)")
         fig.update_xaxes(title="Minutos", range=[0, v["Tiempo (s)"].max() / 60 * 1.35])
         mostrar(fig, "Desperdicios y eficiencia", "VA vs NVA por actividad")
 
@@ -759,7 +769,7 @@ with tabs[4]:
                    marker_line=dict(color="white", width=2)),
         ])
         fig.update_layout(barmode="stack")
-        estilo(fig, "VA y NVA por estación", 380)
+        estilo(fig, "VA y NVA por estación", 400)
         fig.update_yaxes(title="Minutos")
         mostrar(fig, "Desperdicios y eficiencia", "VA y NVA por estación")
 
@@ -782,7 +792,7 @@ with tabs[4]:
                                  marker_line=dict(color="white", width=2), customdata=q["Frecuencia"].fillna(0),
                                  hovertemplate="%{x}<br>%{y:.1f} min · %{customdata} eventos<extra>" + e + "</extra>"))
         fig.update_layout(barmode="stack")
-        estilo(fig, "Tiempo en ciclos con desperdicio, por tipo y estación", 400)
+        estilo(fig, "Desperdicios por tipo y estación", 420, sub="Tiempo de los ciclos marcados con algún desperdicio en «Tipo de ciclo»")
         fig.update_yaxes(title="Minutos")
         mostrar(fig, "Desperdicios y eficiencia", "Desperdicios por tipo")
 
