@@ -11,7 +11,7 @@ from datetime import datetime
 
 import streamlit as st
 
-st.set_page_config(page_title="Dashboard DMAIC · Columbia Improvement Industry", page_icon="🏭", layout="wide",
+st.set_page_config(page_title="Dashboard DMAIC · Columbia Improvement Industry", page_icon="", layout="wide",
                    initial_sidebar_state="expanded")
 
 import buscador  # noqa: E402
@@ -34,10 +34,9 @@ with st.sidebar:
                     unsafe_allow_html=True)
     st.markdown(f"<div style='font-size:.82rem;color:{ui.TINTA2};margin:-4px 0 10px 0'><i>«{ui.FILOSOFIA}»</i></div>",
                 unsafe_allow_html=True)
-    buscador.widget()
-    st.divider()
-    st.toggle("🖥️ Modo presentación (letra grande)", key="presentacion")
-    with st.expander("📡 Fuente de datos (semana con mejoras)"):
+    st.caption("El buscador está arriba de cada página.")
+    st.toggle("Modo presentación (letra grande)", key="presentacion")
+    with st.expander("Fuente de datos (semana con mejoras)"):
         sub = st.file_uploader("¿Sin internet? Sube el Excel del Sheet", type=["xlsx"],
                                help="Archivo → Descargar → Microsoft Excel (.xlsx)")
         if sub is not None:
@@ -45,19 +44,20 @@ with st.sidebar:
                                                 "hora": datetime.now(ui.ZONA).strftime("%d/%m/%Y %H:%M:%S")}
         else:
             st.session_state.pop("excel_subido", None)
-        if st.button("🔄 Actualizar datos ahora"):
+        if st.button("Actualizar datos ahora"):
             st.cache_data.clear()
             st.rerun()
-        st.markdown(f"[📄 Abrir el Google Sheet]({datos.url_sheet()})")
+        st.markdown(f"[Abrir el Google Sheet]({datos.url_sheet()})")
         st.caption(f"Se vuelve a leer cada {datos.REFRESCO_S} s.")
 
 # =============================================================================
 # NAVEGACIÓN SUPERIOR
 # =============================================================================
+buscador.widget()
 cols = st.columns(len(nav.PAGINAS))
 for col, (pid, ic, nom, _, desc) in zip(cols, nav.PAGINAS):
     with col:
-        ui.boton(f"{ic} {nom}", key=f"nav_{pid}", type="primary" if pid == PAG else "secondary",
+        ui.boton(f"{ic} · {nom}" if ic else nom, key=f"nav_{pid}", type="primary" if pid == PAG else "secondary",
                  on_click=nav.ir, args=(pid,), help=desc)
 
 # =============================================================================

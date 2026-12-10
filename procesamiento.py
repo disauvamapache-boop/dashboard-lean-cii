@@ -679,7 +679,7 @@ def revisar(d: dict, R: dict) -> list[str]:
         vac = int(p[["Distancia (cm)", "Desviación (cm)", "Tiempo recorrido (s)"]].isna().sum().sum())
         if vac:
             notas.append(f"E4 Pruebas tiene <b>{vac}</b> celdas vacías.")
-    return notas
+    return ["⚠️ " + n for n in notas]
 
 
 # ---------------------------------------------------------------------------

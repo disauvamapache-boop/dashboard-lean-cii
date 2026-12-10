@@ -61,7 +61,7 @@ A3 = {
 def render():
     import streamlit as st
     from ui import (AMBAR_MARCA as AMBAR, AQUA, BIEN, MAL, MARINO, NARANJA_MARCA as NARANJA, TINTA2, VINO, estilo,
-                    imagen, kgrid, kpi, mostrar, secciones, seccion, seguro, tabla)
+                    chips, imagen, kgrid, kpi, mostrar, secciones, seccion, seguro, tabla)
     D = cargar()
 
     st.markdown(f"""<style>
@@ -100,46 +100,35 @@ def render():
         gen = dict(comp.get("Datos generales", {}).get("filas", []))
         kgrid(*[kpi(k, f'<span style="font-size:1.05rem">{_e(v)}</span>', "", "", None, c)
                 for (k, v), c in zip(gen.items(), [MARINO, NARANJA, AQUA, AMBAR, VINO])])
-        st.markdown(f'<div class="ficha" style="--c:{MARINO}"><div class="ft">Proyecto</div>'
-                    f'<div class="fb" style="font-size:1.02rem"><b>{_e(C["proyecto"])}</b></div></div>',
-                    unsafe_allow_html=True)
-        a, b = st.columns(2)
-        a.markdown(ficha("Declaración del problema", f"<p>{_e(C['problema'])}</p>" + lista(C["evidencia"]), MAL, ""),
-                   unsafe_allow_html=True)
-        b.markdown(ficha("Objetivo", _e(comp.get("Objetivo", {}).get("texto", "")), BIEN, ""), unsafe_allow_html=True)
-        st.markdown(ficha("Caso de negocio", _e(comp.get("Caso de negocio", {}).get("texto", "")), AMBAR, ""),
-                    unsafe_allow_html=True)
 
-        seccion("Variables del proyecto")
-        a, b = st.columns([1, 1.3])
-        a.markdown(ficha("Variables de respuesta (Y)", lista(C["ys"]) + f"<p style='margin-top:8px'><b>CTQ de producto:</b> "
-                         f"{_e(C['ctq_producto'].split(':', 1)[-1])}</p>", NARANJA, ""), unsafe_allow_html=True)
-        b.markdown(ficha("Factores (X)", lista(C["xs"]), AQUA, ""), unsafe_allow_html=True)
-        st.markdown("**Metas del proyecto**")
-        st.markdown('<div class="chipz">' + "".join(f"<span>{_e(m)}</span>" for m in C["metas"]) + "</div>",
-                    unsafe_allow_html=True)
+        seccion("El problema en cifras")
+        kgrid(kpi("Scrap", "94.44", "%", "17 de 18 carros (E6)", ("alerta", "Meta ≤ 5 %"), MAL),
+              kpi("Capacidad", "−0.13", "Ppk", "Pp 0.19 · clase 4", ("alerta", "Meta ≥ 1.33"), VINO),
+              kpi("Defectos", "708,998", "PPM", "Ciclos fuera de especificación", ("alerta", "Meta 3.4 PPM"), NARANJA),
+              kpi("Cuello de botella", "E5", "", "691.86 s vs takt 540 s", ("alerta", "128 % del takt"), AMBAR),
+              kpi("Costo unitario", "$1,726.66", "MXN", "$43,166.40 MXN por semana", None, MARINO))
 
-        a, b = st.columns(2)
+        a, b = st.columns([1, 1])
         with a:
-            seccion("CTQ's del cliente")
-            f = comp.get("CTQ's del cliente", {}).get("filas", [])
-            if f:
-                tabla(pd.DataFrame(f[1:], columns=f[0]))
+            seccion("Objetivo")
+            st.markdown('<div class="hall" style="border-left-color:#0aac23">Reducir la variabilidad, mejorar el flujo y '
+                        'cumplir los CTQ del cliente con Lean Six Sigma (DMAIC).</div>', unsafe_allow_html=True)
+            st.markdown(chips(C["metas"]), unsafe_allow_html=True)
         with b:
-            seccion("Línea base")
-            f = comp.get("Línea base", {}).get("filas", [])
-            if f:
-                tabla(pd.DataFrame(f[1:], columns=f[0]))
+            seccion("Variables del proyecto")
+            st.markdown("**Respuestas (Y)**")
+            st.markdown(chips([y.split("(")[0].strip() for y in C["ys"]]), unsafe_allow_html=True)
+            st.markdown("**Factores (X)**")
+            st.markdown(chips([x.split("(")[0].strip() for x in C["xs"]]), unsafe_allow_html=True)
 
-        seccion("Alcance, beneficios y costos")
-        dentro, _, fuera = C["dentro_fuera"].partition("\n")
-        a, b, c = st.columns(3)
-        a.markdown(ficha("Inicio → Fin", _e(C["alcance"]), MARINO, ""), unsafe_allow_html=True)
-        b.markdown(ficha("Dentro / fuera del alcance", f"<p>{_e(dentro.replace('Dentro:', '').strip())}</p>"
-                         f"<p>{_e(fuera.replace('Fuera:', '').strip())}</p>", AQUA, ""), unsafe_allow_html=True)
-        c.markdown(ficha("Beneficio y costo", _e(C["beneficios"]), AMBAR, ""), unsafe_allow_html=True)
+        seccion("CTQ's del cliente")
+        f = comp.get("CTQ's del cliente", {}).get("filas", [])
+        if f:
+            paleta = [MARINO, NARANJA, AQUA, AMBAR, VINO, BIEN, MAL, MARINO, NARANJA]
+            kgrid(*[kpi(n, f'<span style="font-size:1.05rem">{_e(v)}</span>', "", "", None, paleta[i % len(paleta)])
+                    for i, (n, v) in enumerate(f[1:])])
 
-        seccion("Hitos DMAIC (registrados en el Charter)")
+        seccion("Hitos DMAIC")
         estados = []
         for hh in C["hitos"]:
             fase = hh[0].rstrip(":")
@@ -148,39 +137,49 @@ def render():
             estados.append(f'<div class="st {clase}"><div class="dot"></div><b>{_e(fase)}</b>{_e(est)}</div>')
         st.markdown('<div class="tl">' + "".join(estados) + "</div>", unsafe_allow_html=True)
 
-        a, b = st.columns(2)
-        with a:
-            seccion("Riesgos principales")
-            f = comp.get("Riesgos principales", {}).get("filas", [])
-            if f:
-                tabla(pd.DataFrame(f[1:], columns=f[0]))
-        with b:
-            seccion("Equipo y roles")
-            f = comp.get("Equipo y roles", {}).get("filas", [])
-            if f:
-                tabla(pd.DataFrame(f[1:], columns=f[0]))
-        st.markdown("**Integrantes · Equipo 1**")
-        st.markdown('<div class="chipz">' + "".join(f"<span>{_e(n)}</span>" for n in C["integrantes"]) + "</div>",
-                    unsafe_allow_html=True)
-        apr = comp.get("Aprobación", {}).get("filas", [])
-        if apr:
-            firmas = [x.replace("_", "").replace("\n\n", "\n").strip() for x in apr[0] if x]
-            st.markdown('<div class="chipz">' + "".join(
-                f"<span>{_e(fz.splitlines()[0])} — {_e(fz.splitlines()[-1])}</span>" for fz in firmas) + "</div>",
-                unsafe_allow_html=True)
+        with st.expander("🔎 Problema, objetivo y caso de negocio (texto completo)"):
+            st.markdown(ficha("Declaración del problema", f"<p>{_e(C['problema'])}</p>" + lista(C["evidencia"]), MAL, ""),
+                        unsafe_allow_html=True)
+            st.markdown(ficha("Objetivo", _e(comp.get("Objetivo", {}).get("texto", "")), BIEN, ""), unsafe_allow_html=True)
+            st.markdown(ficha("Caso de negocio", _e(comp.get("Caso de negocio", {}).get("texto", "")), AMBAR, ""),
+                        unsafe_allow_html=True)
+            st.markdown(ficha("Variables (texto completo)", lista(C["ys"] + C["xs"]), AQUA, ""), unsafe_allow_html=True)
+        with st.expander("🔎 Alcance, beneficios y costos"):
+            dentro, _, fuera = C["dentro_fuera"].partition("\n")
+            st.markdown(ficha("Inicio → Fin", _e(C["alcance"]), MARINO, ""), unsafe_allow_html=True)
+            st.markdown(ficha("Dentro / fuera del alcance", f"<p><b>Dentro:</b> {_e(dentro.replace('Dentro:', '').strip())}</p>"
+                              f"<p><b>Fuera:</b> {_e(fuera.replace('Fuera:', '').strip())}</p>", AQUA, ""), unsafe_allow_html=True)
+            st.markdown(ficha("Beneficio y costo", _e(C["beneficios"]), AMBAR, ""), unsafe_allow_html=True)
+        with st.expander("🔎 Línea base, riesgos, equipo y aprobación"):
+            for t in ("Línea base", "Riesgos principales", "Equipo y roles"):
+                f = comp.get(t, {}).get("filas", [])
+                if f:
+                    st.markdown(f"**{t}**")
+                    tabla(pd.DataFrame(f[1:], columns=f[0]))
+            st.markdown(chips(C["integrantes"]), unsafe_allow_html=True)
+            apr = comp.get("Aprobación", {}).get("filas", [])
+            if apr:
+                firmas = [x.replace("_", "").replace("\n\n", "\n").strip() for x in apr[0] if x]
+                st.markdown(chips([f"{fz.splitlines()[0]} — {fz.splitlines()[-1]}" for fz in firmas]), unsafe_allow_html=True)
 
     # ------------------------------------------------------------------ A3
     if SEC == OPC[1]:
         kgrid(kpi("Líder del A3", f'<span style="font-size:1.05rem">{_e(A3["lider"])}</span>', "", "", None, MARINO),
               kpi("Fecha", f'<span style="font-size:1.05rem">{_e(A3["fecha"])}</span>', "", "", None, AMBAR),
               kpi("Cuello de botella", "E5", "", "710 s vs takt 540 s (semana 2)", ("alerta", "131 % del takt"), MAL))
-        a, b = st.columns(2)
-        with a:
-            st.markdown(ficha("1 · Antecedentes y problema", _e(A3["problema"]), MAL, ""), unsafe_allow_html=True)
-            st.markdown(ficha("2 · Situación actual", _e(A3["situacion"]), AMBAR, ""), unsafe_allow_html=True)
-        with b:
-            st.markdown(ficha("4 · Objetivos", lista(A3["objetivos"]), BIEN, ""), unsafe_allow_html=True)
-            st.markdown(ficha("5 · Contramedidas", "".join(f"<p><b>{_e(t)}:</b> {_e(x)}</p>" for t, x in A3["contramedidas"]),
+        st.markdown('<div class="hall" style="border-left-color:#dc3c3d"><b>Problema:</b> la línea no cumple las '
+                    'especificaciones del cliente (distancia, desviación, tiempo, productividad, scrap y capacidad).</div>',
+                    unsafe_allow_html=True)
+        st.markdown("**Objetivos**")
+        st.markdown(chips(["Distancia 200 ± 5 cm", "Desviación lateral ≤ 5 cm", "Tiempo de recorrido estandarizado"]),
+                    unsafe_allow_html=True)
+        cols = st.columns(3)
+        for col, (t, x), c in zip(cols, A3["contramedidas"], [MARINO, NARANJA, AQUA]):
+            col.markdown(ficha(t, _e(x.split(";")[0].split(".")[0] + "."), c, ""), unsafe_allow_html=True)
+        with st.expander("🔎 Texto completo del A3"):
+            st.markdown(ficha("Antecedentes y problema", _e(A3["problema"]), MAL, ""), unsafe_allow_html=True)
+            st.markdown(ficha("Situación actual", _e(A3["situacion"]), AMBAR, ""), unsafe_allow_html=True)
+            st.markdown(ficha("Contramedidas", "".join(f"<p><b>{_e(t)}:</b> {_e(x)}</p>" for t, x in A3["contramedidas"]),
                               AQUA, ""), unsafe_allow_html=True)
 
         def tc_t1_actual():
@@ -199,11 +198,13 @@ def render():
             fig.update_yaxes(title="Segundos", range=[0, 1000])
             mostrar(fig, "Definir", "A3 · T-1 vs actual")
         seguro(tc_t1_actual)
-        seccion("3 · Análisis de causa raíz (Ishikawa)")
+        seccion("Análisis de causa raíz (Ishikawa)")
         imagen(RAIZ / "assets" / "a3_ishikawa.png")
         a, b = st.columns([1, 1.1])
         with a:
-            st.markdown(ficha("6 · Seguimiento y confirmación", lista(A3["seguimiento"]), VINO, ""), unsafe_allow_html=True)
+            seccion("Seguimiento")
+            st.markdown(chips(["Registro de tiempos de ciclo", "Listas de verificación por estación",
+                               "Evaluar efectividad de los cambios"]), unsafe_allow_html=True)
         with b:
             seccion("Cronograma DMAIC (semanas)")
             imagen(RAIZ / "assets" / "a3_cronograma.png")

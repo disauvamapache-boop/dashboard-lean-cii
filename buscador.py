@@ -118,7 +118,7 @@ def _ir_y_limpiar(pag, claves):
 def widget():
     """Buscador en la parte superior de todas las páginas."""
     q = st.text_input("Buscar en el dashboard", key="busqueda", label_visibility="collapsed",
-                      placeholder=" Buscar en todo el dashboard: takt, scrap, Gage, Pareto, kanban, CTQ, E3, lead time…")
+                      placeholder="🔎  Buscar en todo el dashboard: takt, scrap, Gage, Pareto, kanban, CTQ, E3, lead time…")
     if not q:
         return
     r = buscar(q)

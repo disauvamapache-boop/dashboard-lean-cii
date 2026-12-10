@@ -289,8 +289,8 @@ def secciones(pagina: str, opciones: list[str]) -> str:
 
 
 def pendiente(titulo: str, esperado: list[str]):
-    st.markdown(f'<div class="pend"><b>{e(titulo)}</b><br>Esta sección se completa con los entregables del equipo:'
-                f'{lista(esperado)}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="pend">⏳ <b>{e(titulo)}</b> · en espera de entregables{chips(esperado)}</div>',
+                unsafe_allow_html=True)
 
 
 def pie(texto: str = ""):

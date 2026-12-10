@@ -92,7 +92,7 @@ def render():
         with izq:
             seguro(ciclo_vs_takt)
         with der:
-            st.markdown('<div class="seccion">Hallazgos clave</div>', unsafe_allow_html=True)
+            st.markdown('<div class="seccion">💡 Hallazgos clave</div>', unsafe_allow_html=True)
             for ico, txt in HALL:
                 st.markdown(f'<div class="hall">{ico} {txt}</div>', unsafe_allow_html=True)
             st.caption("Estos textos se reescriben solos cuando cambian los datos del Sheet.")
@@ -170,10 +170,9 @@ def render():
             fig.update_xaxes(tickangle=-60)
             mostrar(fig, "Tiempos y desempeño", "Lead time por carro")
         seguro(lead_time_carro)
-        st.markdown('<div class="nota">ℹ<b>Tiempo de fabricación</b> = suma del trabajo neto del carro en E1–E4. Como las estaciones '
-                    'fabrican sus partes en paralelo, puede ser mayor que el lead time. <b>Lead time</b> = desde la primera '
-                    'operación del carro en cualquier estación hasta que sale de E3, más su inspección y empaque en E4 '
-                    '(contando solo tiempo dentro de la jornada).</div>', unsafe_allow_html=True)
+        st.markdown('<div class="nota">ℹ️ <b>Fabricación</b> = trabajo neto del carro (E1–E4); puede superar al lead time porque '
+                    'las estaciones trabajan en paralelo. <b>Lead time</b> = de la 1.ª operación a la salida de E4, solo en '
+                    'tiempo de turno.</div>', unsafe_allow_html=True)
         tabla(lt.assign(**{"Lead time (min)": (lt["Lead time (s)"] / 60).round(2),
                            "Fabricación (min)": (lt["Tiempo de fabricación (s)"] / 60).round(2)}).round(2),
               "Tiempos y desempeño", "Lead time por carro", alto=260)
@@ -373,8 +372,8 @@ def render():
             seguro(wip_graf)
         with b:
             tabla(R["wip"], "Producción y productividad", "Registro de WIP")
-            st.markdown('<div class="nota">El WIP se toma de las observaciones que empiezan con «WIP:», que son el registro '
-                        'confiable del equipo. Si una pieza no trae número, se cuenta como 1.</div>', unsafe_allow_html=True)
+            st.markdown('<div class="nota">ℹ️ WIP tomado de las observaciones «WIP:» (sin cantidad = 1 pieza).</div>',
+                        unsafe_allow_html=True)
 
     # =============================================================================
     # 3 · DEFECTOS Y PÉRDIDAS DE CALIDAD
@@ -458,13 +457,13 @@ def render():
                 seguro(dispersion_pruebas)
             with b:
                 seguro(defectos_producto)
-            st.markdown(f'<div class="nota">Validación: la regla «195 ≤ distancia ≤ 205 cm y desviación ≤ 5 cm» reproduce la '
+            st.markdown(f'<div class="nota">🔎 Validación: la regla «195 ≤ distancia ≤ 205 cm y desviación ≤ 5 cm» reproduce la '
                         f'columna CUMPLE del Sheet en <b>{R.get("regla_cumple_coincide", 0)} de {len(R["pruebas"])}</b> carros.</div>',
                         unsafe_allow_html=True)
 
         with st.expander("Clasificación de defectos (para validar con el equipo)", expanded=False):
             tabla(R["defectos"].round(2), "Defectos y calidad", "Clasificación de defectos de proceso", alto=320)
-            st.markdown("<div class='nota'>Las categorías salen de palabras clave en «Observaciones». Para cambiar una regla, "
+            st.markdown("<div class='nota'>ℹ️ Las categorías salen de palabras clave en «Observaciones». Para cambiar una regla, "
                         "edita <code>REGLAS_DEFECTO</code> en <code>procesamiento.py</code>.</div>", unsafe_allow_html=True)
         with st.expander("Retrabajos registrados en proceso"):
             tabla(rt["detalle"].round(2), "Defectos y calidad", "Retrabajos en proceso")

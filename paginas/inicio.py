@@ -6,58 +6,36 @@ import streamlit as st
 
 import navegacion as nav
 from ui import (AMBAR_MARCA, AQUA, BIEN, CARRO, EMPRESA, EMPRESA_CORTO, FILOSOFIA, LOGO, MAL, MARINO, NARANJA_MARCA, RAIZ,
-                SEDE, VINO, b64, boton, chips, e, ficha, imagen, lista, seccion, secciones, tabla)
+                SEDE, VINO, b64, boton, chips, e, ficha, imagen, kgrid, kpi, lista, seccion, secciones, tabla)
 
 # =============================================================================
 # TEXTOS DE LA EMPRESA (puedes editarlos libremente)
 # =============================================================================
-QUIENES = (f"{EMPRESA_CORTO} es una firma de consultoría en ingeniería industrial especializada en Lean Six Sigma. "
-           "Diseñamos, medimos, analizamos, mejoramos y controlamos sistemas de manufactura para que cada producto "
-           "cumpla, de forma repetible, lo que el cliente espera. Trabajamos con datos: cada decisión de nuestra línea "
-           "está respaldada por mediciones, estadística y evidencia verificable en tiempo real.")
-MISION = ("Transformar los procesos productivos de nuestros clientes en sistemas robustos, estables y medibles, aplicando "
-          "Lean Six Sigma y la metodología DMAIC para reducir la variabilidad, eliminar desperdicios y entregar productos "
-          "que cumplan con cada especificación crítica de calidad.")
-VISION = ("Ser la consultora de referencia en manufactura de precisión e industria 4.0 en México, reconocida por convertir "
-          "datos en decisiones y por entregar procesos capaces, trazables y sustentables.")
-VALORES = [
-    ("", "Calidad", "Cada unidad debe cumplir sus CTQ's; la calidad se diseña, no se inspecciona."),
-    ("", "Decisiones con datos", "Medimos antes de opinar: estadística, capacidad y evidencia en cada decisión."),
-    ("", "Mejora continua", "Buscamos siempre la siguiente mejora: Kaizen, estandarización y control."),
-    ("", "Trabajo en equipo", "Operadores, supervisión y dirección comparten metas, información y resultados."),
-    ("", "Sustentabilidad", "Procesos sin desperdicio y empaques responsables con el medio ambiente."),
-    ("", "Integridad y seguridad", "Transparencia total con el cliente y cuidado de las personas en la línea."),
-]
-SERVICIOS = [
-    ("", "Diseño del proceso", "Métodos estandarizados de transformación y ensamble."),
-    ("", "Diseño de línea", "Distribución, flujo de materiales y balanceo de cargas."),
-    ("", "Análisis estadístico", "MSA (Gage R&R), capacidad de proceso y diseño de experimentos."),
-    ("", "Control de calidad", "Inspección en proceso, criterios de aceptación y prevención de defectos."),
-    ("", "Validación operacional", "Pruebas funcionales en rampa y pista estandarizada."),
-    ("", "Logística y empaque", "Protección del producto, sostenibilidad y almacenamiento."),
-    ("", "Documentación industrial", "Manuales, hojas de instrucción, AMEF y planes de control."),
-    ("", "Control de variabilidad", "Monitoreo continuo de repetibilidad y reproducibilidad."),
-]
-CLIENTE = ("Juguetes Con-Sentidos, empresa de juguetes didácticos en plena expansión nacional e internacional, lanzó el "
-           "proyecto piloto Smart Motion Vehicle: un vehículo de precisión impulsado solo por la energía potencial de una "
-           "rampa estandarizada, sin motores ni electrónica. Las pruebas iniciales mostraron alta variabilidad en distancia "
-           "y tiempo, desviaciones laterales, defectos de ensamble, estaciones desbalanceadas y exceso de scrap.")
-VOC = ("Necesitamos un vehículo capaz de desplazarse de manera consistente y controlada bajo condiciones operacionales "
-       "estandarizadas, fabricado mediante un sistema robusto, eficiente y repetible que garantice calidad, productividad "
-       "y estabilidad en cada unidad producida.")
-CTQS = [["Distancia recorrida", "200 cm ± 5 cm, sin topes ni daños"], ["Desviación lateral", "Máximo 5 cm respecto a la vertical"],
-        ["Tiempo de recorrido", "Estandarizado y estadísticamente estable"], ["Scrap", "< 5 % de la producción"],
-        ["Productividad", "≥ 5 piezas por hora"], ["Estaciones de trabajo", "6 (incluye inspección y empaque)"],
-        ["Capacidad del proceso", "Cp y Cpk ≥ 1.33"], ["Seguridad estructural", "Cero desprendimientos"],
-        ["Empaque", "Resistente, funcional y sustentable"]]
+QUIENES = "Consultoría en ingeniería industrial especializada en Lean Six Sigma: convertimos datos en procesos estables, capaces y medibles."
+MISION = "Transformar procesos productivos en sistemas robustos y medibles, reduciendo variabilidad y desperdicio con DMAIC."
+VISION = "Ser la consultora referente en manufactura de precisión e industria 4.0 en México."
+VALORES = [("", "Calidad", "Se diseña, no se inspecciona"), ("", "Datos", "Medimos antes de decidir"),
+           ("", "Mejora continua", "Siempre hay un siguiente paso"), ("", "Equipo", "Metas y resultados compartidos"),
+           ("", "Sustentabilidad", "Cero desperdicio, empaque responsable"), ("", "Integridad", "Transparencia y seguridad")]
+SERVICIOS = [("", "Diseño del proceso", "Métodos estandarizados"), ("", "Diseño de línea", "Flujo y balanceo"),
+             ("", "Análisis estadístico", "MSA, capacidad y DOE"), ("", "Control de calidad", "Inspección y prevención"),
+             ("", "Validación", "Pruebas en rampa"), ("", "Logística y empaque", "Protección sustentable"),
+             ("", "Documentación", "Manuales, AMEF, planes"), ("", "Control de variabilidad", "Monitoreo continuo")]
+CLIENTE = ("Juguetes Con-Sentidos lanzó el Smart Motion Vehicle: un vehículo de precisión impulsado solo por la energía "
+           "potencial de una rampa. Las pruebas iniciales mostraron variabilidad, desviaciones, defectos y exceso de scrap.")
+VOC = ("Necesitamos un vehículo capaz de desplazarse de manera consistente y controlada, fabricado mediante un sistema "
+       "robusto, eficiente y repetible.")
+CTQS = [["Distancia recorrida", "200 ± 5 cm"], ["Desviación lateral", "≤ 5 cm"], ["Tiempo de recorrido", "Estable"],
+        ["Scrap", "< 5 %"], ["Productividad", "≥ 5 pz/h"], ["Estaciones", "6"], ["Capacidad", "Cp, Cpk ≥ 1.33"],
+        ["Seguridad", "0 desprendimientos"], ["Empaque", "Resistente y sustentable"]]
+REGLAS = ["Sin motores ni electrónica", "Solo energía potencial (rampa)", "6 estaciones balanceadas",
+          "≥ 5 unidades en la validación", "Empaque sustentable + paletizado"]
+VALIDACION = ["Producción en vivo", "Estabilidad y capacidad", "Defensa estadística", "Auditoría técnica", "Validación DMAIC"]
 EQUIPO = [("Lizeth Vargas Canales", "Representante de la Dirección"), ("Saúl Santoyo García", "Supervisor"),
-          ("Jimena E. Frade Caballero", "Encargada de mantenimiento / Operadora 3"),
-          ("Diana Ruiz Ruiz", "Operadora 1"), ("Valeria Padilla Paniagua", "Operadora 2"),
-          ("María José Hernández Ferrer", "Inspectora de Calidad y Empaque de Producto Terminado")]
-CUATRO_CERO = [("", "Datos en vivo", "La semana de producción se lee directo del Google Sheet: al editarlo, todo se recalcula."),
-               ("", "Trazabilidad", "Cada carro (C01…C40) se puede seguir por estación, tiempo, defecto y prueba de calidad."),
-               ("", "Listo para auditoría", "Evidencia por fase, bitácora de correcciones de datos y reporte exportable."),
-               ("", "Hallazgos automáticos", "Los textos de diagnóstico se reescriben solos cuando cambian los datos.")]
+          ("Jimena E. Frade Caballero", "Mantenimiento / Operadora 3"), ("Diana Ruiz Ruiz", "Operadora 1"),
+          ("Valeria Padilla Paniagua", "Operadora 2"), ("María José Hernández Ferrer", "Inspectora de Calidad y Empaque")]
+CUATRO_CERO = [("Datos en vivo", "El Google Sheet alimenta el dashboard"), ("Trazabilidad", "Cada carro, de C01 a C40"),
+               ("Auditoría", "Evidencia por fase, exportable"), ("Hallazgos automáticos", "Se reescriben con los datos")]
 
 
 def render():
@@ -77,57 +55,55 @@ def render():
     if SEC == "Nuestra empresa":
         a, b = st.columns([1.5, 1])
         with a:
-            st.markdown(ficha("¿Quiénes somos?", e(QUIENES), MARINO, ""), unsafe_allow_html=True)
+            st.markdown(f'<div class="hall" style="font-size:1.12rem;border-left-color:{MARINO}">{e(QUIENES)}</div>',
+                        unsafe_allow_html=True)
             c1, c2 = st.columns(2)
-            c1.markdown(ficha("Misión", e(MISION), NARANJA_MARCA, ""), unsafe_allow_html=True)
-            c2.markdown(ficha("Visión", e(VISION), AQUA, ""), unsafe_allow_html=True)
+            c1.markdown(ficha("Misión", e(MISION), NARANJA_MARCA), unsafe_allow_html=True)
+            c2.markdown(ficha("Visión", e(VISION), AQUA), unsafe_allow_html=True)
+            seccion("Valores")
+            cols = st.columns(3)
+            for i, (_, t, d) in enumerate(VALORES):
+                cols[i % 3].markdown(kpi(t, f'<span style="font-size:.95rem;font-weight:500">{e(d)}</span>', "", "", None,
+                                         [MARINO, NARANJA_MARCA, AQUA, AMBAR_MARCA, BIEN, VINO][i]), unsafe_allow_html=True)
         with b:
             filo = b64("assets/filosofia.png")
             st.markdown(f'''<div class="ficha" style="--c:{AMBAR_MARCA};text-align:center">
               <div class="ft">Nuestra filosofía</div>
-              <div style="font-family:Montserrat;font-weight:800;font-size:1.6rem;color:{VINO};margin:8px 0 12px 0">
+              <div style="font-family:Montserrat;font-weight:700;font-size:1.6rem;color:{VINO};margin:8px 0 12px 0">
                 «{FILOSOFIA}»</div>
-              {f'<img src="data:image/png;base64,{filo}" style="max-height:330px;max-width:100%;border-radius:10px">' if filo else ''}
+              {f'<img src="data:image/png;base64,{filo}" style="max-height:360px;max-width:100%;border-radius:10px">' if filo else ''}
             </div>''', unsafe_allow_html=True)
-        seccion("Nuestros valores")
-        cols = st.columns(3)
-        for i, (ic, t, d) in enumerate(VALORES):
-            cols[i % 3].markdown(ficha(t, e(d), [MARINO, NARANJA_MARCA, AQUA, AMBAR_MARCA, BIEN, VINO][i], ic),
-                                 unsafe_allow_html=True)
-        seccion("Lo que hacemos · 8 pilares operativos")
-        cols = st.columns(4)
-        for i, (ic, t, d) in enumerate(SERVICIOS):
-            cols[i % 4].markdown(ficha(t, e(d), MARINO if i % 2 == 0 else NARANJA_MARCA, ic), unsafe_allow_html=True)
+        seccion("Lo que hacemos · 8 pilares")
+        kgrid(*[kpi(t, f'<span style="font-size:.95rem;font-weight:500">{e(d)}</span>', "", "", None,
+                    MARINO if i % 2 == 0 else NARANJA_MARCA) for i, (_, t, d) in enumerate(SERVICIOS)])
         seccion("Nuestro equipo")
         a, b = st.columns([1, 1.2])
         with a:
             imagen(RAIZ / "assets" / "organigrama.png")
         with b:
-            for n, r in EQUIPO:
-                st.markdown(f'<div class="hall"><b>{e(n)}</b> — {e(r)}</div>', unsafe_allow_html=True)
-            seccion("Somos una empresa 4.0")
-            for ic, t, d in CUATRO_CERO:
-                st.markdown(f'<div class="hall">{ic} <b>{e(t)}:</b> {e(d)}</div>', unsafe_allow_html=True)
+            kgrid(*[kpi(r, f'<span style="font-size:1rem">{e(n)}</span>', "", "", None,
+                        [MARINO, NARANJA_MARCA, AQUA, AMBAR_MARCA, VINO, BIEN][i]) for i, (n, r) in enumerate(EQUIPO)])
+            seccion("Empresa 4.0")
+            kgrid(*[kpi(t, f'<span style="font-size:.95rem;font-weight:500">{e(d)}</span>', "", "", None, VINO)
+                    for t, d in CUATRO_CERO])
 
     elif SEC == "Cliente y reto":
         a, b = st.columns([1.3, 1])
         with a:
-            st.markdown(ficha("Nuestro cliente: Juguetes Con-Sentidos", e(CLIENTE), MARINO, ""), unsafe_allow_html=True)
-            st.markdown(ficha("Voz del cliente (VOC)", f"<i>«{e(VOC)}»</i>", NARANJA_MARCA, ""), unsafe_allow_html=True)
-            st.markdown(ficha("Reglas del reto", lista([
-                "Sin motores eléctricos, sistemas electrónicos ni automatización externa.",
-                "El vehículo se mueve solo por energía potencial al liberarse en una rampa estandarizada.",
-                "Línea obligatoria de 6 estaciones, balanceada (tiempos de ciclo, flujo, ergonomía y mudas).",
-                "Corrida de validación: mínimo 5 unidades funcionales con estabilidad estadística demostrada.",
-                "Empaque individual sustentable y propuesta de paletizado para distribución internacional."]), VINO, ""),
-                unsafe_allow_html=True)
+            st.markdown(ficha("Juguetes Con-Sentidos", e(CLIENTE), MARINO), unsafe_allow_html=True)
         with b:
-            seccion("CTQ's del cliente")
-            tabla(pd.DataFrame(CTQS, columns=["CTQ", "Especificación"]))
-            st.markdown(ficha("Evento final: Industrial Validation Day", lista([
-                "Producir en vivo bajo condiciones reales.", "Demostrar estabilidad y capacidad de la línea.",
-                "Defender resultados estadísticos con evidencia.", "Soportar auditorías técnicas de proceso y documentación.",
-                "Validar la efectividad de las mejoras DMAIC."]), AMBAR_MARCA, ""), unsafe_allow_html=True)
+            st.markdown(ficha("Voz del cliente", f'<i style="font-size:1.05rem">«{e(VOC)}»</i>', NARANJA_MARCA),
+                        unsafe_allow_html=True)
+        seccion("CTQ's del cliente")
+        kgrid(*[kpi(n, f'<span style="font-size:1.15rem">{e(v)}</span>', "", "", None,
+                    [MARINO, NARANJA_MARCA, AQUA, AMBAR_MARCA, VINO][i % 5]) for i, (n, v) in enumerate(CTQS)])
+        a, b = st.columns(2)
+        with a:
+            seccion("Reglas del reto")
+            st.markdown(chips(REGLAS), unsafe_allow_html=True)
+        with b:
+            seccion("Industrial Validation Day")
+            st.markdown(chips(VALIDACION), unsafe_allow_html=True)
 
     else:
         st.markdown("Da clic en cualquier tarjeta para ir a esa parte del dashboard. También puedes usar el "

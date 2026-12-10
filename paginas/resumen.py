@@ -217,7 +217,7 @@ def render():
             mostrar(fig, "Resumen DMAIC", "Avance hacia la meta")
         seccion("¿Qué tanto avanzamos?")
         seguro(avance_graf)
-        st.markdown('<div class="nota">ℹAntes: línea de 6 estaciones con takt 540 s (VSM, Charter, A3). Después: línea '
+        st.markdown('<div class="nota">ℹ️ Antes: línea de 6 estaciones con takt 540 s (VSM, Charter, A3). Después: línea '
                     'rebalanceada de 3 estaciones + inspección con takt 360 s (Google Sheet en vivo). El lead time no se '
                     'compara porque el VSM incluye días de inventario y el registro actual mide minutos dentro del turno.</div>',
                     unsafe_allow_html=True)
