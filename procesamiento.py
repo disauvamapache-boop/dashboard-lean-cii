@@ -680,3 +680,19 @@ def revisar(d: dict, R: dict) -> list[str]:
         if vac:
             notas.append(f"❔ E4 Pruebas tiene <b>{vac}</b> celdas vacías.")
     return notas
+
+
+# ---------------------------------------------------------------------------
+# Filtro por días (para explorar la semana día por día)
+# ---------------------------------------------------------------------------
+def filtrar(d: dict, dias) -> dict:
+    dias = set(int(x) for x in dias)
+    out = dict(d)
+    out["ops"] = d["ops"][d["ops"]["Día"].isin(dias)].copy()
+    if not d["e4"].empty:
+        out["e4"] = d["e4"][d["e4"]["Día"].isin(dias)].copy()
+        cods = set(out["e4"]["Código"])
+        if not d["pruebas"].empty:
+            out["pruebas"] = d["pruebas"][d["pruebas"]["Código"].isin(cods)].copy()
+    out["fechas"] = {k: v for k, v in d["fechas"].items() if k in dias}
+    return out

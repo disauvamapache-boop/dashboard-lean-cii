@@ -20,6 +20,9 @@ def _e(t) -> str:
     return html.escape(str(t)).replace("\n", "<br>")
 
 
+GRIS_T = "#8a8f99"
+
+
 def ficha(titulo: str, cuerpo: str, color: str, icono: str = "") -> str:
     return (f'<div class="ficha" style="--c:{color}"><div class="ft">{icono} {_e(titulo)}</div>'
             f'<div class="fb">{cuerpo}</div></div>')
@@ -29,13 +32,37 @@ def lista(items) -> str:
     return "<ul>" + "".join(f"<li>{_e(i)}</li>" for i in items if str(i).strip()) + "</ul>"
 
 
-def render(st, h: dict):
-    """h: utilidades y colores del app principal."""
+OPC = ["📋 Project Charter", "📝 Formato A3", "🎯 QFD → CTQ", "🔄 SIPOC", "🗺️ VSM", "🔀 Operaciones y flujo", "📦 MRP"]
+
+A3 = {
+    "lider": "Lizeth Vargas Canales", "fecha": "6/dic/2026",
+    "problema": ("Se cuenta con una línea de producción ineficiente que no nos permite cumplir con las especificaciones "
+                 "del cliente: que el carrito recorra una distancia en línea recta de 200 cm ± 5 cm, que no presente "
+                 "desviación lateral mayor a ± 5 cm, que presente un tiempo de recorrido estandarizado, una producción de "
+                 "5 piezas/hora con un scrap ≤ 5 %, variabilidad mínima, sin desprendimientos del producto, capacidad del "
+                 "proceso Cp y Cpk ≥ 1.33 y un empaque resistente y funcional."),
+    "situacion": ("Al realizar el Takt Time y generar una gráfica con los tiempos en cada estación se detecta como cuello "
+                  "de botella la estación 5, encargada del armado de P8, E4 y Ensamble Final."),
+    "objetivos": ["Lograr que recorra una distancia de 200 cm con tolerancia de ± 5 cm.",
+                  "Que no presente desviación lateral mayor a ± 5 cm respecto a la línea central.",
+                  "Tener un tiempo de recorrido estandarizado."],
+    "contramedidas": [
+        ("Estandarizar el proceso", "Desarrollar y aplicar estándares de trabajo para reducir la variabilidad y mejorar la eficiencia."),
+        ("Capacitar al personal", "Capacitar a los empleados para dominar el ensamblado, reduciendo errores y aumentando la productividad."),
+        ("Rediseño de procesos", "Balancear la línea para que las estaciones tengan un tiempo de ensamble similar; implementar Kanban, "
+                                 "poka-yokes y herramientas Lean para cumplir con los requerimientos.")],
+    "seguimiento": ["Hacer un registro de los tiempos de ciclo de cada estación y actividad que integre el proceso.",
+                    "Inspecciones periódicas para asegurar el cumplimiento del estándar en cada estación a través de listas de verificación.",
+                    "Evaluar la efectividad de los cambios realizados en el personal y en las estaciones de ensamble."],
+    "tc_t1": [304, 323, 151, 270, 906, 279], "tc_actual": [245, 262, 248, 268, 710, 637],
+}
+
+
+def render():
+    import streamlit as st
+    from ui import (AMBAR_MARCA as AMBAR, AQUA, BIEN, MAL, MARINO, NARANJA_MARCA as NARANJA, TINTA2, VINO, estilo,
+                    imagen, kgrid, kpi, mostrar, secciones, seccion, seguro, tabla)
     D = cargar()
-    estilo, mostrar, tabla, kpi, kgrid, seccion, seguro = (h[k] for k in (
-        "estilo", "mostrar", "tabla", "kpi", "kgrid", "seccion", "seguro"))
-    MARINO, NARANJA, AMBAR, VINO, AQUA = h["MARINO"], h["NARANJA"], h["AMBAR"], h["VINO"], h["AQUA"]
-    MAL, BIEN, TINTA2 = h["MAL"], h["BIEN"], h["TINTA2"]
 
     st.markdown(f"""<style>
     .ficha {{background:white;border:1px solid #e3e7ef;border-top:4px solid var(--c);border-radius:14px;
@@ -64,12 +91,12 @@ def render(st, h: dict):
                     font-size:.85rem;min-height:150px;}}
     </style>""", unsafe_allow_html=True)
 
-    tabs = st.tabs(["📋 Project Charter", "🎯 QFD → CTQ", "🔄 SIPOC", "🗺️ VSM", "🔀 Operaciones y flujo", "📦 MRP"])
+    SEC = secciones("definir", OPC)
     C = D["charter"]
     comp = {s["titulo"]: s for s in C["complemento"]}
 
     # ------------------------------------------------------------------ CHARTER
-    with tabs[0]:
+    if SEC == OPC[0]:
         gen = dict(comp.get("Datos generales", {}).get("filas", []))
         kgrid(*[kpi(k, f'<span style="font-size:1.05rem">{_e(v)}</span>', "", "", None, c)
                 for (k, v), c in zip(gen.items(), [MARINO, NARANJA, AQUA, AMBAR, VINO])])
@@ -142,8 +169,47 @@ def render(st, h: dict):
                 f"<span>✍️ {_e(fz.splitlines()[0])} — {_e(fz.splitlines()[-1])}</span>" for fz in firmas) + "</div>",
                 unsafe_allow_html=True)
 
+    # ------------------------------------------------------------------ A3
+    if SEC == OPC[1]:
+        kgrid(kpi("Líder del A3", f'<span style="font-size:1.05rem">{_e(A3["lider"])}</span>', "", "", None, MARINO),
+              kpi("Fecha", f'<span style="font-size:1.05rem">{_e(A3["fecha"])}</span>', "", "", None, AMBAR),
+              kpi("Cuello de botella", "E5", "", "710 s vs takt 540 s (semana 2)", ("alerta", "131 % del takt"), MAL))
+        a, b = st.columns(2)
+        with a:
+            st.markdown(ficha("1 · Antecedentes y problema", _e(A3["problema"]), MAL, "⚠️"), unsafe_allow_html=True)
+            st.markdown(ficha("2 · Situación actual", _e(A3["situacion"]), AMBAR, "📍"), unsafe_allow_html=True)
+        with b:
+            st.markdown(ficha("4 · Objetivos", lista(A3["objetivos"]), BIEN, "🎯"), unsafe_allow_html=True)
+            st.markdown(ficha("5 · Contramedidas", "".join(f"<p><b>{_e(t)}:</b> {_e(x)}</p>" for t, x in A3["contramedidas"]),
+                              AQUA, "🛠️"), unsafe_allow_html=True)
+
+        def tc_t1_actual():
+            x = [f"E{i}" for i in range(1, 7)]
+            fig = go.Figure([
+                go.Bar(x=x, y=A3["tc_t1"], name="T-1 · semana 1 (takt 720 s)", marker_color="#9dc8f7",
+                       text=A3["tc_t1"], textposition="outside", cliponaxis=False),
+                go.Bar(x=x, y=A3["tc_actual"], name="Actual · semana 2 (takt 540 s)", marker_color=MARINO,
+                       text=A3["tc_actual"], textposition="outside", cliponaxis=False)])
+            fig.add_hline(y=720, line=dict(color=GRIS_T, dash="dot", width=1.5), annotation_text="Takt 720 s",
+                          annotation_position="top left")
+            fig.add_hline(y=540, line=dict(color=MAL, dash="dash", width=2), annotation_text="<b>Takt 540 s</b>",
+                          annotation_position="top right", annotation_font=dict(color=MAL),
+                          annotation_bgcolor="rgba(255,255,255,.85)")
+            estilo(fig, "Tiempo de ciclo por estación: T-1 vs actual", 420, sub="Semana 1 (VSM) vs semana 2 (230 ciclos)")
+            fig.update_yaxes(title="Segundos", range=[0, 1000])
+            mostrar(fig, "Definir", "A3 · T-1 vs actual")
+        seguro(tc_t1_actual)
+        seccion("3 · Análisis de causa raíz (Ishikawa)")
+        imagen(RAIZ / "assets" / "a3_ishikawa.png")
+        a, b = st.columns([1, 1.1])
+        with a:
+            st.markdown(ficha("6 · Seguimiento y confirmación", lista(A3["seguimiento"]), VINO, "🔁"), unsafe_allow_html=True)
+        with b:
+            seccion("Cronograma DMAIC (semanas)")
+            imagen(RAIZ / "assets" / "a3_cronograma.png")
+
     # ------------------------------------------------------------------ QFD
-    with tabs[1]:
+    if SEC == OPC[2]:
         nivel = st.radio("Nivel del QFD", ["1.er nivel: QUÉ's del cliente → CÓMO's",
                                            "2.º nivel: CÓMO's → especificaciones técnicas"], horizontal=True)
         Q = D["qfd1"] if nivel.startswith("1") else D["qfd2"]
@@ -222,7 +288,7 @@ def render(st, h: dict):
             tabla(pd.DataFrame(Q.get("specs", []), columns=["CÓMO / característica", "Especificación"]))
 
     # ------------------------------------------------------------------ SIPOC
-    with tabs[2]:
+    if SEC == OPC[3]:
         S = D["sipoc"]
         st.markdown('<div class="flujo">' + '<div class="ar">➜</div>'.join(
             f'<div class="pz">{_e(p["proceso"])}<small>{len(p["actividades"])} actividades · '
@@ -265,11 +331,11 @@ def render(st, h: dict):
         seguro(piezas_proceso)
 
     # ------------------------------------------------------------------ VSM
-    with tabs[3]:
+    if SEC == OPC[4]:
         V = D["vsm"]
         est = pd.DataFrame(V["estaciones"])
         cb = est.loc[est["tc"].idxmax()]
-        kgrid(kpi("Lead time", f"{V['lead_time_dias']:.2f}", "días", "Del almacén de MP al cliente", None, AMBAR),
+        kgrid(kpi("Lead time", "9.73", "días", "VSM actualizado · el Charter registra 9.16 días", None, AMBAR),
               kpi("Tiempo de valor agregado", f"{V['tva_s']:,.2f}", "s", "TVA del VSM", None, MARINO),
               kpi("Takt time", f"{V['takt_s']}", "s", "Jornada 45 min · 2,700 s disponibles", None, AQUA),
               kpi("Cuello de botella", cb["estacion"], "", f"TC {cb['tc']:.2f} s · {100 * cb['tc'] / V['takt_s']:.0f} % del takt",
@@ -307,19 +373,21 @@ def render(st, h: dict):
                                   "scrap": "Scrap"}), "Definir", "VSM · métricas por estación")
         st.markdown(" · ".join(f"🚨 {_e(x)}" for x in V["alertas"]))
         seccion("Mapa de flujo de valor (Anexo E)")
-        h["imagen"](RAIZ / "assets" / "vsm.png")
+        imagen(RAIZ / "assets" / "vsm.png")
 
     # ------------------------------------------------------------------ DIAGRAMAS
-    with tabs[4]:
-        seccion("Diagrama de operaciones y diagrama de flujo (Anexos B y C)")
+    if SEC == OPC[5]:
         st.markdown('<div class="chipz"><span>● Operación</span><span>■ Inspección</span><span>◆ Operación + inspección / '
                     'decisión</span><span>▼ Almacenamiento</span><span>➜ Flujo de material entre estaciones</span></div>',
                     unsafe_allow_html=True)
-        h["imagen"](RAIZ / "assets" / "flujo.png")
-        st.caption("Tip: da clic en la imagen y usa el botón de pantalla completa para verla con detalle.")
+        seccion("Diagrama de operaciones del proceso")
+        imagen(RAIZ / "assets" / "diagrama_operaciones.png")
+        seccion("Diagrama de flujo del proceso")
+        imagen(RAIZ / "assets" / "diagrama_flujo.png")
+        st.caption("Tip: pasa el cursor sobre la imagen y usa el botón de pantalla completa (⤢) para verla con detalle.")
 
     # ------------------------------------------------------------------ MRP
-    with tabs[5]:
+    if SEC == OPC[6]:
         M = D["mrp"]
         dat = {d[0]: d for d in M["datos"] if d[1] is not None}
         g = lambda k: dat.get(k, [k, None, ""])  # noqa: E731
