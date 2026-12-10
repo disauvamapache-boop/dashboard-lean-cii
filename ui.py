@@ -51,10 +51,11 @@ LOGO, CARRO = b64("assets/logo_cii.png"), b64("assets/carrito.png")
 def aplicar_css(presentacion: bool = False):
     st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
-html, body, [class*="css"] {{font-family: 'Inter', 'Segoe UI', sans-serif;}}
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap');
+html {{font-size: 17px;}}
+html, body, .stApp, .stMarkdown, .stMarkdown p, .stMarkdown li, label, input, textarea, button, button p, [data-testid="stWidgetLabel"] p, [data-testid="stCaptionContainer"], [data-testid="stExpander"] summary p {{font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif !important;}}
 h1, h2, h3, h4 {{font-family: 'Montserrat', 'Segoe UI', sans-serif !important; color: {MARINO};}}
-.block-container {{padding-top: 1rem; max-width: 1450px;}}
+.block-container {{padding-top: 3.6rem; max-width: 1450px;}}
 .hero {{position: relative; overflow: hidden; border-radius: 22px; padding: 26px 30px; margin-bottom: 14px;
         background: linear-gradient(115deg, {MARINO} 0%, #12509f 55%, #1b64be 100%); color: white;
         box-shadow: 0 14px 34px rgba(11,61,140,.22); display: flex; align-items: center; gap: 26px;}}
@@ -76,22 +77,22 @@ h1, h2, h3, h4 {{font-family: 'Montserrat', 'Segoe UI', sans-serif !important; c
 .dmaic span.on {{background: {AMBAR_MARCA}; color: {VINO}; opacity: 1;}}
 .chips {{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}}
 .chip {{background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); padding: 3px 11px;
-        border-radius: 999px; font-size: .78rem;}}
+        border-radius: 999px; font-size: .86rem;}}
 .kgrid {{display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 6px 0 14px 0;}}
 .kpi {{background: white; border: 1px solid #e3e7ef; border-radius: 16px; padding: 14px 16px 12px 16px; position: relative;
        box-shadow: 0 2px 10px rgba(11,61,140,.05);}}
 .kpi:before {{content:""; position:absolute; left:0; top:14px; bottom:14px; width:4px; border-radius: 0 4px 4px 0; background: var(--c);}}
-.kpi .t {{color: {TINTA2}; font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;}}
+.kpi .t {{color: {TINTA2}; font-size: .84rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;}}
 .kpi .v {{font-family: 'Montserrat'; font-weight: 800; font-size: 1.75rem; color: {TINTA}; line-height: 1.25;}}
 .kpi .v small {{font-size: .95rem; font-weight: 600; color: {TINTA2};}}
-.kpi .s {{font-size: .8rem; color: {TINTA2};}}
+.kpi .s {{font-size: .9rem; color: {TINTA2};}}
 .estado {{display:inline-block; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:999px; margin-top:4px;}}
 .ok {{background:#e5f6e8; color:#006c10;}} .alerta {{background:#fdeaea; color:#a51c1d;}} .neutro {{background:#eef2f8; color:{MARINO};}}
 .hall {{background: white; border: 1px solid #e3e7ef; border-left: 5px solid {NARANJA_MARCA}; border-radius: 0 14px 14px 0;
-        padding: 10px 14px; margin: 8px 0; font-size: .93rem;}}
+        padding: 11px 15px; margin: 8px 0; font-size: 1rem;}}
 .seccion {{font-family:'Montserrat'; font-weight:800; color:{MARINO}; font-size:1.15rem; margin: 18px 0 2px 0;
            border-bottom: 3px solid {AMBAR_MARCA}; display:inline-block; padding-bottom:2px;}}
-.nota {{color:{TINTA2}; font-size:.82rem;}}
+.nota {{color:{TINTA2}; font-size:.92rem;}}
 .stTabs [data-baseweb="tab-list"] {{gap: 6px; flex-wrap: wrap;}}
 .stTabs [data-baseweb="tab"] {{background: #eef2f8; border-radius: 12px 12px 0 0; padding: 8px 16px; font-weight: 600;}}
 .stTabs [aria-selected="true"] {{background: {MARINO} !important; color: white !important;}}
@@ -106,19 +107,19 @@ div[class*="st-key-nav_"] button:disabled {{opacity: .55;}}
 </style>""", unsafe_allow_html=True)
     st.markdown(CSS_EXTRA, unsafe_allow_html=True)
     if presentacion:
-        st.markdown("<style>html {font-size: 18px;} .block-container {max-width: 1700px;}"
+        st.markdown("<style>html {font-size: 19.5px;} .block-container {max-width: 1700px;}"
                     ".kpi .v {font-size: 2.1rem;} .hero h1 {font-size: 2.5rem;}</style>", unsafe_allow_html=True)
 
 
 CSS_EXTRA = f"""<style>
 .ficha {{background:white;border:1px solid #e3e7ef;border-top:4px solid var(--c);border-radius:14px;
         padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(11,61,140,.05);}}
-.ficha .ft {{font-family:Montserrat;font-weight:800;color:{MARINO};font-size:.95rem;margin-bottom:6px;}}
-.ficha .fb {{font-size:.9rem;line-height:1.45;}}
+.ficha .ft {{font-family:Montserrat;font-weight:700;color:{MARINO};font-size:1.05rem;margin-bottom:6px;}}
+.ficha .fb {{font-size:1rem;line-height:1.55;}}
 .ficha ul {{margin:0;padding-left:18px;}} .ficha li {{margin:3px 0;}}
 .chipz {{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px 0;}}
 .chipz span {{background:#eef2f8;color:{MARINO};border:1px solid #d9e2f1;border-radius:999px;padding:5px 12px;
-             font-size:.84rem;font-weight:600;}}
+             font-size:.92rem;font-weight:600;}}
 .mini-hero {{border-radius:18px;padding:18px 24px;margin-bottom:10px;color:white;position:relative;overflow:hidden;
               background:linear-gradient(115deg,{MARINO} 0%,#1b64be 100%);box-shadow:0 10px 26px rgba(11,61,140,.18);}}
 .mini-hero:after {{content:"";position:absolute;right:-40px;top:0;width:220px;height:100%;
@@ -130,10 +131,11 @@ CSS_EXTRA = f"""<style>
 .pend b {{color:{VINO};}}
 .card-idx {{background:white;border:1px solid #e3e7ef;border-radius:16px;padding:16px;height:100%;
              box-shadow:0 2px 10px rgba(11,61,140,.05);border-top:5px solid var(--c);}}
-.card-idx .ic {{font-size:1.7rem;}} .card-idx h4 {{margin:4px 0;font-size:1.05rem;}}
-.card-idx p {{font-size:.85rem;color:{TINTA2};margin:0;}}
+.card-idx .ic {{font-family:Montserrat;font-weight:800;font-size:1.9rem;color:var(--c);}} .card-idx h4 {{margin:4px 0;font-size:1.05rem;}}
+.card-idx p {{font-size:.95rem;color:{TINTA2};margin:0;}}
 div[data-testid="stSegmentedControl"] button, div[role="radiogroup"] label {{font-weight:600;}}
-.res-busq {{font-size:.8rem;color:{TINTA2};margin:-6px 0 6px 4px;}}
+.buscador-caja input {{font-size:1rem !important;}}
+.res-busq {{font-size:.86rem;color:{TINTA2};margin:-6px 0 6px 4px;}}
 .badge {{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;}}
 .b-ok {{background:#e5f6e8;color:#006c10;}} .b-mej {{background:#fff4d6;color:#7a5200;}}
 .b-mal {{background:#fdeaea;color:#a51c1d;}} .b-na {{background:#eef2f8;color:{TINTA2};}}
@@ -154,15 +156,15 @@ div[data-testid="stSegmentedControl"] button, div[role="radiogroup"] label {{fon
 def estilo(fig: go.Figure, titulo: str | None = None, alto: int = 400, sub: str | None = None) -> go.Figure:
     texto = titulo
     if titulo and sub:
-        texto = f"{titulo}<br><span style='font-size:11.5px;color:{TINTA2};font-family:Inter'>{sub}</span>"
+        texto = f"{titulo}<br><span style='font-size:13px;color:{TINTA2};font-family:Open Sans'>{sub}</span>"
     fig.update_layout(
         template="plotly_white", height=alto,
         title=dict(text=texto, x=0.01, xanchor="left", y=0.985, yref="container", yanchor="top",
-                   font=dict(size=15, color=MARINO, family="Montserrat, sans-serif")) if titulo else None,
-        font=dict(family="Inter, Segoe UI, sans-serif", size=12.5, color=TINTA),
+                   font=dict(size=17, color=MARINO, family="Montserrat, sans-serif")) if titulo else None,
+        font=dict(family="Open Sans, Segoe UI, Arial, sans-serif", size=14, color=TINTA),
         margin=dict(l=10, r=10, t=(105 if sub else 88) if titulo else 30, b=10),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        hoverlabel=dict(bgcolor="white", font_size=12, bordercolor="#d0d4dc"),
+        hoverlabel=dict(bgcolor="white", font_size=13, bordercolor="#d0d4dc"),
         legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1, title_text=""),
         barcornerradius=4, bargap=0.28,
     )
@@ -196,7 +198,7 @@ def seguro(fn):
     try:
         fn()
     except Exception as e:  # noqa: BLE001
-        st.warning(f"⚠️ No se pudo dibujar «{fn.__name__.replace('_', ' ')}»: {e}")
+        st.warning(f"No se pudo dibujar «{fn.__name__.replace('_', ' ')}»: {e}")
 
 
 def kpi(titulo, valor, unidad="", sub="", estado=None, color=MARINO) -> str:
@@ -287,7 +289,7 @@ def secciones(pagina: str, opciones: list[str]) -> str:
 
 
 def pendiente(titulo: str, esperado: list[str]):
-    st.markdown(f'<div class="pend">⏳ <b>{e(titulo)}</b><br>Esta sección se completa con los entregables del equipo:'
+    st.markdown(f'<div class="pend"><b>{e(titulo)}</b><br>Esta sección se completa con los entregables del equipo:'
                 f'{lista(esperado)}</div>', unsafe_allow_html=True)
 
 

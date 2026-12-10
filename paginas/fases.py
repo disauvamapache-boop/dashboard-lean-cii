@@ -23,7 +23,7 @@ def _charter() -> dict:
 
 
 # ---------------------------------------------------------------------------- MEDIR
-OPC_MEDIR = ["📏 Línea base", "🔬 Sistema de medición (Gage R&R)", "📐 Capacidad del proceso", "⏱️ Estudio de tiempos"]
+OPC_MEDIR = ["Línea base", "Sistema de medición (Gage R&R)", "Capacidad del proceso", "Estudio de tiempos"]
 
 
 def medir():
@@ -45,7 +45,7 @@ def medir():
                                                "Estudios Gage R&R (flexómetro, cámara, báscula)", "Estudio de tiempos"])
     elif SEC == OPC_MEDIR[1]:
         st.markdown(ficha("Resumen del Charter", e("Flexómetro: %GRR 0.79 %, nc 179 · Cámara: %GRR 0.0 % · Báscula: nc 17"),
-                          MARINO, "🔬"), unsafe_allow_html=True)
+                          MARINO, ""), unsafe_allow_html=True)
         pendiente("Estudios Gage R&R", ["Tablas ANOVA y %GRR de cada instrumento", "Gráficas de Minitab (componentes de "
                                         "variación, R por operador, X̄ por operador, interacción)", "Conclusión de aceptación"])
     elif SEC == OPC_MEDIR[2]:
@@ -57,8 +57,8 @@ def medir():
 
 
 # ---------------------------------------------------------------------------- ANALIZAR
-OPC_ANALIZAR = ["🐟 Causa raíz", "🎯 X vitales", "📊 Estadística (DCA)", "🔥 Correlación y clúster", "📈 Regresión (RLM)",
-                "🧭 PCA", "📉 Pareto", "⚠️ AMEF"]
+OPC_ANALIZAR = ["Causa raíz", "X vitales", "Estadística (DCA)", "Correlación y clúster", "Regresión (RLM)",
+                "PCA", "Pareto", "AMEF"]
 
 
 def analizar():
@@ -79,9 +79,9 @@ def analizar():
 
 
 # ---------------------------------------------------------------------------- MEJORAR
-OPC_MEJORAR = ["🛠️ Pre producción", "🏭 Post producción (semana con mejoras · en vivo)"]
-OPC_PRE = ["🧪 Diseño de experimentos", "⚖️ Rebalanceo de línea", "🗂️ Kanban y supermercado", "🧹 5S y gestión visual",
-           "📘 Manual visual", "🧍 Ergonomía"]
+OPC_MEJORAR = ["Pre producción", "Post producción (semana con mejoras · en vivo)"]
+OPC_PRE = ["Diseño de experimentos", "Rebalanceo de línea", "Kanban y supermercado", "5S y gestión visual",
+           "Manual visual", "Ergonomía"]
 
 
 def mejorar():
@@ -96,16 +96,16 @@ def mejorar():
                 "De 6 estaciones + kitting a 3 estaciones de ensamble lineales (E1 → E2 → E3) + E4 de inspección, pruebas y empaque.",
                 "Nuevo takt time: 360 s por carrito.",
                 "E1: Partes 4, 5 y 7 · E2: Partes 2, 1, 6, Ensamble 2 y Ensamble A · E3: Parte 3, Ensamble 1, Ensamble B e Hilo."]),
-                MARINO, "⚖️"), unsafe_allow_html=True)
+                MARINO, ""), unsafe_allow_html=True)
         elif sub == OPC_PRE[2]:
             st.markdown(ficha("Kanban", lista(["Kanban por kit (1 kit = 1 carrito).",
                                                "Supermercado de Parte 7 en la Estación 2: la Parte 7 del ciclo n abastece el ciclo n+1."]),
-                              NARANJA_MARCA, "🗂️"), unsafe_allow_html=True)
+                              NARANJA_MARCA, ""), unsafe_allow_html=True)
         elif sub == OPC_PRE[3]:
             st.markdown(ficha("5S y gestión visual", lista([
                 "Kitting por colores de estación (E1 verde, E2 amarilla, E4 azul).",
                 "Delimitación de la línea con cinta amarilla en el piso.", "Tableros y KPI visibles en la línea."]),
-                AQUA, "🧹"), unsafe_allow_html=True)
+                AQUA, ""), unsafe_allow_html=True)
         pendiente(sub, {
             OPC_PRE[0]: ["Diseño factorial fraccionado 2^(5-1) sobre Y1 (Minitab)", "ANOVA, efectos y optimización"],
             OPC_PRE[1]: ["Estudio de balanceo (tiempos por elemento, gráfica de carga vs takt)"],
@@ -119,7 +119,7 @@ def mejorar():
 
 
 # ---------------------------------------------------------------------------- CONTROLAR
-OPC_CONTROLAR = ["🛡️ Plan de control", "📋 Auditoría del proceso", "📈 Control estadístico"]
+OPC_CONTROLAR = ["Plan de control", "Auditoría del proceso", "Control estadístico"]
 
 
 def controlar():

@@ -27,12 +27,12 @@ INDICE = [
     # INICIO
     _e("inicio", "Nuestra empresa", "Quiénes somos, misión, visión, valores, equipo y organigrama",
        "empresa columbia mision vision valores filosofia calidad que se nota al jugar organigrama equipo 4.0 servicios pilares",
-       {"sec_inicio": "🏢 Nuestra empresa"}),
+       {"sec_inicio": "Nuestra empresa"}),
     _e("inicio", "Cliente y reto", "Juguetes Con-Sentidos, voz del cliente y CTQ's del reto",
        "cliente juguetes con-sentidos voc voz del cliente reto memorandum ctq especificaciones validation day rampa",
-       {"sec_inicio": "🧸 Cliente y reto"}),
+       {"sec_inicio": "Cliente y reto"}),
     _e("inicio", "Índice del dashboard", "Mapa de todas las secciones", "indice mapa contenido navegacion recorrido dmaic",
-       {"sec_inicio": "🧭 Índice del dashboard"}),
+       {"sec_inicio": "Índice del dashboard"}),
     # DEFINIR
     _e("definir", "Project Charter", "Problema, objetivo, Y/X, metas, alcance, beneficios, riesgos, equipo",
        "charter project problema objetivo caso de negocio alcance metas beneficios costos riesgos roles sponsor hitos y x",
@@ -50,16 +50,16 @@ INDICE = [
     _e("definir", "MRP", "Lista de materiales, plan de compras y herramientas",
        "mrp bom lista de materiales compras costos proveedores herramientas materia prima", {"sec_definir": fd.OPC[6]}),
     # MEDIR
-    *[_e("medir", o.split(" ", 1)[1], "Fase Medir", k, {"sec_medir": o}) for o, k in zip(fz.OPC_MEDIR, [
+    *[_e("medir", o, "Fase Medir", k, {"sec_medir": o}) for o, k in zip(fz.OPC_MEDIR, [
         "linea base ppm ppk pp capacidad baseline", "gage r&r msa flexometro camara bascula repetibilidad reproducibilidad",
         "capacidad cp cpk pp ppk normalidad", "estudio de tiempos westinghouse tiempo estandar normal"])],
     # ANALIZAR
-    *[_e("analizar", o.split(" ", 1)[1], "Fase Analizar", k, {"sec_analizar": o}) for o, k in zip(fz.OPC_ANALIZAR, [
+    *[_e("analizar", o, "Fase Analizar", k, {"sec_analizar": o}) for o, k in zip(fz.OPC_ANALIZAR, [
         "ishikawa causa raiz espina de pescado", "x vitales factores matriz", "dca anova un factor diseño completamente al azar",
         "correlacion mapa de calor cluster dendrograma", "regresion rlm lineal multiple", "pca componentes principales",
         "pareto 80 20", "amef fmea aiag vda riesgo"])],
     # MEJORAR · PRE
-    *[_e("mejorar", f"Pre producción · {o.split(' ', 1)[1]}", "Fase Mejorar · mejoras diseñadas antes de producir", k,
+    *[_e("mejorar", f"Pre producción · {o}", "Fase Mejorar · mejoras diseñadas antes de producir", k,
          {**M_PRE, "sec_pre": o}) for o, k in zip(fz.OPC_PRE, [
             "doe diseño de experimentos factorial fraccionado 2^5-1 optimizacion minitab", "rebalanceo balanceo linea 3 estaciones takt 360",
             "kanban supermercado parte 7 kit", "5s gestion visual colores cinta", "manual visual hojas de instruccion",
@@ -83,10 +83,10 @@ INDICE = [
     _e("mejorar", "Post producción · Exportar", "Reporte HTML de respaldo", "exportar reporte html descargar respaldo",
        {**M_POST, "sec_post": post.OPC[6]}),
     # CONTROLAR
-    *[_e("controlar", o.split(" ", 1)[1], "Fase Controlar", k, {"sec_controlar": o}) for o, k in zip(fz.OPC_CONTROLAR, [
+    *[_e("controlar", o, "Fase Controlar", k, {"sec_controlar": o}) for o, k in zip(fz.OPC_CONTROLAR, [
         "plan de control", "auditoria iso 9001 19011 lista de verificacion hallazgos", "graficos de control spc"])],
     # RESUMEN
-    *[_e("resumen", f"Resumen DMAIC · {o.split(' ', 1)[1]}", "Antes vs después y avance hacia la meta", k, {"sec_resumen": o})
+    *[_e("resumen", f"Resumen DMAIC · {o}", "Antes vs después y avance hacia la meta", k, {"sec_resumen": o})
       for o, k in zip(rs.OPC, ["antes linea base", "despues mejora resultados", "comparativo meta ctq avance tabla antes despues"])],
 ]
 
@@ -110,18 +110,31 @@ def buscar(q: str, n: int = 8) -> list[dict]:
     return [r[2] for r in res[:n]]
 
 
+def _ir_y_limpiar(pag, claves):
+    st.session_state["busqueda"] = ""
+    nav.ir(pag, claves)
+
+
 def widget():
-    q = st.text_input("🔎 Buscar en el dashboard", key="busqueda", placeholder="takt, scrap, Gage, Pareto, kanban…")
-    if q:
-        r = buscar(q)
+    """Buscador en la parte superior de todas las páginas."""
+    q = st.text_input("Buscar en el dashboard", key="busqueda", label_visibility="collapsed",
+                      placeholder=" Buscar en todo el dashboard: takt, scrap, Gage, Pareto, kanban, CTQ, E3, lead time…")
+    if not q:
+        return
+    r = buscar(q)
+    with st.container(border=True):
         if not r:
             st.caption("Sin resultados. Prueba con otra palabra (por ejemplo: «ciclo», «CTQ», «defectos»).")
+            return
+        st.caption(f"{len(r)} resultado(s) para «{q}» · da clic para ir")
+        cols = st.columns(min(len(r), 4))
         for i, it in enumerate(r):
             ic = nav.INFO[it["pag"]][1]
-            try:
-                st.button(f"{ic} {it['titulo']}", key=f"res_{i}", on_click=nav.ir, args=(it["pag"], it["claves"]),
-                          width="stretch")
-            except TypeError:
-                st.button(f"{ic} {it['titulo']}", key=f"res_{i}", on_click=nav.ir, args=(it["pag"], it["claves"]),
-                          use_container_width=True)
-            st.markdown(f'<div class="res-busq">{nav.INFO[it["pag"]][3]} · {it["desc"]}</div>', unsafe_allow_html=True)
+            with cols[i % len(cols)]:
+                kw = dict(key=f"res_{i}", on_click=_ir_y_limpiar, args=(it["pag"], it["claves"]),
+                          help=f'{nav.INFO[it["pag"]][3]} · {it["desc"]}')
+                try:
+                    st.button(it["titulo"], width="stretch", **kw)
+                except TypeError:
+                    st.button(it["titulo"], use_container_width=True, **kw)
+                st.markdown(f'<div class="res-busq">{nav.INFO[it["pag"]][3]}</div>', unsafe_allow_html=True)

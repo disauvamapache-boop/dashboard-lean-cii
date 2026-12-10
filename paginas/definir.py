@@ -32,7 +32,7 @@ def lista(items) -> str:
     return "<ul>" + "".join(f"<li>{_e(i)}</li>" for i in items if str(i).strip()) + "</ul>"
 
 
-OPC = ["📋 Project Charter", "📝 Formato A3", "🎯 QFD → CTQ", "🔄 SIPOC", "🗺️ VSM", "🔀 Operaciones y flujo", "📦 MRP"]
+OPC = ["Project Charter", "Formato A3", "QFD → CTQ", "SIPOC", "VSM", "Operaciones y flujo", "MRP"]
 
 A3 = {
     "lider": "Lizeth Vargas Canales", "fecha": "6/dic/2026",
@@ -84,7 +84,7 @@ def render():
     .flujo {{display:flex;gap:8px;align-items:stretch;overflow-x:auto;margin:6px 0 14px 0;}}
     .flujo .pz {{flex:1;min-width:110px;background:{MARINO};color:white;border-radius:12px;padding:10px;text-align:center;
                 font-family:Montserrat;font-weight:700;font-size:.85rem;}}
-    .flujo .pz small {{display:block;font-family:Inter;font-weight:400;opacity:.85;font-size:.72rem;margin-top:3px;}}
+    .flujo .pz small {{display:block;font-family:'Open Sans';font-weight:400;opacity:.85;font-size:.72rem;margin-top:3px;}}
     .flujo .ar {{align-self:center;color:{NARANJA};font-size:1.3rem;font-weight:800;}}
     .sipoc h5 {{font-family:Montserrat;color:white;background:var(--c);border-radius:10px 10px 0 0;margin:0;padding:8px 12px;}}
     .sipoc .cuerpo {{background:white;border:1px solid #e3e7ef;border-top:0;border-radius:0 0 10px 10px;padding:10px 12px;
@@ -100,23 +100,23 @@ def render():
         gen = dict(comp.get("Datos generales", {}).get("filas", []))
         kgrid(*[kpi(k, f'<span style="font-size:1.05rem">{_e(v)}</span>', "", "", None, c)
                 for (k, v), c in zip(gen.items(), [MARINO, NARANJA, AQUA, AMBAR, VINO])])
-        st.markdown(f'<div class="ficha" style="--c:{MARINO}"><div class="ft">🚗 Proyecto</div>'
+        st.markdown(f'<div class="ficha" style="--c:{MARINO}"><div class="ft">Proyecto</div>'
                     f'<div class="fb" style="font-size:1.02rem"><b>{_e(C["proyecto"])}</b></div></div>',
                     unsafe_allow_html=True)
         a, b = st.columns(2)
-        a.markdown(ficha("Declaración del problema", f"<p>{_e(C['problema'])}</p>" + lista(C["evidencia"]), MAL, "⚠️"),
+        a.markdown(ficha("Declaración del problema", f"<p>{_e(C['problema'])}</p>" + lista(C["evidencia"]), MAL, ""),
                    unsafe_allow_html=True)
-        b.markdown(ficha("Objetivo", _e(comp.get("Objetivo", {}).get("texto", "")), BIEN, "🎯"), unsafe_allow_html=True)
-        st.markdown(ficha("Caso de negocio", _e(comp.get("Caso de negocio", {}).get("texto", "")), AMBAR, "💼"),
+        b.markdown(ficha("Objetivo", _e(comp.get("Objetivo", {}).get("texto", "")), BIEN, ""), unsafe_allow_html=True)
+        st.markdown(ficha("Caso de negocio", _e(comp.get("Caso de negocio", {}).get("texto", "")), AMBAR, ""),
                     unsafe_allow_html=True)
 
         seccion("Variables del proyecto")
         a, b = st.columns([1, 1.3])
         a.markdown(ficha("Variables de respuesta (Y)", lista(C["ys"]) + f"<p style='margin-top:8px'><b>CTQ de producto:</b> "
-                         f"{_e(C['ctq_producto'].split(':', 1)[-1])}</p>", NARANJA, "📈"), unsafe_allow_html=True)
-        b.markdown(ficha("Factores (X)", lista(C["xs"]), AQUA, "🔧"), unsafe_allow_html=True)
+                         f"{_e(C['ctq_producto'].split(':', 1)[-1])}</p>", NARANJA, ""), unsafe_allow_html=True)
+        b.markdown(ficha("Factores (X)", lista(C["xs"]), AQUA, ""), unsafe_allow_html=True)
         st.markdown("**Metas del proyecto**")
-        st.markdown('<div class="chipz">' + "".join(f"<span>🎯 {_e(m)}</span>" for m in C["metas"]) + "</div>",
+        st.markdown('<div class="chipz">' + "".join(f"<span>{_e(m)}</span>" for m in C["metas"]) + "</div>",
                     unsafe_allow_html=True)
 
         a, b = st.columns(2)
@@ -134,10 +134,10 @@ def render():
         seccion("Alcance, beneficios y costos")
         dentro, _, fuera = C["dentro_fuera"].partition("\n")
         a, b, c = st.columns(3)
-        a.markdown(ficha("Inicio → Fin", _e(C["alcance"]), MARINO, "🧭"), unsafe_allow_html=True)
-        b.markdown(ficha("Dentro / fuera del alcance", f"<p>✅ {_e(dentro.replace('Dentro:', '').strip())}</p>"
-                         f"<p>⛔ {_e(fuera.replace('Fuera:', '').strip())}</p>", AQUA, "📐"), unsafe_allow_html=True)
-        c.markdown(ficha("Beneficio y costo", _e(C["beneficios"]), AMBAR, "💰"), unsafe_allow_html=True)
+        a.markdown(ficha("Inicio → Fin", _e(C["alcance"]), MARINO, ""), unsafe_allow_html=True)
+        b.markdown(ficha("Dentro / fuera del alcance", f"<p>{_e(dentro.replace('Dentro:', '').strip())}</p>"
+                         f"<p>{_e(fuera.replace('Fuera:', '').strip())}</p>", AQUA, ""), unsafe_allow_html=True)
+        c.markdown(ficha("Beneficio y costo", _e(C["beneficios"]), AMBAR, ""), unsafe_allow_html=True)
 
         seccion("Hitos DMAIC (registrados en el Charter)")
         estados = []
@@ -160,13 +160,13 @@ def render():
             if f:
                 tabla(pd.DataFrame(f[1:], columns=f[0]))
         st.markdown("**Integrantes · Equipo 1**")
-        st.markdown('<div class="chipz">' + "".join(f"<span>👤 {_e(n)}</span>" for n in C["integrantes"]) + "</div>",
+        st.markdown('<div class="chipz">' + "".join(f"<span>{_e(n)}</span>" for n in C["integrantes"]) + "</div>",
                     unsafe_allow_html=True)
         apr = comp.get("Aprobación", {}).get("filas", [])
         if apr:
             firmas = [x.replace("_", "").replace("\n\n", "\n").strip() for x in apr[0] if x]
             st.markdown('<div class="chipz">' + "".join(
-                f"<span>✍️ {_e(fz.splitlines()[0])} — {_e(fz.splitlines()[-1])}</span>" for fz in firmas) + "</div>",
+                f"<span>{_e(fz.splitlines()[0])} — {_e(fz.splitlines()[-1])}</span>" for fz in firmas) + "</div>",
                 unsafe_allow_html=True)
 
     # ------------------------------------------------------------------ A3
@@ -176,12 +176,12 @@ def render():
               kpi("Cuello de botella", "E5", "", "710 s vs takt 540 s (semana 2)", ("alerta", "131 % del takt"), MAL))
         a, b = st.columns(2)
         with a:
-            st.markdown(ficha("1 · Antecedentes y problema", _e(A3["problema"]), MAL, "⚠️"), unsafe_allow_html=True)
-            st.markdown(ficha("2 · Situación actual", _e(A3["situacion"]), AMBAR, "📍"), unsafe_allow_html=True)
+            st.markdown(ficha("1 · Antecedentes y problema", _e(A3["problema"]), MAL, ""), unsafe_allow_html=True)
+            st.markdown(ficha("2 · Situación actual", _e(A3["situacion"]), AMBAR, ""), unsafe_allow_html=True)
         with b:
-            st.markdown(ficha("4 · Objetivos", lista(A3["objetivos"]), BIEN, "🎯"), unsafe_allow_html=True)
+            st.markdown(ficha("4 · Objetivos", lista(A3["objetivos"]), BIEN, ""), unsafe_allow_html=True)
             st.markdown(ficha("5 · Contramedidas", "".join(f"<p><b>{_e(t)}:</b> {_e(x)}</p>" for t, x in A3["contramedidas"]),
-                              AQUA, "🛠️"), unsafe_allow_html=True)
+                              AQUA, ""), unsafe_allow_html=True)
 
         def tc_t1_actual():
             x = [f"E{i}" for i in range(1, 7)]
@@ -203,7 +203,7 @@ def render():
         imagen(RAIZ / "assets" / "a3_ishikawa.png")
         a, b = st.columns([1, 1.1])
         with a:
-            st.markdown(ficha("6 · Seguimiento y confirmación", lista(A3["seguimiento"]), VINO, "🔁"), unsafe_allow_html=True)
+            st.markdown(ficha("6 · Seguimiento y confirmación", lista(A3["seguimiento"]), VINO, ""), unsafe_allow_html=True)
         with b:
             seccion("Cronograma DMAIC (semanas)")
             imagen(RAIZ / "assets" / "a3_cronograma.png")
@@ -281,7 +281,7 @@ def render():
                 mostrar(fig, "Definir", "QFD · competidores")
             seguro(competidores)
             seccion("CTQ's derivados del QFD")
-            st.markdown('<div class="chipz">' + "".join(f"<span>✅ {_e(c)}</span>" for c in Q.get("ctqs", [])) + "</div>",
+            st.markdown('<div class="chipz">' + "".join(f"<span>{_e(c)}</span>" for c in Q.get("ctqs", [])) + "</div>",
                         unsafe_allow_html=True)
         else:
             seccion("Especificaciones técnicas derivadas")
@@ -371,7 +371,7 @@ def render():
             seguro(escalera)
         tabla(est.rename(columns={"estacion": "Estación", "tc": "TC (s)", "tcp": "TCP (s)", "tf": "TF (%)",
                                   "scrap": "Scrap"}), "Definir", "VSM · métricas por estación")
-        st.markdown(" · ".join(f"🚨 {_e(x)}" for x in V["alertas"]))
+        st.markdown(" · ".join(f"{_e(x)}" for x in V["alertas"]))
         seccion("Mapa de flujo de valor (Anexo E)")
         imagen(RAIZ / "assets" / "vsm.png")
 

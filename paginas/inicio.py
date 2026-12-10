@@ -21,22 +21,22 @@ MISION = ("Transformar los procesos productivos de nuestros clientes en sistemas
 VISION = ("Ser la consultora de referencia en manufactura de precisión e industria 4.0 en México, reconocida por convertir "
           "datos en decisiones y por entregar procesos capaces, trazables y sustentables.")
 VALORES = [
-    ("🎯", "Calidad", "Cada unidad debe cumplir sus CTQ's; la calidad se diseña, no se inspecciona."),
-    ("📊", "Decisiones con datos", "Medimos antes de opinar: estadística, capacidad y evidencia en cada decisión."),
-    ("🔁", "Mejora continua", "Buscamos siempre la siguiente mejora: Kaizen, estandarización y control."),
-    ("🤝", "Trabajo en equipo", "Operadores, supervisión y dirección comparten metas, información y resultados."),
-    ("🌱", "Sustentabilidad", "Procesos sin desperdicio y empaques responsables con el medio ambiente."),
-    ("🛡️", "Integridad y seguridad", "Transparencia total con el cliente y cuidado de las personas en la línea."),
+    ("", "Calidad", "Cada unidad debe cumplir sus CTQ's; la calidad se diseña, no se inspecciona."),
+    ("", "Decisiones con datos", "Medimos antes de opinar: estadística, capacidad y evidencia en cada decisión."),
+    ("", "Mejora continua", "Buscamos siempre la siguiente mejora: Kaizen, estandarización y control."),
+    ("", "Trabajo en equipo", "Operadores, supervisión y dirección comparten metas, información y resultados."),
+    ("", "Sustentabilidad", "Procesos sin desperdicio y empaques responsables con el medio ambiente."),
+    ("", "Integridad y seguridad", "Transparencia total con el cliente y cuidado de las personas en la línea."),
 ]
 SERVICIOS = [
-    ("⚙️", "Diseño del proceso", "Métodos estandarizados de transformación y ensamble."),
-    ("🏭", "Diseño de línea", "Distribución, flujo de materiales y balanceo de cargas."),
-    ("📈", "Análisis estadístico", "MSA (Gage R&R), capacidad de proceso y diseño de experimentos."),
-    ("✅", "Control de calidad", "Inspección en proceso, criterios de aceptación y prevención de defectos."),
-    ("🛝", "Validación operacional", "Pruebas funcionales en rampa y pista estandarizada."),
-    ("📦", "Logística y empaque", "Protección del producto, sostenibilidad y almacenamiento."),
-    ("📚", "Documentación industrial", "Manuales, hojas de instrucción, AMEF y planes de control."),
-    ("🎛️", "Control de variabilidad", "Monitoreo continuo de repetibilidad y reproducibilidad."),
+    ("", "Diseño del proceso", "Métodos estandarizados de transformación y ensamble."),
+    ("", "Diseño de línea", "Distribución, flujo de materiales y balanceo de cargas."),
+    ("", "Análisis estadístico", "MSA (Gage R&R), capacidad de proceso y diseño de experimentos."),
+    ("", "Control de calidad", "Inspección en proceso, criterios de aceptación y prevención de defectos."),
+    ("", "Validación operacional", "Pruebas funcionales en rampa y pista estandarizada."),
+    ("", "Logística y empaque", "Protección del producto, sostenibilidad y almacenamiento."),
+    ("", "Documentación industrial", "Manuales, hojas de instrucción, AMEF y planes de control."),
+    ("", "Control de variabilidad", "Monitoreo continuo de repetibilidad y reproducibilidad."),
 ]
 CLIENTE = ("Juguetes Con-Sentidos, empresa de juguetes didácticos en plena expansión nacional e internacional, lanzó el "
            "proyecto piloto Smart Motion Vehicle: un vehículo de precisión impulsado solo por la energía potencial de una "
@@ -54,10 +54,10 @@ EQUIPO = [("Lizeth Vargas Canales", "Representante de la Dirección"), ("Saúl S
           ("Jimena E. Frade Caballero", "Encargada de mantenimiento / Operadora 3"),
           ("Diana Ruiz Ruiz", "Operadora 1"), ("Valeria Padilla Paniagua", "Operadora 2"),
           ("María José Hernández Ferrer", "Inspectora de Calidad y Empaque de Producto Terminado")]
-CUATRO_CERO = [("🔴", "Datos en vivo", "La semana de producción se lee directo del Google Sheet: al editarlo, todo se recalcula."),
-               ("🔎", "Trazabilidad", "Cada carro (C01…C40) se puede seguir por estación, tiempo, defecto y prueba de calidad."),
-               ("🧾", "Listo para auditoría", "Evidencia por fase, bitácora de correcciones de datos y reporte exportable."),
-               ("💡", "Hallazgos automáticos", "Los textos de diagnóstico se reescriben solos cuando cambian los datos.")]
+CUATRO_CERO = [("", "Datos en vivo", "La semana de producción se lee directo del Google Sheet: al editarlo, todo se recalcula."),
+               ("", "Trazabilidad", "Cada carro (C01…C40) se puede seguir por estación, tiempo, defecto y prueba de calidad."),
+               ("", "Listo para auditoría", "Evidencia por fase, bitácora de correcciones de datos y reporte exportable."),
+               ("", "Hallazgos automáticos", "Los textos de diagnóstico se reescriben solos cuando cambian los datos.")]
 
 
 def render():
@@ -68,21 +68,27 @@ def render():
       <div class="txt"><div class="eyebrow">Consultoría Lean Six Sigma · Industria 4.0</div>
         <h1 style="font-size:2.4rem">{EMPRESA_CORTO}</h1>
         <p style="font-size:1.15rem;margin-top:4px">«{FILOSOFIA}»</p>
-        <div class="chips"><span class="chip">🧸 Cliente: Juguetes Con-Sentidos</span>
-          <span class="chip">🚗 Proyecto: Smart Motion Vehicle</span><span class="chip">🧭 Metodología DMAIC</span>
-          <span class="chip">📍 {SEDE}</span></div></div>{carro}</div>""", unsafe_allow_html=True)
+        <div class="chips"><span class="chip">Cliente: Juguetes Con-Sentidos</span>
+          <span class="chip">Proyecto: Smart Motion Vehicle</span><span class="chip">Metodología DMAIC</span>
+          <span class="chip">{SEDE}</span></div></div>{carro}</div>""", unsafe_allow_html=True)
 
-    SEC = secciones("inicio", ["🏢 Nuestra empresa", "🧸 Cliente y reto", "🧭 Índice del dashboard"])
+    SEC = secciones("inicio", ["Nuestra empresa", "Cliente y reto", "Índice del dashboard"])
 
-    if SEC == "🏢 Nuestra empresa":
+    if SEC == "Nuestra empresa":
         a, b = st.columns([1.5, 1])
         with a:
-            st.markdown(ficha("¿Quiénes somos?", e(QUIENES), MARINO, "🏢"), unsafe_allow_html=True)
+            st.markdown(ficha("¿Quiénes somos?", e(QUIENES), MARINO, ""), unsafe_allow_html=True)
             c1, c2 = st.columns(2)
-            c1.markdown(ficha("Misión", e(MISION), NARANJA_MARCA, "🚀"), unsafe_allow_html=True)
-            c2.markdown(ficha("Visión", e(VISION), AQUA, "🔭"), unsafe_allow_html=True)
+            c1.markdown(ficha("Misión", e(MISION), NARANJA_MARCA, ""), unsafe_allow_html=True)
+            c2.markdown(ficha("Visión", e(VISION), AQUA, ""), unsafe_allow_html=True)
         with b:
-            imagen(RAIZ / "assets" / "filosofia.png")
+            filo = b64("assets/filosofia.png")
+            st.markdown(f'''<div class="ficha" style="--c:{AMBAR_MARCA};text-align:center">
+              <div class="ft">Nuestra filosofía</div>
+              <div style="font-family:Montserrat;font-weight:800;font-size:1.6rem;color:{VINO};margin:8px 0 12px 0">
+                «{FILOSOFIA}»</div>
+              {f'<img src="data:image/png;base64,{filo}" style="max-height:330px;max-width:100%;border-radius:10px">' if filo else ''}
+            </div>''', unsafe_allow_html=True)
         seccion("Nuestros valores")
         cols = st.columns(3)
         for i, (ic, t, d) in enumerate(VALORES):
@@ -98,22 +104,22 @@ def render():
             imagen(RAIZ / "assets" / "organigrama.png")
         with b:
             for n, r in EQUIPO:
-                st.markdown(f'<div class="hall">👤 <b>{e(n)}</b> — {e(r)}</div>', unsafe_allow_html=True)
+                st.markdown(f'<div class="hall"><b>{e(n)}</b> — {e(r)}</div>', unsafe_allow_html=True)
             seccion("Somos una empresa 4.0")
             for ic, t, d in CUATRO_CERO:
                 st.markdown(f'<div class="hall">{ic} <b>{e(t)}:</b> {e(d)}</div>', unsafe_allow_html=True)
 
-    elif SEC == "🧸 Cliente y reto":
+    elif SEC == "Cliente y reto":
         a, b = st.columns([1.3, 1])
         with a:
-            st.markdown(ficha("Nuestro cliente: Juguetes Con-Sentidos", e(CLIENTE), MARINO, "🧸"), unsafe_allow_html=True)
-            st.markdown(ficha("Voz del cliente (VOC)", f"<i>«{e(VOC)}»</i>", NARANJA_MARCA, "🗣️"), unsafe_allow_html=True)
+            st.markdown(ficha("Nuestro cliente: Juguetes Con-Sentidos", e(CLIENTE), MARINO, ""), unsafe_allow_html=True)
+            st.markdown(ficha("Voz del cliente (VOC)", f"<i>«{e(VOC)}»</i>", NARANJA_MARCA, ""), unsafe_allow_html=True)
             st.markdown(ficha("Reglas del reto", lista([
                 "Sin motores eléctricos, sistemas electrónicos ni automatización externa.",
                 "El vehículo se mueve solo por energía potencial al liberarse en una rampa estandarizada.",
                 "Línea obligatoria de 6 estaciones, balanceada (tiempos de ciclo, flujo, ergonomía y mudas).",
                 "Corrida de validación: mínimo 5 unidades funcionales con estabilidad estadística demostrada.",
-                "Empaque individual sustentable y propuesta de paletizado para distribución internacional."]), VINO, "📜"),
+                "Empaque individual sustentable y propuesta de paletizado para distribución internacional."]), VINO, ""),
                 unsafe_allow_html=True)
         with b:
             seccion("CTQ's del cliente")
@@ -121,11 +127,11 @@ def render():
             st.markdown(ficha("Evento final: Industrial Validation Day", lista([
                 "Producir en vivo bajo condiciones reales.", "Demostrar estabilidad y capacidad de la línea.",
                 "Defender resultados estadísticos con evidencia.", "Soportar auditorías técnicas de proceso y documentación.",
-                "Validar la efectividad de las mejoras DMAIC."]), AMBAR_MARCA, "🏁"), unsafe_allow_html=True)
+                "Validar la efectividad de las mejoras DMAIC."]), AMBAR_MARCA, ""), unsafe_allow_html=True)
 
     else:
         st.markdown("Da clic en cualquier tarjeta para ir a esa parte del dashboard. También puedes usar el "
-                    "**🔎 buscador** de la barra lateral desde cualquier página.")
+                    "**buscador** de la barra lateral desde cualquier página.")
         colores = [MARINO, MARINO, NARANJA_MARCA, AQUA, AMBAR_MARCA, VINO, BIEN]
         filas = [nav.PAGINAS[1:4], nav.PAGINAS[4:7]]
         for fila in filas:
@@ -142,7 +148,7 @@ def render():
                 ("Analizar", "Causas raíz y X vitales", "hok"), ("Mejorar", "Pre y post producción", "hok"),
                 ("Controlar", "Plan de control y auditoría", "hnow"), ("Industrial Validation Day", "Defensa final", "")])
             + "</div>", unsafe_allow_html=True)
-        st.markdown(chips(["Escribe en el buscador: takt, scrap, Gage, Pareto, kanban, VSM, CTQ, E3, lead time…"], "💡"),
+        st.markdown(chips(["Escribe en el buscador: takt, scrap, Gage, Pareto, kanban, VSM, CTQ, E3, lead time…"], ""),
                     unsafe_allow_html=True)
 
     itm, tec = b64("assets/itm.png"), b64("assets/tecnm.png")

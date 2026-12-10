@@ -13,7 +13,7 @@ import procesamiento as pr
 from ui import (AMBAR_MARCA, AQUA, BIEN, C_EST, GRIS, MAL, MARINO, NARANJA_MARCA, RAIZ, TINTA2, VINO, e, estilo, kgrid,
                 kpi, mini_hero, mostrar, seccion, secciones, seguro)
 
-OPC = ["⏪ Antes de la mejora", "⏩ Después de la mejora", "⚖️ Comparativo vs meta"]
+OPC = ["Antes de la mejora", "Después de la mejora", "Comparativo vs meta"]
 
 # =============================================================================
 # LÍNEA BASE (ANTES) — fuente: Project Charter, VSM y A3 (fases Definir y Medir).
@@ -76,17 +76,17 @@ FILAS = [
 
 def estado(antes, desp, meta, dire):
     if desp is None or (isinstance(desp, float) and not np.isfinite(desp)):
-        return "na", "⚪ Sin dato"
+        return "na", "Sin dato"
     if dire == "igual":
-        return ("ok", "✅ Cumple") if desp == meta else ("mal", "🔴 No cumple la meta")
+        return ("ok", "Cumple") if desp == meta else ("mal", "No cumple la meta")
     if meta is not None and ((desp <= meta) if dire == "menor" else (desp >= meta)):
-        return "ok", "✅ Cumple la meta"
+        return "ok", "Cumple la meta"
     if antes is None:
-        return "mal", "🔴 Fuera de meta"
+        return "mal", "Fuera de meta"
     mejor = desp < antes if dire == "menor" else desp > antes
     if mejor:
-        return "mej", "🟡 Mejoró, sin alcanzar la meta" if meta is not None else "✅ Mejoró"
-    return "mal", "🔴 Se alejó de la meta"
+        return "mej", "Mejoró, sin alcanzar la meta" if meta is not None else "Mejoró"
+    return "mal", "Se alejó de la meta"
 
 
 def avance(antes, desp, meta, dire):
@@ -186,10 +186,10 @@ def render():
             return
         T = tabla_comparativa(A, Dp)
         n_ok, n_mej, n_mal = (T["_c"] == "ok").sum(), (T["_c"] == "mej").sum(), (T["_c"] == "mal").sum()
-        kgrid(kpi("Cumplen la meta", int(n_ok), f"de {len(T)}", "Indicadores en meta después de la mejora", ("ok", "✅"), BIEN),
-              kpi("Mejoraron", int(n_mej), "", "Avanzaron, pero aún fuera de meta", ("neutro", "🟡"), AMBAR_MARCA),
+        kgrid(kpi("Cumplen la meta", int(n_ok), f"de {len(T)}", "Indicadores en meta después de la mejora", ("ok", ""), BIEN),
+              kpi("Mejoraron", int(n_mej), "", "Avanzaron, pero aún fuera de meta", ("neutro", ""), AMBAR_MARCA),
               kpi("Se alejaron / no cumplen", int(n_mal), "", "Requieren acción en Controlar o un nuevo ciclo DMAIC",
-                  ("alerta", "🔴"), MAL))
+                  ("alerta", ""), MAL))
         clase = {"ok": "b-ok", "mej": "b-mej", "mal": "b-mal", "na": "b-na"}
         filas = "".join(
             f"<tr><td><b>{e(r.Indicador)}</b></td><td>{e(r.Meta)}</td><td>{e(r.Antes)}<div class='res-busq'>{e(r._4)}</div></td>"
@@ -217,7 +217,7 @@ def render():
             mostrar(fig, "Resumen DMAIC", "Avance hacia la meta")
         seccion("¿Qué tanto avanzamos?")
         seguro(avance_graf)
-        st.markdown('<div class="nota">ℹ️ Antes: línea de 6 estaciones con takt 540 s (VSM, Charter, A3). Después: línea '
+        st.markdown('<div class="nota">ℹAntes: línea de 6 estaciones con takt 540 s (VSM, Charter, A3). Después: línea '
                     'rebalanceada de 3 estaciones + inspección con takt 360 s (Google Sheet en vivo). El lead time no se '
                     'compara porque el VSM incluye días de inventario y el registro actual mide minutos dentro del turno.</div>',
                     unsafe_allow_html=True)

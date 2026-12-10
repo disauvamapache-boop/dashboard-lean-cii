@@ -578,35 +578,35 @@ def hallazgos(R: dict) -> list[tuple[str, str]]:
     cb = R["cuello_botella"]
     if cb in cr.index:
         f = cr.loc[cb]
-        h.append(("🚧", f"<b>Cuello de botella: {cb}</b>. Su ciclo promedio es <b>{f['Media']:.1f} s</b>, "
+        h.append(("", f"<b>Cuello de botella: {cb}</b>. Su ciclo promedio es <b>{f['Media']:.1f} s</b>, "
                        f"el {f['% del takt']:.0f} % del takt ({R['takt']:.0f} s). "
                        f"{int(f['Carros > takt'])} de {int(f['n'])} carros lo rebasaron."))
     cap = R["capacidad_takt"]
-    h.append(("⚙️", f"La línea produjo <b>{R['productividad']:.2f} carros/h</b>, contra <b>{cap:.0f} carros/h</b> "
+    h.append(("", f"La línea produjo <b>{R['productividad']:.2f} carros/h</b>, contra <b>{cap:.0f} carros/h</b> "
                     f"que exige el takt: una brecha del {100 * (1 - R['productividad'] / cap):.0f} %."))
     p = R["produccion"]
     if p["Probadas"]:
-        h.append(("🎯", f"<b>{p['Conformes']} de {p['Probadas']}</b> carros cumplen la especificación "
+        h.append(("", f"<b>{p['Conformes']} de {p['Probadas']}</b> carros cumplen la especificación "
                         f"({100 * p['Conformes'] / p['Probadas']:.1f} %). Hay {p['No conformes']} no conformes, "
                         f"programados a retrabajo."))
     if "defectos_producto" in R:
         dp = R["defectos_producto"].sort_values("Frecuencia", ascending=False).iloc[0]
         import html as _html
-        h.append(("📏", f"El defecto de producto más frecuente es <b>{_html.escape(dp['Defecto de producto'])}</b> "
+        h.append(("", f"El defecto de producto más frecuente es <b>{_html.escape(dp['Defecto de producto'])}</b> "
                         f"({int(dp['Frecuencia'])} carros)."))
     pd_ = R["pareto_defectos"]
     if len(pd_):
-        h.append(("🔧", f"En el proceso domina <b>{pd_.iloc[0]['Tipo de defecto']}</b> "
+        h.append(("", f"En el proceso domina <b>{pd_.iloc[0]['Tipo de defecto']}</b> "
                         f"({int(pd_.iloc[0]['Frecuencia'])} casos, {pd_.iloc[0]['%']:.0f} % del total)."))
     lt = R["lead_time_dia"].dropna()
     if len(lt) >= 2:
         cola = " Ese día el WIP se acumuló frente a E3." if lt.iloc[-1] > lt.iloc[0] else ""
-        h.append(("⏳", f"El lead time promedio pasó de <b>{lt.iloc[0] / 60:.1f} min</b> (día {int(lt.index[0])}) "
+        h.append(("", f"El lead time promedio pasó de <b>{lt.iloc[0] / 60:.1f} min</b> (día {int(lt.index[0])}) "
                         f"a <b>{lt.iloc[-1] / 60:.1f} min</b> (día {int(lt.index[-1])}).{cola}"))
     va = R["va_nva"]
     pva = va.loc[va["Clasificación"] == "VA", "%"].sum()
     ocio = va.loc[va["Actividad"].str.startswith("E4 esperando"), "Tiempo (s)"].sum()
-    h.append(("♻️", f"<b>{pva:.1f} %</b> del tiempo registrado agrega valor. La E4 pasó "
+    h.append(("", f"<b>{pva:.1f} %</b> del tiempo registrado agrega valor. La E4 pasó "
                     f"<b>{ocio / 60:.0f} min</b> esperando carros, porque E3 no le surte al ritmo del takt."))
     return h
 
@@ -619,7 +619,7 @@ def revisar(d: dict, R: dict) -> list[str]:
     notas = []
     ops, e4, bit = d["ops"], d["e4"], d["bitacora"]
     if len(bit):
-        notas.append(f"🔧 <b>{len(bit)} celdas</b> tienen números que Google Sheets guardó como <b>fecha</b> "
+        notas.append(f"<b>{len(bit)} celdas</b> tienen números que Google Sheets guardó como <b>fecha</b> "
                      f"(por ejemplo, «24.8» quedó como 24/ago). El dashboard las corrige solo; abajo está la lista "
                      f"para arreglarlas en el Sheet (Formato → Número → Automático).")
     # Seguimientos de WIP con número de ciclo distinto al del WIP que continúan
@@ -632,7 +632,7 @@ def revisar(d: dict, R: dict) -> list[str]:
             if "wip" in det or tipo == "inventario":
                 ultimo_wip = (ciclo, r[ops.columns.get_loc("Día") + 1])
             if tipo.startswith("seguimiento") and ultimo_wip and ciclo != ultimo_wip[0]:
-                notas.append(f"🔢 <b>{est}</b>: la fila «Seguimiento» del día {r[ops.columns.get_loc('Día') + 1]} tiene "
+                notas.append(f"<b>{est}</b>: la fila «Seguimiento» del día {r[ops.columns.get_loc('Día') + 1]} tiene "
                              f"ciclo <b>{int(ciclo)}</b>, pero continúa el WIP del ciclo <b>{int(ultimo_wip[0])}</b> "
                              f"(día {ultimo_wip[1]}). Si ese bloque termina el carro {int(ultimo_wip[0])}, renumera en el "
                              f"Sheet esa fila y las siguientes de {est}: así lo maneja la tabla «Tiempos por Ciclo».")
@@ -645,40 +645,40 @@ def revisar(d: dict, R: dict) -> list[str]:
         if sin:
             txt = (f"el ciclo <b>{sin[0]}</b> no tiene" if len(sin) == 1
                    else f"los ciclos <b>{', '.join(map(str, sin))}</b> no tienen")
-            notas.append(f"🧵 En E3, {txt} la operación «Hilo» "
+            notas.append(f"En E3, {txt} la operación «Hilo» "
                          f"(carro sin terminar o renglón faltante). E3 registra {len(con_hilo)} carros con Hilo y "
                          f"E4 Pruebas registra {len(R['pruebas'])}.")
     ct4 = R["ct4"]
     if "Día (registro E4)" in ct4:
         dif = int((ct4["Día (registro E4)"] != ct4["Día"]).sum())
         if dif:
-            notas.append(f"📅 En <b>{dif} carros</b>, el «Día» de la Estación 4 no coincide con el día en que el carro salió "
+            notas.append(f"En <b>{dif} carros</b>, el «Día» de la Estación 4 no coincide con el día en que el carro salió "
                          f"de E3. Para la producción diaria se usa el día de salida de E3.")
     if not e4.empty:
         pes = e4[e4["Operación"].map(norm) == "pesado"].groupby("Código").size().reindex(ct4["Código"], fill_value=0)
         dobles = pes[pes > 1]
         faltan = pes[pes == 0]
         if len(dobles):
-            notas.append(f"⚖️ Estación 4: <b>{', '.join(dobles.index)}</b> tiene(n) más de un «Pesado»; probablemente uno "
+            notas.append(f"Estación 4: <b>{', '.join(dobles.index)}</b> tiene(n) más de un «Pesado»; probablemente uno "
                          f"pertenece al carro siguiente.")
         if len(faltan):
-            notas.append(f"⚖️ Estación 4: <b>{', '.join(faltan.index)}</b> no tiene(n) fila «Pesado». Complétala(s) con la hoja "
+            notas.append(f"Estación 4: <b>{', '.join(faltan.index)}</b> no tiene(n) fila «Pesado». Complétala(s) con la hoja "
                          f"de registro si la tienes (no se inventan datos).")
         inc = ct4[(ct4["Núm. transportes"] < 2) | (ct4["Inspección (s)"] < 30)]["Código"].tolist()
         if inc:
-            notas.append(f"🧩 Estación 4: <b>{', '.join(inc)}</b> tiene(n) el registro incompleto (faltan operaciones).")
+            notas.append(f"Estación 4: <b>{', '.join(inc)}</b> tiene(n) el registro incompleto (faltan operaciones).")
         sin_e3 = sorted(set(ct4["Carro"].astype(int)) - set(e3["Ciclo"].dropna().astype(int))) if len(e3) else []
         if sin_e3:
-            notas.append(f"🧵 Carro(s) <b>{', '.join(f'C{c:02d}' for c in sin_e3)}</b> aparecen en la Estación 4 pero no en "
+            notas.append(f"Carro(s) <b>{', '.join(f'C{c:02d}' for c in sin_e3)}</b> aparecen en la Estación 4 pero no en "
                          f"la Estación 3: falta su registro de ensamble final.")
     nm = R["esperas"][~R["esperas"]["Medida"]]
     if len(nm):
-        notas.append(f"⏸️ <b>{len(nm)} espera(s)</b> se registraron sin duración medida.")
+        notas.append(f"<b>{len(nm)} espera(s)</b> se registraron sin duración medida.")
     p = R["pruebas"]
     if not p.empty:
         vac = int(p[["Distancia (cm)", "Desviación (cm)", "Tiempo recorrido (s)"]].isna().sum().sum())
         if vac:
-            notas.append(f"❔ E4 Pruebas tiene <b>{vac}</b> celdas vacías.")
+            notas.append(f"E4 Pruebas tiene <b>{vac}</b> celdas vacías.")
     return notas
 
 

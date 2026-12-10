@@ -17,7 +17,7 @@ from ui import FIGURAS, TABLAS
 
 TITULO = "Mejorar · Post producción"
 SUBTITULO = "Smart Motion Vehicle — Desempeño de la línea en la semana de producción con mejoras"
-OPC = ['🏠 Resumen ejecutivo', '⏱️ Tiempos y desempeño', '🏭 Producción y productividad', '🔍 Defectos y calidad', '♻️ Desperdicios y eficiencia', '🗂️ Datos', '⬇️ Exportar']
+OPC = ['Resumen ejecutivo', 'Tiempos y desempeño', 'Producción y productividad', 'Defectos y calidad', 'Desperdicios y eficiencia', 'Datos', 'Exportar']
 
 
 def render():
@@ -29,7 +29,7 @@ def render():
         return
     base = datos.libro(BYTES)
     todos = sorted(int(x) for x in base["ops"]["Día"].dropna().unique())
-    with st.expander("⚙️ Parámetros del proceso y filtro por día", expanded=False):
+    with st.expander("Parámetros del proceso y filtro por día", expanded=False):
         c1, c2, c3, c4 = st.columns([1, 1, 1, 1.6])
         TAKT = c1.number_input("Takt time (s)", min_value=1.0, value=float(pr.TAKT_S), step=10.0)
         DIST = c2.number_input("Distancia por transporte (cm)", min_value=0.0, value=float(pr.DIST_TRANSPORTE_CM),
@@ -43,9 +43,9 @@ def render():
     dias = sorted(R["jornadas"]["Día"].astype(int))
     f0, f1_ = R["jornadas"]["Fecha"].min(), R["jornadas"]["Fecha"].max()
     periodo = f"{f0:%d/%m/%Y} – {f1_:%d/%m/%Y}" if hasattr(f0, "strftime") else ""
-    st.markdown(chips([f"📅 {periodo}", f"{len(dias)} jornada(s) · {R['horas_total']:.2f} h reales",
-                       f"⏱️ Takt {TAKT:.0f} s", f"🔄 {FUENTE} · {HORA}"]
-                      + ([f"🔎 Filtrado: días {', '.join(map(str, sel))}"] if sel != todos else [])),
+    st.markdown(chips([f"{periodo}", f"{len(dias)} jornada(s) · {R['horas_total']:.2f} h reales",
+                       f"Takt {TAKT:.0f} s", f"{FUENTE} · {HORA}"]
+                      + ([f"Filtrado: días {', '.join(map(str, sel))}"] if sel != todos else [])),
                 unsafe_allow_html=True)
     SEC = secciones("post", OPC)
 
@@ -92,7 +92,7 @@ def render():
         with izq:
             seguro(ciclo_vs_takt)
         with der:
-            st.markdown('<div class="seccion">💡 Hallazgos clave</div>', unsafe_allow_html=True)
+            st.markdown('<div class="seccion">Hallazgos clave</div>', unsafe_allow_html=True)
             for ico, txt in HALL:
                 st.markdown(f'<div class="hall">{ico} {txt}</div>', unsafe_allow_html=True)
             st.caption("Estos textos se reescriben solos cuando cambian los datos del Sheet.")
@@ -170,7 +170,7 @@ def render():
             fig.update_xaxes(tickangle=-60)
             mostrar(fig, "Tiempos y desempeño", "Lead time por carro")
         seguro(lead_time_carro)
-        st.markdown('<div class="nota">ℹ️ <b>Tiempo de fabricación</b> = suma del trabajo neto del carro en E1–E4. Como las estaciones '
+        st.markdown('<div class="nota">ℹ<b>Tiempo de fabricación</b> = suma del trabajo neto del carro en E1–E4. Como las estaciones '
                     'fabrican sus partes en paralelo, puede ser mayor que el lead time. <b>Lead time</b> = desde la primera '
                     'operación del carro en cualquier estación hasta que sale de E3, más su inspección y empaque en E4 '
                     '(contando solo tiempo dentro de la jornada).</div>', unsafe_allow_html=True)
@@ -458,15 +458,15 @@ def render():
                 seguro(dispersion_pruebas)
             with b:
                 seguro(defectos_producto)
-            st.markdown(f'<div class="nota">✔️ Validación: la regla «195 ≤ distancia ≤ 205 cm y desviación ≤ 5 cm» reproduce la '
+            st.markdown(f'<div class="nota">Validación: la regla «195 ≤ distancia ≤ 205 cm y desviación ≤ 5 cm» reproduce la '
                         f'columna CUMPLE del Sheet en <b>{R.get("regla_cumple_coincide", 0)} de {len(R["pruebas"])}</b> carros.</div>',
                         unsafe_allow_html=True)
 
-        with st.expander("📋 Clasificación de defectos (para validar con el equipo)", expanded=False):
+        with st.expander("Clasificación de defectos (para validar con el equipo)", expanded=False):
             tabla(R["defectos"].round(2), "Defectos y calidad", "Clasificación de defectos de proceso", alto=320)
             st.markdown("<div class='nota'>Las categorías salen de palabras clave en «Observaciones». Para cambiar una regla, "
                         "edita <code>REGLAS_DEFECTO</code> en <code>procesamiento.py</code>.</div>", unsafe_allow_html=True)
-        with st.expander("🔁 Retrabajos registrados en proceso"):
+        with st.expander("Retrabajos registrados en proceso"):
             tabla(rt["detalle"].round(2), "Defectos y calidad", "Retrabajos en proceso")
 
     # =============================================================================
@@ -561,7 +561,7 @@ def render():
         ct4 = R["ct4"]
         notas = pr.revisar(D, R)
         seccion("Calidad de los datos")
-        for n in notas or ["✅ Sin observaciones."]:
+        for n in notas or ["Sin observaciones."]:
             st.markdown(f'<div class="hall">{n}</div>', unsafe_allow_html=True)
         if len(bit):
             with st.expander("Ver celdas corregidas"):
@@ -577,7 +577,7 @@ def render():
         elegido = st.selectbox("Tabla", list(opciones))
         dfv = opciones[elegido]
         tabla(dfv, alto=420)
-        st.download_button("⬇️ Descargar esta tabla (CSV)", dfv.to_csv(index=False).encode("utf-8-sig"),
+        st.download_button("Descargar esta tabla (CSV)", dfv.to_csv(index=False).encode("utf-8-sig"),
                            file_name=f"{re.sub(r'[^A-Za-z0-9]+', '_', elegido)}.csv", mime="text/csv")
 
     # =============================================================================
@@ -598,7 +598,7 @@ def render():
         logo = f'<img src="data:image/png;base64,{LOGO}" style="height:60px;background:#fff;border-radius:12px;padding:8px">' if LOGO else ""
         return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{TITULO} · {EMPRESA}</title><style>
-    body{{font-family:Inter,Segoe UI,sans-serif;margin:0;background:#f4f6fa;color:{TINTA}}}.w{{max-width:1250px;margin:auto;padding:24px}}
+    body{{font-family:'Open Sans',Segoe UI,Arial,sans-serif;margin:0;background:#f4f6fa;color:{TINTA}}}.w{{max-width:1250px;margin:auto;padding:24px}}
     .hero{{background:linear-gradient(115deg,{MARINO},#1b64be);color:#fff;border-radius:20px;padding:24px 28px;display:flex;gap:20px;align-items:center;border-bottom:8px solid {AMBAR_MARCA}}}
     .hero h1{{margin:4px 0;font-family:Montserrat,Segoe UI,sans-serif}} h2{{color:{MARINO};border-bottom:3px solid {AMBAR_MARCA};display:inline-block;margin-top:34px;font-family:Montserrat,Segoe UI}}
     h3{{color:{TINTA2};font-size:.95rem}} .fig{{background:#fff;border:1px solid #e3e7ef;border-radius:14px;padding:10px 14px;margin:12px 0}}
@@ -615,11 +615,11 @@ def render():
         seccion("Reporte HTML de respaldo")
         st.markdown("Genera **un solo archivo .html** con todas las gráficas interactivas, los hallazgos y las tablas, con los "
                     "datos de este momento. Funciona **sin internet**: es tu respaldo para la defensa o un anexo del informe.")
-        if st.button("🛠️ Preparar reporte", type="primary"):
+        if st.button("Preparar reporte", type="primary"):
             st.session_state["rep"] = reporte_html().encode("utf-8")
             st.session_state["rep_nom"] = f"Reporte_Lean_Analizar_{datetime.now(ZONA):%Y%m%d_%H%M}.html"
         if "rep" in st.session_state:
-            st.download_button("⬇️ Descargar reporte HTML", st.session_state["rep"], file_name=st.session_state["rep_nom"],
+            st.download_button("Descargar reporte HTML", st.session_state["rep"], file_name=st.session_state["rep_nom"],
                                mime="text/html")
         st.caption(f"Incluye {len(FIGURAS)} gráficas y {len(TABLAS)} tablas.")
 
