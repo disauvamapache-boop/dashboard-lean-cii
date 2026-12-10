@@ -5,9 +5,9 @@ import unicodedata
 
 import streamlit as st
 
-import fase_definir as fd
 import navegacion as nav
 import pag_post as post
+from paginas import definir as fd
 from paginas import fases as fz
 from paginas import resumen as rs
 

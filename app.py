@@ -16,10 +16,9 @@ st.set_page_config(page_title="Dashboard DMAIC · Columbia Improvement Industry"
 
 import buscador  # noqa: E402
 import datos  # noqa: E402
-import fase_definir  # noqa: E402
 import navegacion as nav  # noqa: E402
 import ui  # noqa: E402
-from paginas import fases, inicio, resumen  # noqa: E402
+from paginas import definir, fases, inicio, resumen  # noqa: E402
 
 ui.FIGURAS.clear()
 ui.TABLAS.clear()
@@ -69,7 +68,7 @@ if PAG == "inicio":
 elif PAG == "definir":
     ui.mini_hero("Fase 1 · Definir", "¿Qué problema resolvemos y para quién?",
                  "Project Charter, A3, voz del cliente (QFD → CTQ), SIPOC, VSM, diagramas del proceso y MRP.")
-    fase_definir.render()
+    definir.render()
 elif PAG == "medir":
     fases.medir()
 elif PAG == "analizar":
