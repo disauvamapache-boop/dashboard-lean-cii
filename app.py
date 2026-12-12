@@ -18,7 +18,7 @@ import buscador  # noqa: E402
 import datos  # noqa: E402
 import navegacion as nav  # noqa: E402
 import ui  # noqa: E402
-from paginas import definir, fases, inicio, resumen  # noqa: E402
+from paginas import analizar, controlar, definir, inicio, medir, mejorar, resumen  # noqa: E402
 
 ui.FIGURAS.clear()
 ui.TABLAS.clear()
@@ -34,7 +34,8 @@ with st.sidebar:
                     unsafe_allow_html=True)
     st.markdown(f"<div style='font-size:.82rem;color:{ui.TINTA2};margin:-4px 0 10px 0'><i>«{ui.FILOSOFIA}»</i></div>",
                 unsafe_allow_html=True)
-    st.caption("El buscador está arriba de cada página.")
+    st.caption("🔎 El buscador está arriba de cada página.")
+    ui.enlace("📁 Entregables en Drive", ui.DRIVE_URL)
     st.toggle("Modo presentación (letra grande)", key="presentacion")
     with st.expander("Fuente de datos (semana con mejoras)"):
         sub = st.file_uploader("¿Sin internet? Sube el Excel del Sheet", type=["xlsx"],
@@ -63,6 +64,7 @@ for col, (pid, ic, nom, _, desc) in zip(cols, nav.PAGINAS):
 # =============================================================================
 # CONTENIDO DE LA PÁGINA
 # =============================================================================
+ui.linea_tiempo(PAG)
 if PAG == "inicio":
     inicio.render()
 elif PAG == "definir":
@@ -70,13 +72,13 @@ elif PAG == "definir":
                  "Project Charter, A3, voz del cliente (QFD → CTQ), SIPOC, VSM, diagramas del proceso y MRP.")
     definir.render()
 elif PAG == "medir":
-    fases.medir()
+    medir.render()
 elif PAG == "analizar":
-    fases.analizar()
+    analizar.render()
 elif PAG == "mejorar":
-    fases.mejorar()
+    mejorar.render()
 elif PAG == "controlar":
-    fases.controlar()
+    controlar.render()
 else:
     resumen.render()
 

@@ -18,6 +18,8 @@ EMPRESA = "Columbia Improvement Industry, S.A. de C.V."
 EMPRESA_CORTO = "Columbia Improvement Industry"
 FILOSOFIA = "Calidad que se nota al jugar"
 SEDE = "Laboratorio de Ingeniería Industrial · Morelia, Michoacán"
+DRIVE_URL = "https://drive.google.com/drive/folders/1Wnd9jxFlN_rZgrzccL0HXrKRfmiU5kB3?usp=sharing"
+AM_C, DM_C = "#9aa3b2", "#0b3d8c"  # antes (gris) / después (marino)
 ZONA = ZoneInfo("America/Mexico_City")
 
 # =============================================================================
@@ -147,6 +149,28 @@ div[data-testid="stSegmentedControl"] button, div[role="radiogroup"] label {{fon
 .tl .st.hok .dot {{background:{BIEN};box-shadow:0 0 0 2px {BIEN};}} .tl .st.hok:before {{background:{BIEN};}}
 .tl .st.hnow .dot {{background:{AMBAR_MARCA};box-shadow:0 0 0 2px {AMBAR_MARCA};}}
 .tl .st b {{display:block;font-family:Montserrat;color:{MARINO};}}
+.dtl {{display:flex;align-items:stretch;gap:6px;margin:2px 0 14px 0;}}
+.dtl .f {{flex:1;border-radius:12px;padding:8px 10px 9px 10px;background:#eef1f6;color:#8a93a3;position:relative;
+         font-family:Montserrat;font-weight:700;font-size:.82rem;line-height:1.15;border:1px solid #e1e6ee;}}
+.dtl .f .l {{font-size:1.25rem;font-weight:800;display:block;}}
+.dtl .f.ok {{background:{MARINO};color:white;border-color:{MARINO};}}
+.dtl .f.now {{background:{AMBAR_MARCA};color:{VINO};border-color:{AMBAR_MARCA};box-shadow:0 6px 16px rgba(248,176,32,.35);}}
+.dtl .f.ok:after {{content:"✓";position:absolute;right:10px;top:8px;font-size:1rem;}}
+.dtl .bar {{height:6px;border-radius:6px;background:#e3e7ef;margin:-8px 0 14px 0;overflow:hidden;}}
+.dtl-bar {{height:6px;border-radius:6px;background:#e3e7ef;margin:-6px 0 14px 0;overflow:hidden;}}
+.dtl-bar div {{height:100%;background:linear-gradient(90deg,{MARINO},{NARANJA_MARCA},{AMBAR_MARCA});border-radius:6px;}}
+.cmp {{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:white;border:1px solid #e3e7ef;
+       border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(11,61,140,.05);height:100%;}}
+.cmp .tt {{grid-column:1/4;font-size:.8rem;font-weight:700;color:{TINTA2};text-transform:uppercase;letter-spacing:.04em;}}
+.cmp .a, .cmp .d {{font-family:Montserrat;font-weight:800;font-size:1.35rem;}}
+.cmp .a {{color:#8a93a3;}} .cmp .d {{color:{MARINO};text-align:right;}}
+.cmp .a small, .cmp .d small {{display:block;font-size:.68rem;font-weight:700;letter-spacing:.08em;}}
+.cmp .ar {{font-size:1.3rem;color:{NARANJA_MARCA};font-weight:800;}}
+.cmp .dl {{grid-column:1/4;font-size:.82rem;}}
+.cgrid {{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:6px 0 14px 0;}}
+.prob {{background:linear-gradient(115deg,#fff 0%,#fff8ea 100%);border:1px solid #f3dfb2;border-left:6px solid {VINO};
+        border-radius:0 16px 16px 0;padding:14px 18px;margin:6px 0 12px 0;font-size:1.06rem;line-height:1.5;}}
+.prob b {{color:{VINO};}}
 </style>"""
 
 
@@ -159,10 +183,10 @@ def estilo(fig: go.Figure, titulo: str | None = None, alto: int = 400, sub: str 
         texto = f"{titulo}<br><span style='font-size:13px;color:{TINTA2};font-family:Open Sans'>{sub}</span>"
     fig.update_layout(
         template="plotly_white", height=alto,
-        title=dict(text=texto, x=0.01, xanchor="left", y=0.985, yref="container", yanchor="top",
+        title=dict(text=texto, x=0.01, xanchor="left", y=0.96, yref="container", yanchor="top",
                    font=dict(size=17, color=MARINO, family="Montserrat, sans-serif")) if titulo else None,
         font=dict(family="Open Sans, Segoe UI, Arial, sans-serif", size=14, color=TINTA),
-        margin=dict(l=10, r=10, t=(105 if sub else 88) if titulo else 30, b=10),
+        margin=dict(l=10, r=10, t=(118 if sub else 96) if titulo else 30, b=10),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         hoverlabel=dict(bgcolor="white", font_size=13, bordercolor="#d0d4dc"),
         legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1, title_text=""),
@@ -295,3 +319,65 @@ def pendiente(titulo: str, esperado: list[str]):
 
 def pie(texto: str = ""):
     st.markdown(f'<div class="pie">{EMPRESA} · «{FILOSOFIA}» · {SEDE}<br>{texto}</div>', unsafe_allow_html=True)
+
+
+# =============================================================================
+# NUEVOS COMPONENTES v4
+# =============================================================================
+FASES_DMAIC = [("definir", "D", "Definir"), ("medir", "M", "Medir"), ("analizar", "A", "Analizar"),
+               ("mejorar", "I", "Mejorar"), ("controlar", "C", "Controlar")]
+
+
+def linea_tiempo(pag: str):
+    """Línea del tiempo DMAIC: se colorea hasta la fase actual (Resumen = todo completo)."""
+    ids = [f[0] for f in FASES_DMAIC]
+    if pag == "resumen":
+        n_ok, actual = 5, None
+    elif pag in ids:
+        n_ok, actual = ids.index(pag), pag
+    else:
+        return
+    celdas = []
+    for i, (pid, letra, nombre) in enumerate(FASES_DMAIC):
+        clase = "ok" if i < n_ok else ("now" if pid == actual else "")
+        celdas.append(f'<div class="f {clase}"><span class="l">{letra}</span>{nombre}</div>')
+    avance = 100 if actual is None else int(100 * (n_ok + 0.5) / 5)
+    st.markdown(f'<div class="dtl">{"".join(celdas)}</div><div class="dtl-bar"><div style="width:{avance}%"></div></div>',
+                unsafe_allow_html=True)
+
+
+def cmp(titulo, antes, despues, unidad="", nota="", mejor=None) -> str:
+    """Tarjeta antes → después. mejor: True (mejoró), False (empeoró), None (neutro)."""
+    col = {True: "#006c10", False: "#a51c1d", None: TINTA2}[mejor]
+    u = f" <span style='font-size:.8rem;font-weight:600'>{unidad}</span>" if unidad else ""
+    return (f'<div class="cmp"><div class="tt">{titulo}</div><div class="a"><small>ANTES</small>{antes}{u}</div>'
+            f'<div class="ar">→</div><div class="d"><small>DESPUÉS</small>{despues}{u}</div>'
+            f'<div class="dl" style="color:{col}">{nota}</div></div>')
+
+
+def cgrid(*tarjetas):
+    st.markdown('<div class="cgrid">' + "".join(tarjetas) + "</div>", unsafe_allow_html=True)
+
+
+def galeria(items, cols: int = 2):
+    """Imágenes (p. ej., gráficas de Minitab) en cuadrícula; cada una se amplía con el botón de pantalla completa."""
+    items = [it for it in items if it]
+    for i in range(0, len(items), cols):
+        cc = st.columns(cols)
+        for c, (ruta, pie_) in zip(cc, items[i:i + cols]):
+            with c:
+                imagen(RAIZ / "assets" / ruta, pie_)
+
+
+def enlace(etiqueta, url, **kw):
+    if hasattr(st, "link_button"):
+        try:
+            st.link_button(etiqueta, url, width="stretch", **kw)
+        except TypeError:
+            st.link_button(etiqueta, url, use_container_width=True, **kw)
+    else:
+        st.markdown(f"[{etiqueta}]({url})")
+
+
+def nota(texto):
+    st.markdown(f'<div class="nota">ℹ️ {e(texto)}</div>', unsafe_allow_html=True)

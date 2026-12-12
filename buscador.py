@@ -8,7 +8,10 @@ import streamlit as st
 import navegacion as nav
 import pag_post as post
 from paginas import definir as fd
-from paginas import fases as fz
+from paginas import analizar as fa
+from paginas import controlar as fc
+from paginas import medir as fm
+from paginas import mejorar as fz
 from paginas import resumen as rs
 
 
@@ -31,7 +34,8 @@ INDICE = [
     _e("inicio", "Cliente y reto", "Juguetes Con-Sentidos, voz del cliente y CTQ's del reto",
        "cliente juguetes con-sentidos voc voz del cliente reto memorandum ctq especificaciones validation day rampa",
        {"sec_inicio": "Cliente y reto"}),
-    _e("inicio", "Índice del dashboard", "Mapa de todas las secciones", "indice mapa contenido navegacion recorrido dmaic",
+    _e("inicio", "Índice del dashboard", "Problema, CTQ, mapa de secciones y Drive",
+       "indice mapa contenido navegacion recorrido dmaic problema planteamiento ctq drive entregables respaldo",
        {"sec_inicio": "Índice del dashboard"}),
     # DEFINIR
     _e("definir", "Project Charter", "Problema, objetivo, Y/X, metas, alcance, beneficios, riesgos, equipo",
@@ -50,20 +54,23 @@ INDICE = [
     _e("definir", "MRP", "Lista de materiales, plan de compras y herramientas",
        "mrp bom lista de materiales compras costos proveedores herramientas materia prima", {"sec_definir": fd.OPC[6]}),
     # MEDIR
-    *[_e("medir", o, "Fase Medir", k, {"sec_medir": o}) for o, k in zip(fz.OPC_MEDIR, [
-        "linea base ppm ppk pp capacidad baseline", "gage r&r msa flexometro camara bascula repetibilidad reproducibilidad",
-        "capacidad cp cpk pp ppk normalidad", "estudio de tiempos westinghouse tiempo estandar normal"])],
+    *[_e("medir", o, "Fase Medir · antes de la mejora", k, {"sec_medir": o}) for o, k in zip(fm.OPC, [
+        "linea base tiempo de ciclo cpk ppk pp cp ppm capacidad normalidad carta i-mr sixpack minitab semana 2 am",
+        "gage r&r msa flexometro video camara bascula cronometro repetibilidad reproducibilidad calibracion instrumentos",
+        "ctq distancia desviacion lateral tiempo de recorrido cnpk percentiles antes am semana 2",
+        "metricas lean vsm takt 540 cuello de botella e5 lead time tva pce scrap estacion"])],
     # ANALIZAR
-    *[_e("analizar", o, "Fase Analizar", k, {"sec_analizar": o}) for o, k in zip(fz.OPC_ANALIZAR, [
-        "ishikawa causa raiz espina de pescado", "x vitales factores matriz", "dca anova un factor diseño completamente al azar",
-        "correlacion mapa de calor cluster dendrograma", "regresion rlm lineal multiple", "pca componentes principales",
-        "pareto 80 20", "amef fmea aiag vda riesgo"])],
+    *[_e("analizar", o, "Fase Analizar", k, {"sec_analizar": o}) for o, k in zip(fa.OPC, [
+        "causa raiz lluvia de ideas ishikawa 6m 5 porques sunburst", "x vitales dca anova matriz p valor",
+        "mapa de calor correlacion cluster dendrograma heatmap python", "regresion lineal recta longitud masa",
+        "pca componentes principales scree cargas biplot", "pareto retrabajo desperdicios scrap materia prima",
+        "amef fmea npr riesgo proceso diseño producto aiag vda", "diseño optimo optimizador deseabilidad minitab"])],
     # MEJORAR · PRE
     *[_e("mejorar", f"Pre producción · {o}", "Fase Mejorar · mejoras diseñadas antes de producir", k,
          {**M_PRE, "sec_pre": o}) for o, k in zip(fz.OPC_PRE, [
-            "doe diseño de experimentos factorial fraccionado 2^5-1 optimizacion minitab", "rebalanceo balanceo linea 3 estaciones takt 360",
-            "kanban supermercado parte 7 kit", "5s gestion visual colores cinta", "manual visual hojas de instruccion",
-            "ergonomia rodilleras"])],
+            "doe diseño de experimentos factorial fraccionado 2^5-1 anova efectos johnson optimizador minitab",
+            "dca validacion tipo de hilo papel pista tukey", "balanceo rebalanceo linea estaciones takt 360 452 eficiencia",
+            "vsm actual futuro layout kanban supermercado pull fifo lead time area", "empaque carton plastico sustentable"])],
     # MEJORAR · POST
     _e("mejorar", "Post producción · Resumen ejecutivo", "KPIs y hallazgos automáticos de la semana con mejoras",
        "post produccion resumen kpi hallazgos semana mejoras en vivo google sheet", {**M_POST, "sec_post": post.OPC[0]}),
@@ -83,11 +90,14 @@ INDICE = [
     _e("mejorar", "Post producción · Exportar", "Reporte HTML de respaldo", "exportar reporte html descargar respaldo",
        {**M_POST, "sec_post": post.OPC[6]}),
     # CONTROLAR
-    *[_e("controlar", o, "Fase Controlar", k, {"sec_controlar": o}) for o, k in zip(fz.OPC_CONTROLAR, [
-        "plan de control", "auditoria iso 9001 19011 lista de verificacion hallazgos", "graficos de control spc"])],
+    *[_e("controlar", o, "Fase Controlar", k, {"sec_controlar": o}) for o, k in zip(fc.OPC, [
+        "plan de control cartas x-r p np reaccion", "matriz de riesgos npr acciones",
+        "auditoria iso 9001 19011 no conformidades hallazgos madurez"])],
     # RESUMEN
-    *[_e("resumen", f"Resumen DMAIC · {o}", "Antes vs después y avance hacia la meta", k, {"sec_resumen": o})
-      for o, k in zip(rs.OPC, ["antes linea base", "despues mejora resultados", "comparativo meta ctq avance tabla antes despues"])],
+    *[_e("resumen", f"Resumen DMAIC · {o}", "Antes (AM) vs después (DM)", k, {"sec_resumen": o})
+      for o, k in zip(rs.OPC, ["antes am semana 2 linea base", "despues dm semana 3 resultados en vivo",
+                               "comparativo am dm costos fallas capacidad vsm layout lead time",
+                               "tabla ctq antes despues meta cumple"])],
 ]
 
 

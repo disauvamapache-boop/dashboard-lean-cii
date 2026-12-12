@@ -5,7 +5,8 @@ import pandas as pd
 import streamlit as st
 
 import navegacion as nav
-from ui import (AMBAR_MARCA, AQUA, BIEN, CARRO, EMPRESA, EMPRESA_CORTO, FILOSOFIA, LOGO, MAL, MARINO, NARANJA_MARCA, RAIZ,
+from paginas import datos_fases as D
+from ui import (DRIVE_URL, enlace, AMBAR_MARCA, AQUA, BIEN, CARRO, EMPRESA, EMPRESA_CORTO, FILOSOFIA, LOGO, MAL, MARINO, NARANJA_MARCA, RAIZ,
                 SEDE, VINO, b64, boton, chips, e, ficha, imagen, kgrid, kpi, lista, seccion, secciones, tabla)
 
 # =============================================================================
@@ -25,15 +26,13 @@ CLIENTE = ("Juguetes Con-Sentidos lanzó el Smart Motion Vehicle: un vehículo d
            "potencial de una rampa. Las pruebas iniciales mostraron variabilidad, desviaciones, defectos y exceso de scrap.")
 VOC = ("Necesitamos un vehículo capaz de desplazarse de manera consistente y controlada, fabricado mediante un sistema "
        "robusto, eficiente y repetible.")
-CTQS = [["Distancia recorrida", "200 ± 5 cm"], ["Desviación lateral", "≤ 5 cm"], ["Tiempo de recorrido", "Estable"],
-        ["Scrap", "< 5 %"], ["Productividad", "≥ 5 pz/h"], ["Estaciones", "6"], ["Capacidad", "Cp, Cpk ≥ 1.33"],
-        ["Seguridad", "0 desprendimientos"], ["Empaque", "Resistente y sustentable"]]
+CTQS = D.CTQS
 REGLAS = ["Sin motores ni electrónica", "Solo energía potencial (rampa)", "6 estaciones balanceadas",
           "≥ 5 unidades en la validación", "Empaque sustentable + paletizado"]
 VALIDACION = ["Producción en vivo", "Estabilidad y capacidad", "Defensa estadística", "Auditoría técnica", "Validación DMAIC"]
-EQUIPO = [("Lizeth Vargas Canales", "Representante de la Dirección"), ("Saúl Santoyo García", "Supervisor"),
-          ("Jimena E. Frade Caballero", "Mantenimiento / Operadora 3"), ("Diana Ruiz Ruiz", "Operadora 1"),
-          ("Valeria Padilla Paniagua", "Operadora 2"), ("María José Hernández Ferrer", "Inspectora de Calidad y Empaque")]
+EQUIPO = [("Lizeth Vargas Canales", "Jefa de la línea de producción"), ("Saúl Santoyo García", "Supervisor"),
+          ("Jimena E. Frade Caballero", "Mantenimiento · Operadora 3"), ("Valeria Padilla Paniagua", "Operadora 1"),
+          ("Diana Ruiz Ruiz", "Operadora 2 · Apoyo RD"), ("María José Hernández Ferrer", "Inspectora de Calidad y Empaque")]
 CUATRO_CERO = [("Datos en vivo", "El Google Sheet alimenta el dashboard"), ("Trazabilidad", "Cada carro, de C01 a C40"),
                ("Auditoría", "Evidencia por fase, exportable"), ("Hallazgos automáticos", "Se reescriben con los datos")]
 
@@ -50,7 +49,22 @@ def render():
           <span class="chip">Proyecto: Smart Motion Vehicle</span><span class="chip">Metodología DMAIC</span>
           <span class="chip">{SEDE}</span></div></div>{carro}</div>""", unsafe_allow_html=True)
 
-    SEC = secciones("inicio", ["Nuestra empresa", "Cliente y reto", "Índice del dashboard"])
+    # Planteamiento del problema y CTQ: siempre visibles en el índice
+    st.markdown(f'<div class="prob"><b>Planteamiento del problema.</b> {e(D.PROBLEMA)}</div>', unsafe_allow_html=True)
+    st.markdown('<div class="kgrid" style="grid-template-columns:repeat(5,1fr)">' + "".join(
+        kpi(n, f'<span style="font-size:.98rem">{e(v)}</span>', "", "", None,
+            [MARINO, NARANJA_MARCA, AQUA, AMBAR_MARCA, VINO][i % 5]) for i, (n, v) in enumerate(CTQS)) + "</div>",
+                unsafe_allow_html=True)
+    a_, b_, c_ = st.columns([1, 1, 1])
+    with a_:
+        boton("Ver resultados AM vs DM →", key="ini_res", type="primary", on_click=nav.ir,
+              args=("resumen", {"sec_resumen": "Tabla de CTQs"}))
+    with b_:
+        boton("Recorrer el DMAIC desde Definir →", key="ini_def", on_click=nav.ir, args=("definir",))
+    with c_:
+        enlace("📁 Carpeta de entregables (Drive)", DRIVE_URL)
+
+    SEC = secciones("inicio", ["Índice del dashboard", "Nuestra empresa", "Cliente y reto"])
 
     if SEC == "Nuestra empresa":
         a, b = st.columns([1.5, 1])
@@ -94,9 +108,9 @@ def render():
         with b:
             st.markdown(ficha("Voz del cliente", f'<i style="font-size:1.05rem">«{e(VOC)}»</i>', NARANJA_MARCA),
                         unsafe_allow_html=True)
-        seccion("CTQ's del cliente")
-        kgrid(*[kpi(n, f'<span style="font-size:1.15rem">{e(v)}</span>', "", "", None,
-                    [MARINO, NARANJA_MARCA, AQUA, AMBAR_MARCA, VINO][i % 5]) for i, (n, v) in enumerate(CTQS)])
+        seccion("Retos detectados en las pruebas iniciales")
+        st.markdown(chips(["Alta variabilidad en distancia y tiempo", "Desviaciones laterales", "Defectos estructurales",
+                           "Estaciones desbalanceadas", "Exceso de scrap", "Fallas de empaque"], "⚠️"), unsafe_allow_html=True)
         a, b = st.columns(2)
         with a:
             seccion("Reglas del reto")
@@ -106,8 +120,7 @@ def render():
             st.markdown(chips(VALIDACION), unsafe_allow_html=True)
 
     else:
-        st.markdown("Da clic en cualquier tarjeta para ir a esa parte del dashboard. También puedes usar el "
-                    "**buscador** de la barra lateral desde cualquier página.")
+        st.markdown("Da clic en cualquier tarjeta para ir a esa parte del dashboard. El 🔎 buscador está arriba de cada página.")
         colores = [MARINO, MARINO, NARANJA_MARCA, AQUA, AMBAR_MARCA, VINO, BIEN]
         filas = [nav.PAGINAS[1:4], nav.PAGINAS[4:7]]
         for fila in filas:
@@ -122,10 +135,16 @@ def render():
             f'<div class="st {c}"><div class="dot"></div><b>{f}</b>{e(t)}</div>' for f, t, c in [
                 ("Definir", "Charter, QFD, SIPOC, VSM, A3", "hok"), ("Medir", "Gage R&R, línea base, capacidad", "hok"),
                 ("Analizar", "Causas raíz y X vitales", "hok"), ("Mejorar", "Pre y post producción", "hok"),
-                ("Controlar", "Plan de control y auditoría", "hnow"), ("Industrial Validation Day", "Defensa final", "")])
+                ("Controlar", "Plan de control y auditoría", "hok"), ("Industrial Validation Day", "Defensa final", "hnow")])
             + "</div>", unsafe_allow_html=True)
-        st.markdown(chips(["Escribe en el buscador: takt, scrap, Gage, Pareto, kanban, VSM, CTQ, E3, lead time…"], ""),
+        st.markdown(chips(["Escribe en el buscador: takt, scrap, Gage, Pareto, DOE, AMEF, VSM, CTQ, costos, auditoría…"], "🔎"),
                     unsafe_allow_html=True)
+        seccion("Respaldo documental")
+        a1, b1 = st.columns([1, 2])
+        with a1:
+            enlace("📁 Abrir carpeta de entregables en Drive", DRIVE_URL, type="primary")
+        with b1:
+            st.markdown(chips(["Definición", "Medición", "Análisis", "Mejora", "Control", "Comparación"]), unsafe_allow_html=True)
 
     itm, tec = b64("assets/itm.png"), b64("assets/tecnm.png")
     if itm or tec:

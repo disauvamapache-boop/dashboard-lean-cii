@@ -7,11 +7,11 @@ import streamlit as st
 PAGINAS = [
     ("inicio", "", "Inicio", "Inicio", "Quiénes somos, nuestro cliente, el reto y el índice del dashboard."),
     ("definir", "1", "Definir", "Fase 1 · Definir", "Project Charter, A3, QFD → CTQ, SIPOC, VSM, diagramas y MRP."),
-    ("medir", "2", "Medir", "Fase 2 · Medir", "Sistema de medición (Gage R&R), línea base y capacidad del proceso."),
-    ("analizar", "3", "Analizar", "Fase 3 · Analizar", "Causas raíz y X vitales: estadística, regresión, PCA, Pareto."),
-    ("mejorar", "4", "Mejorar", "Fase 4 · Mejorar", "Pre producción (diseño de mejoras) y post producción (semana con mejoras, en vivo)."),
-    ("controlar", "5", "Controlar", "Fase 5 · Controlar", "Plan de control y auditoría del proceso (ISO 9001 / ISO 19011)."),
-    ("resumen", "", "Resumen DMAIC", "Resumen DMAIC", "Antes vs después de la mejora y avance hacia la meta de cada CTQ."),
+    ("medir", "2", "Medir", "Fase 2 · Medir", "Gage R&R, línea base del tiempo de ciclo, CTQ y métricas Lean (antes)."),
+    ("analizar", "3", "Analizar", "Fase 3 · Analizar", "Causa raíz, X vitales, mapa de calor, regresión, PCA, Pareto y AMEF."),
+    ("mejorar", "4", "Mejorar", "Fase 4 · Mejorar", "DOE, validación, balanceo, VSM y empaque · semana con mejoras en vivo."),
+    ("controlar", "5", "Controlar", "Fase 5 · Controlar", "Plan de control, matriz de riesgos y auditoría ISO 9001."),
+    ("resumen", "", "Resumen DMAIC", "Resumen DMAIC", "Antes vs después en todos los aspectos y tabla de CTQ."),
 ]
 IDS = [p[0] for p in PAGINAS]
 INFO = {p[0]: p for p in PAGINAS}
