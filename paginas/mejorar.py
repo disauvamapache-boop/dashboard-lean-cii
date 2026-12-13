@@ -12,7 +12,7 @@ from ui import (AMBAR_MARCA, AQUA, BIEN, C_EST, GRIS, MAL, MARINO, NARANJA_MARCA
                 estilo, galeria, imagen, kgrid, kpi, mini_hero, mostrar, nota, seccion, secciones, seguro)
 
 OPC_DISENO = ["Diseño de experimentos", "Validación (DCA)", "Balanceo de línea", "VSM y layout", "Empaque"]
-OPC = OPC_DISENO + list(pag_post.OPC)  # orden lógico: diseñar → validar → implementar → resultados de la semana
+OPC = OPC_DISENO + [o for o in pag_post.OPC if o != "Datos"]  # orden lógico: diseñar → validar → implementar → resultados de la semana
 
 
 def render():
