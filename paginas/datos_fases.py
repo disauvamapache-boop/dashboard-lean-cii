@@ -64,8 +64,8 @@ VSM_AM = dict(takt=540, jornada_min=45, est=["E1", "E2", "E3", "E4", "E5", "E6"]
               scrap=[0, 2.0, 2.17, 0, 0, 94.44], lead_dias=9.73, tva=3060.94, pce=11.6, buenos_dia=0.2,
               semanal=17, ritmo=794.12, lt25_sem=26.9, inv_dias=[4, 0.4, 0.4, 0.4, 0.4, 2.6, 1])
 VSM_DM = dict(takt=720, jornada_min=60, est=["E1", "E2", "E3", "E4"], tc=[384.08, 402.31, 481.69, 77.03],
-              tf=[99.98, 93.2, 98.3, 25.3], defectos=[20, 40, 10.3, 40], lead_dias=7.23, tva=1210.49, pce=4.6,
-              ritmo=450, lt25_sem=2.5, lt25_dias=12.4, efic_ciclo=90.0)
+              tf=[99.98, 93.2, 98.3, 25.3], defectos=[20, 40, 10.3, 40], lead_dias=3.63, tva=1210.49, pce=9.3,
+              tnva=11872.20, ritmo=450, lt25_sem=1.8, lt25_dias=8.8, efic_ciclo=90.0)
 VSM_FUT = dict(c=452, est=["E1", "E2", "E3"], tc=[451.38, 446.06, 434.58], efic_antes=69.8, efic=98.2,
                tareas=["Parte 7 · Parte 3 · Parte 1", "Parte 6 · Ens. A · Parte 4 · Parte 5 · Ens. 2",
                        "Parte 2 · Ens. 1 · Ens. B · Hilo · Inspección y empaque"])
@@ -207,3 +207,19 @@ CALIBRACION = [("Báscula TRUPER", "Masas F2 (5 y 10 g)", "Anual (EMA)", "Antes 
                ("Flexómetro STANLEY", "Cinta patrón certificada", "Anual (EMA)", "50 · 100 · 200 cm", "± 0.7 mm a 2 m"),
                ("Video (Larix)", "Cronómetro calibrado", "Se verifica", "5 eventos CRODE", "≤ 1 s (≥ 20 s)"),
                ("Simulador CRODE", "Cronómetro calibrado", "Semestral", "10 repeticiones", "6.0 ± 0.1 s")]
+
+# ----------------------------------------------------------------------------- GRÁFICAS DE CONTROL
+# Tiempo de ciclo por carro de la semana 2 = Estación 5 (cuello de botella): P8 + E4 + EF + tiempos de cambio.
+# 14 carros completos; se excluyen C04/C09/C14/C19/C23 (quedaron en WIP) y C10/C15/C20 (continuaron del WIP).
+# Fuente: 2.1 Base de Datos Semana AM · Estación 5. Reproduce la línea base de Minitab (media 709.93 s, MR̄ 98.54 s).
+CICLO_AM = [(1, 1, 693), (1, 2, 811), (1, 3, 679), (2, 6, 750), (2, 7, 725), (2, 8, 866), (3, 11, 675), (3, 12, 670),
+            (3, 13, 576), (4, 16, 718), (4, 17, 718), (4, 18, 578), (5, 21, 760), (5, 22, 720)]
+# Semana 3: tiempo de ciclo por carro de la Estación 3 (cuello de botella), en vivo desde el Google Sheet.
+
+# ----------------------------------------------------------------------------- WIP E INVENTARIO (VSM)
+# 2.5 Métricas Lean AM (triángulos de inventario) y 4.6 VSM actual (semana 3)
+WIP_AM = [("Antes de E1", 13), ("Antes de E2", 2), ("Antes de E3", 4), ("Antes de E4", 11), ("Antes de E5", 136),
+          ("Antes de E6", 18)]
+WIP_DM = [("Supermercado E1→E2 (Parte 7)", 1), ("Supermercado E2→E3 (P2 · Ens. 2 · P1)", 3), ("Carril FIFO E3→E4", 0)]
+DIAS_INV = {  # ubicación: (AM, DM) días de inventario
+    "Almacén de materia prima": (4.0, 0.0), "En línea (entre estaciones)": (4.4, 0.4), "Almacén de producto terminado": (0.0, 2.8)}

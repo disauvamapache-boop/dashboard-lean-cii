@@ -252,6 +252,16 @@ def linea_takt(fig, takt, horizontal=True):
         fig.add_hline(y=takt, line=dict(color=MAL, dash="dash", width=2),
                       annotation_text=f"<b>Takt {takt:.0f} s</b>", annotation_position="top right",
                       annotation_font=dict(color=MAL, size=12), annotation_bgcolor="rgba(255,255,255,0.85)")
+        ymax = takt
+        for tr in fig.data:  # que la línea del takt siempre quede a la vista
+            try:
+                ys = [float(v) for v in (tr.y if tr.y is not None else []) if v is not None]
+                err = tr.error_y.array if getattr(tr, "error_y", None) is not None and tr.error_y.array is not None else []
+                ys += [float(a) + float(b) for a, b in zip(tr.y, err)] if len(err) else []
+                ymax = max([ymax] + ys)
+            except (TypeError, ValueError):
+                pass
+        fig.update_yaxes(range=[0, ymax * 1.12])
     else:
         fig.add_vline(x=takt, line=dict(color=MAL, dash="dash", width=2), annotation_text=f"Takt {takt:.0f} s",
                       annotation_font=dict(color=MAL, size=12))

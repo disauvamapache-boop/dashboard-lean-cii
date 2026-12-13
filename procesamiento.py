@@ -28,7 +28,7 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 # Parámetros del proceso (se pueden cambiar desde la app)
 # ---------------------------------------------------------------------------
-TAKT_S = 360.0                # takt time de la línea balanceada (s)
+TAKT_S = 720.0                # takt time del VSM de la semana 3 (s)
 DIST_TRANSPORTE_CM = 115.0    # distancia de cada transporte mesa ↔ rampa (cm)
 JORNADA_PLAN_S = 3600.0       # jornada planeada (s)
 LEI_DIST, LES_DIST = 195.0, 205.0
@@ -221,6 +221,12 @@ def cargar(fuente) -> dict:
                           "Observaciones": g("observaciones") or ""})
         e4 = pd.DataFrame(filas)
         e4["T. espera"] = e4["T. espera"].fillna(0.0)
+        # Si el «Número de ciclo» ya es el número global del carro (1…40), se usa tal cual: así un bloque
+        # partido o desordenado en la hoja no crea un carro de más.
+        cic = pd.to_numeric(e4["Ciclo del día"], errors="coerce")
+        if cic.notna().all() and cic.max() >= 20 and cic.nunique() >= 0.9 * e4["Carro"].nunique():
+            e4["Carro"] = cic.astype(int)
+            e4["Código"] = e4["Carro"].map(lambda n: f"C{n:02d}")
 
     # ---- E4 Pruebas (calidad del producto terminado) -----------------------
     wsp = _hoja(wb, "pruebas")
@@ -372,7 +378,9 @@ def calcular(d: dict, takt=TAKT_S, dist_cm=DIST_TRANSPORTE_CM, jornada_plan=JORN
         fin_e3 = pd.concat([e3[["Día", "Fin"]].rename(columns={"Fin": "t"}),
                             e3[["Día", "Fin espera"]].rename(columns={"Fin espera": "t"})]).dropna()
         fin = fin_e3.sort_values(["Día", "t"]).tail(1)
-        fab = ct123.loc[ct123["Ciclo"] == n, "Tiempo de ciclo (s)"].sum()
+        # Fabricación de un carro = su tiempo en E3 (cuello de botella, última estación de ensamble) + E4 (inspección
+        # y empaque). E1 y E2 trabajan en paralelo con E3 en carros posteriores, por eso no se suman.
+        fab = ct123.loc[(ct123["Ciclo"] == n) & (ct123["Estación"] == "E3"), "Tiempo de ciclo (s)"].sum()
         c4 = ct4.loc[ct4["Carro"] == n] if not ct4.empty else pd.DataFrame()
         t4 = float(c4["Tiempo de ciclo (s)"].sum()) if len(c4) else 0.0
         w4 = float(c4["Espera (s)"].sum()) if len(c4) else 0.0
@@ -438,6 +446,8 @@ def calcular(d: dict, takt=TAKT_S, dist_cm=DIST_TRANSPORTE_CM, jornada_plan=JORN
     e3ops = ops[ops["Estación"] == "E3"]
     term_e3 = int(e3ops.loc[e3ops["Operación"].map(norm) == "hilo", "Ciclo"].nunique())
     inspeccionados = int(ct4["Carro"].nunique()) if not ct4.empty else 0
+    if not ct4.empty and not pruebas.empty:  # solo carros que también tienen prueba en «E4 Pruebas»
+        inspeccionados = int(ct4.loc[ct4["Código"].isin(set(pruebas["Código"])), "Carro"].nunique()) or inspeccionados
     conformes = int(pruebas["Cumple"].sum()) if not pruebas.empty else 0
     probados = int(pruebas["Cumple"].notna().sum()) if not pruebas.empty else 0
     empacados = int(ct4["Empacado"].sum()) if not ct4.empty else 0
@@ -464,6 +474,7 @@ def calcular(d: dict, takt=TAKT_S, dist_cm=DIST_TRANSPORTE_CM, jornada_plan=JORN
     R["productividad"] = inspeccionados / horas_total if horas_total else np.nan
     R["productividad_conformes"] = conformes / horas_total if horas_total else np.nan
     R["capacidad_takt"] = 3600 / takt
+    R["ritmo_salida_s"] = horas_total * 3600 / inspeccionados if inspeccionados else np.nan
     # por estación (carros/h de trabajo registrado)
     pe = ct.groupby("Estación").agg(Carros=("Ciclo", "nunique")).reset_index()
     pe["Productividad (carros/h)"] = pe["Carros"] / horas_total
@@ -582,8 +593,12 @@ def hallazgos(R: dict) -> list[tuple[str, str]]:
                        f"el {f['% del takt']:.0f} % del takt ({R['takt']:.0f} s). "
                        f"{int(f['Carros > takt'])} de {int(f['n'])} carros lo rebasaron."))
     cap = R["capacidad_takt"]
-    h.append(("", f"La línea produjo <b>{R['productividad']:.2f} carros/h</b>, contra <b>{cap:.0f} carros/h</b> "
-                    f"que exige el takt: una brecha del {100 * (1 - R['productividad'] / cap):.0f} %."))
+    if R["productividad"] >= cap:
+        h.append(("", f"La línea produjo <b>{R['productividad']:.2f} carros/h</b>, por encima de los <b>{cap:.0f} carros/h</b> "
+                        f"que exige el takt (+{100 * (R['productividad'] / cap - 1):.0f} %)."))
+    else:
+        h.append(("", f"La línea produjo <b>{R['productividad']:.2f} carros/h</b>, contra <b>{cap:.0f} carros/h</b> "
+                        f"que exige el takt: una brecha del {100 * (1 - R['productividad'] / cap):.0f} %."))
     p = R["produccion"]
     if p["Probadas"]:
         h.append(("", f"<b>{p['Conformes']} de {p['Probadas']}</b> carros cumplen la especificación "
@@ -667,6 +682,13 @@ def revisar(d: dict, R: dict) -> list[str]:
         inc = ct4[(ct4["Núm. transportes"] < 2) | (ct4["Inspección (s)"] < 30)]["Código"].tolist()
         if inc:
             notas.append(f"Estación 4: <b>{', '.join(inc)}</b> tiene(n) el registro incompleto (faltan operaciones).")
+        pr_ = d.get("pruebas", pd.DataFrame())
+        if len(pr_):
+            extra = sorted(set(e4["Código"]) - set(pr_["Código"]))
+            if extra:
+                notas.append(f"La hoja «Estacion 4» tiene registros del carro <b>{', '.join(extra)}</b>, que no existe en "
+                             f"«E4 Pruebas». Suele ser un bloque partido o con número de ciclo repetido; no se cuenta como "
+                             f"carro terminado.")
         sin_e3 = sorted(set(ct4["Carro"].astype(int)) - set(e3["Ciclo"].dropna().astype(int))) if len(e3) else []
         if sin_e3:
             notas.append(f"Carro(s) <b>{', '.join(f'C{c:02d}' for c in sin_e3)}</b> aparecen en la Estación 4 pero no en "

@@ -2,8 +2,8 @@
 DASHBOARD DMAIC · COLUMBIA IMPROVEMENT INDUSTRY — «Calidad que se nota al jugar»
 Proyecto Lean Six Sigma · Smart Motion Vehicle (Ingeniería Industrial, ITM)
 
-Páginas: Inicio · Definir · Medir · Analizar · Mejorar (pre / post producción) · Controlar · Resumen DMAIC.
-La post producción y el resumen leen EN VIVO el Google Sheet de la semana de producción con mejoras.
+Páginas: Inicio · Definir · Medir · Analizar · Mejorar · Controlar · Resumen DMAIC.
+Mejorar (semana con mejoras) y el resumen leen EN VIVO el Google Sheet de la semana de producción con mejoras.
 """
 from __future__ import annotations
 

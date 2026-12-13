@@ -134,7 +134,7 @@ def render():
         st.markdown('<div class="tl">' + "".join(
             f'<div class="st {c}"><div class="dot"></div><b>{f}</b>{e(t)}</div>' for f, t, c in [
                 ("Definir", "Charter, QFD, SIPOC, VSM, A3", "hok"), ("Medir", "Gage R&R, línea base, capacidad", "hok"),
-                ("Analizar", "Causas raíz y X vitales", "hok"), ("Mejorar", "Pre y post producción", "hok"),
+                ("Analizar", "Causas raíz y X vitales", "hok"), ("Mejorar", "DOE, balanceo y semana con mejoras", "hok"),
                 ("Controlar", "Plan de control y auditoría", "hok"), ("Industrial Validation Day", "Defensa final", "hnow")])
             + "</div>", unsafe_allow_html=True)
         st.markdown(chips(["Escribe en el buscador: takt, scrap, Gage, Pareto, DOE, AMEF, VSM, CTQ, costos, auditoría…"], "🔎"),

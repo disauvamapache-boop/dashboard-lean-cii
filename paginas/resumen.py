@@ -13,11 +13,14 @@ from plotly.subplots import make_subplots
 import datos
 import procesamiento as pr
 from paginas import datos_fases as D
+from paginas import spc
 from ui import (AM_C, AMBAR_MARCA, AQUA, BIEN, C_EST, DM_C, GRIS, MAL, MARINO, NARANJA_MARCA, TINTA2, VINO, cgrid, cmp, e,
                 estilo, galeria, kgrid, kpi, mini_hero, mostrar, nota, seccion, secciones, seguro)
 
 OPC = ["Antes (AM)", "Después (DM)", "Comparativo AM vs DM", "Tabla de CTQs"]
-ASPECTOS = ["Capacidad del proceso", "CTQ del producto", "Fallas y retrabajos", "Costos", "Flujo, VSM y layout"]
+ASPECTOS = ["Capacidad del proceso", "Gráficas de control", "CTQ del producto", "Fallas y retrabajos", "Costos",
+            "Impacto económico ($)",
+            "WIP e inventario", "Flujo, VSM y layout"]
 AM, DM = D.TC["AM"], D.TC["DM"]
 CA, CD = D.COSTOS["AM"], D.COSTOS["DM"]
 
@@ -125,7 +128,7 @@ def render():
         kgrid(kpi("Capacidad (Cpk)", f"{DM['cpk']:.2f}", "", "Media 478.80 s · a 1.2 s del nominal", ("neutro", "Casi 1.33"), BIEN),
               kpi("Scrap", "37.5", "%", "15 de 40 carritos", ("alerta", "Meta < 5 %"), NARANJA_MARCA),
               kpi("Defectos esperados", f"{DM['ppm_lp']:,.0f}", "PPM", "Nivel Z = 3.39 σ", ("ok", "−99.9 %"), BIEN),
-              kpi("Lead time", "7.23", "días", "2.5 semanas para 25 buenos", ("ok", "−91 % (25 buenos)"), AQUA),
+              kpi("Lead time", "3.63", "días", "1.8 semanas para 25 buenos", ("ok", "−62.7 %"), AQUA),
               kpi("Costo unitario absorbido", f"${CD['absorbido']:,.2f}", "", "25 carritos conformes", ("ok", "−95.8 %"), MARINO))
         seccion("En vivo · Google Sheet de la semana con mejoras")
         R, HORA, err = _vivo()
@@ -169,7 +172,13 @@ def render():
                 seguro(g_indices)
             galeria([("m_am_sixpack.png", "Antes · Capability Sixpack (semana 2)"),
                      ("c_dm_sixpack.png", "Después · Capability Sixpack (semana 3)")])
-        elif asp == ASPECTOS[1]:
+        elif asp == "Gráficas de control":
+            comparar_control()
+        elif asp == "WIP e inventario":
+            comparar_wip()
+        elif asp == "Impacto económico ($)":
+            impacto_economico()
+        elif asp == "CTQ del producto":
             def barras():
                 n = list(D.CTQ_CAP)
                 fig = go.Figure()
@@ -221,7 +230,7 @@ def render():
                 fig.update_layout(legend=dict(orientation="h", y=-0.12, yanchor="top", x=0.5, xanchor="center"))
                 mostrar(fig, "Resumen", "Tiras CTQ")
             seguro(tiras)
-        elif asp == ASPECTOS[2]:
+        elif asp == "Fallas y retrabajos":
             cgrid(cmp("Fallas por unidad", "1.824", "1.100", "", "−39.7 %", True),
                   cmp("Corridas evaluadas", "17", "40", "", "+135 % de volumen", None),
                   cmp("Causas vitales (80 %)", "2", "6", "", "Sin causa dominante", True),
@@ -239,7 +248,7 @@ def render():
             with c2:
                 seguro(lambda: pareto_uno(D.PARETO_DM, DM_C, "Después · 44 fallas"))
             galeria([("c_pareto_am.png", "Pareto de retrabajo · semana 2"), ("c_pareto_dm.png", "Pareto de fallas · semana 3")])
-        elif asp == ASPECTOS[3]:
+        elif asp == "Costos":
             cgrid(cmp("Costo unitario absorbido", f"${CA['absorbido']:,.0f}", f"${CD['absorbido']:,.0f}", "",
                       f"−{100 * (1 - CD['absorbido'] / CA['absorbido']):.1f} %", True),
                   cmp("Costo del scrap", f"${CA['costo_scrap']:,.0f}", f"${CD['costo_scrap']:,.0f}", "",
@@ -273,9 +282,9 @@ def render():
         else:
             cgrid(cmp("Estaciones", "6", "4", "", "3 de ensamble + inspección", True),
                   cmp("Cuello de botella vs takt", "128 %", "67 %", "", "E5 → E3 · ya cumple el takt", True),
-                  cmp("Lead time (1 carrito)", "9.73", "7.23", "días", "−25.7 %", True),
-                  cmp("25 carritos buenos", "26.9", "2.5", "semanas", "−90.7 %", True),
-                  cmp("Eficiencia del proceso (PCE)", "11.6 %", "4.6 %", "", "Bajó: más días en inventario", False),
+                  cmp("Lead time (1 carrito)", "9.73", "3.63", "días", "−62.7 %", True),
+                  cmp("25 carritos buenos", "26.9", "1.8", "semanas", "−93.3 %", True),
+                  cmp("Eficiencia del proceso (PCE)", "11.6 %", "9.3 %", "", "Bajó: 2.8 días de producto terminado", False),
                   cmp("Área de producción", "4.53", "3.18", "m²", "−29.8 %", True))
 
             def cargas():
@@ -330,3 +339,189 @@ def render():
         nota("Antes: semana 2 (6 estaciones, takt 540 s). Después: semana 3 con mejoras (3 + 1 estaciones). "
              "Productividad antes = 17 carritos en 5 jornadas de 45 min; después = 40 carritos en 5 jornadas de 1 h. "
              "Seguridad estructural después: caídas o deslizamientos de componentes registrados en las Observaciones del Google Sheet.")
+
+
+def comparar_control():
+    et_a, v_a = spc.serie_am()
+    et_d, v_d, hora, err = spc.serie_dm()
+    if err or not v_d:
+        st.warning(f"No pude leer el Google Sheet ahora: {err}")
+        return
+    a, d = spc.imr(v_a), spc.imr(v_d)
+    fa, fd = int(a["fuera"].sum()), int(d["fuera"].sum())
+    cgrid(cmp("Media del ciclo", f"{a['media']:.1f}", f"{d['media']:.1f}", "s", f"{d['media'] - a['media']:+.1f} s", True),
+          cmp("σ corto plazo (MR̄/d2)", f"{a['s']:.1f}", f"{d['s']:.1f}", "s",
+              f"{100 * (d['s'] / a['s'] - 1):+.1f} %", d["s"] < a["s"]),
+          cmp("Ancho de los límites", f"{a['lcs'] - a['lci']:.0f}", f"{d['lcs'] - d['lci']:.0f}", "s",
+              "Proceso más predecible" if d["lcs"] - d["lci"] < a["lcs"] - a["lci"] else "", True),
+          cmp("LCS del ciclo vs LES 720 s", f"{a['lcs']:.0f}", f"{d['lcs']:.0f}", "s",
+              "Ya cabe dentro de la especificación" if d["lcs"] <= 720 else "Aún rebasa la LES", d["lcs"] <= 720),
+          cmp("Puntos fuera de control", fa, fd, "", "Ambos estables" if fa == fd == 0 else "", None))
+
+    def lado_a_lado():
+        c1, c2 = st.columns(2)
+        for c, (et, v, col, tit, sub) in zip((c1, c2), (
+                (et_a, v_a, AM_C, "Antes · semana 2", "E5 · 14 carros"),
+                (et_d, v_d, DM_C, "Después · semana 3", f"E3 · {len(v_d)} carros · en vivo ({hora})"))):
+            fig, _ = spc.figura(et, v, col, (240, 720), yrango=[150, 1050], alto=540)
+            estilo(fig, tit, 540, sub)
+            fig.update_layout(showlegend=False, margin=dict(r=120))
+            with c:
+                mostrar(fig, "Resumen", f"Control {tit}")
+    seguro(lado_a_lado)
+
+    def medias():
+        fig = go.Figure()
+        fig.add_scatter(x=list(range(1, len(v_a) + 1)), y=v_a, mode="lines+markers", name="Antes (E5)",
+                        line=dict(color=AM_C, width=2))
+        fig.add_scatter(x=list(range(1, len(v_d) + 1)), y=v_d, mode="lines+markers", name="Después (E3)",
+                        line=dict(color=DM_C, width=2))
+        for y, t, c in ((720, "LES 720", MAL), (240, "LEI 240", MAL)):
+            fig.add_hline(y=y, line=dict(color=c, dash="dot"), annotation_text=t, annotation_font_color=c)
+        fig.update_xaxes(title="Carro (orden de producción)"); fig.update_yaxes(title="Tiempo de ciclo (s)")
+        mostrar(estilo(fig, "Las dos semanas en la misma escala", 380, "Misma escala y límites de especificación"),
+                "Resumen", "Control superpuesto")
+    seguro(medias)
+    nota("Cartas I-MR calculadas en Python (d2 = 1.128, D4 = 3.267). Tiempo de ciclo = estación cuello de botella de cada "
+         "semana: E5 en la semana 2 y E3 en la semana 3. En rojo, puntos fuera de ±3σ o rachas de 9 del mismo lado.")
+
+
+def comparar_wip():
+    am = sum(v for _, v in D.WIP_AM); dm = sum(v for _, v in D.WIP_DM)
+    di = D.DIAS_INV
+    cgrid(cmp("Piezas en proceso (WIP en línea)", am, dm, "pz", f"−{100 * (1 - dm / am):.1f} %", True),
+          cmp("Días de inventario en línea", di["En línea (entre estaciones)"][0], di["En línea (entre estaciones)"][1],
+              "días", "Supermercados kanban + FIFO", True),
+          cmp("Materia prima en almacén", di["Almacén de materia prima"][0], di["Almacén de materia prima"][1], "días",
+              "1 entrega de kits por día", True),
+          cmp("Producto terminado en almacén", "1 carrito", "14 carritos", "", "2.8 días: la mayor parte del lead time", False))
+
+    def barras_wip():
+        fig = make_subplots(rows=1, cols=2, subplot_titles=(f"Antes · {am} piezas", f"Después · {dm} piezas"),
+                            shared_yaxes=True, column_widths=[.6, .4])
+        fig.add_bar(x=[x[0] for x in D.WIP_AM], y=[x[1] for x in D.WIP_AM], marker_color=AM_C,
+                    text=[x[1] for x in D.WIP_AM], textposition="outside", showlegend=False, row=1, col=1)
+        fig.add_bar(x=[x[0].split(" (")[0] for x in D.WIP_DM], y=[x[1] for x in D.WIP_DM], marker_color=DM_C,
+                    text=[x[1] for x in D.WIP_DM], textposition="outside", showlegend=False, row=1, col=2,
+                    hovertext=[x[0] for x in D.WIP_DM], hoverinfo="text+y")
+        fig.update_yaxes(title="Piezas", range=[0, 160], row=1, col=1)
+        mostrar(estilo(fig, "Piezas en proceso entre estaciones", 420, "Triángulos de inventario del VSM"),
+                "Resumen", "WIP piezas")
+
+    def dias():
+        fig = go.Figure()
+        cols = [GRIS, NARANJA_MARCA, VINO]
+        for (k, (a, d_)), c in zip(di.items(), cols):
+            fig.add_bar(x=["Antes", "Después"], y=[a, d_], name=k, marker_color=c,
+                        text=[f"{a:g}" if a else "", f"{d_:g}" if d_ else ""], textposition="inside")
+        fig.update_layout(barmode="stack", bargap=.45)
+        fig.update_yaxes(title="Días de inventario")
+        mostrar(estilo(fig, "Dónde se acumulan los días", 420, "Antes: 8.4 días · Después: 3.2 días"), "Resumen", "WIP días")
+    c1, c2 = st.columns([1.4, 1])
+    with c1:
+        seguro(barras_wip)
+    with c2:
+        seguro(dias)
+
+    def vivo():
+        BYTES, HORA, _, err = datos.obtener_bytes()
+        if err:
+            return
+        _, R, _ = datos.procesar(BYTES, pr.TAKT_S, pr.DIST_TRANSPORTE_CM, pr.JORNADA_PLAN_S, ())
+        w = R["wip_dia"]
+        fig = go.Figure(go.Bar(x=[f"Día {d_}" for d_ in w.index], y=w.values, marker_color=DM_C, text=w.values,
+                               textposition="outside"))
+        fig.update_yaxes(title="Piezas", range=[0, max(w.max(), 1) * 1.4])
+        mostrar(estilo(fig, "WIP al cierre de cada jornada · semana 3 (en vivo)", 320,
+                       f"Observaciones «WIP:» del Google Sheet · {HORA}"), "Resumen", "WIP vivo")
+    seguro(vivo)
+    nota("El WIP en línea casi desaparece (de 184 a 4 piezas). De los 3.63 días de lead time de la semana 3, 2.8 son los "
+         "14 carritos que esperan en el almacén de producto terminado, no inventario dentro de la línea.")
+
+
+def impacto_economico():
+    """Traduce los indicadores AM vs DM a pesos (MXN). Fuente: 6.4 Costos AM vs DM."""
+    a, d = CA, CD
+    precio = d["precio"]                       # mismo precio de mercado para ambas semanas
+    res_a = a["conformes"] * precio - a["total"]
+    res_d = d["conformes"] * precio - d["total"]
+    nc_a = 100 * a["scrap"] / (a["scrap"] + a["conformes"]) * a["unitario"]
+    nc_d = 100 * d["scrap"] / (d["scrap"] + d["conformes"]) * d["unitario"]
+    m = lambda v: f"${v:,.0f}" if v >= 0 else f"−${abs(v):,.0f}"
+
+    kgrid(kpi("Resultado semanal", m(res_d), "", f"Antes: {m(res_a)} (pérdida)", ("ok", f"+{m(res_d - res_a)}"), BIEN),
+          kpi("Ahorro en scrap", m(a["costo_scrap"] - d["costo_scrap"]), "/ semana",
+              f"{m(a['costo_scrap'])} → {m(d['costo_scrap'])}", ("ok", "−58.5 %"), AQUA),
+          kpi("Ahorro por carrito conforme", m(a["absorbido"] - d["absorbido"]), "",
+              f"{m(a['absorbido'])} → {m(d['absorbido'])}", ("ok", "−95.8 %"), MARINO),
+          kpi("Pedido de 25 carritos OK", m(25 * a["absorbido"] - d["total"]), "ahorro",
+              f"{m(25 * a['absorbido'])} → {m(d['total'])}", ("ok", "26.9 → 1.8 semanas"), NARANJA_MARCA))
+
+    def cascada():
+        fig = go.Figure(go.Waterfall(
+            x=["Antes<br>(semana 2)", "+24 carritos<br>conformes", "Mayor costo<br>semanal", "Después<br>(semana 3)"],
+            measure=["absolute", "relative", "relative", "total"],
+            y=[res_a, (d["conformes"] - a["conformes"]) * precio, -(d["total"] - a["total"]), 0],
+            text=[m(res_a), "+" + m((d["conformes"] - a["conformes"]) * precio), m(-(d["total"] - a["total"])), m(res_d)],
+            textposition="outside", cliponaxis=False, connector=dict(line=dict(color="#c8ced8", width=1)),
+            increasing=dict(marker=dict(color=BIEN)), decreasing=dict(marker=dict(color=MAL)),
+            totals=dict(marker=dict(color=DM_C))))
+        fig.add_hline(y=0, line=dict(color=TINTA2, width=1))
+        fig.update_yaxes(title="MXN por semana", range=[res_a * 1.3, max(res_d, res_a + (d["conformes"] - a["conformes"]) * precio) * 1.9])
+        fig.update_xaxes(tickangle=0)
+        mostrar(estilo(fig, "De pérdida a ganancia", 440, f"Ambas semanas al mismo precio de venta: {m(precio)} por carrito conforme"),
+                "Resumen", "Cascada económica")
+
+    def por_conforme():
+        rubros = [("Materia prima", "mp", NARANJA_MARCA), ("Mano de obra", "mo", MARINO), ("Gastos indirectos", "gif", AMBAR_MARCA)]
+        fig = go.Figure()
+        for nom, k, col in rubros:
+            v = [a[k] / a["conformes"], d[k] / d["conformes"]]
+            fig.add_bar(x=["Antes", "Después"], y=v, name=nom, marker_color=col, text=[m(x) for x in v],
+                        textposition="inside", insidetextanchor="middle")
+        fig.update_layout(barmode="stack", bargap=.45)
+        for x_, v_ in (("Antes", a["absorbido"]), ("Después", d["absorbido"])):
+            fig.add_annotation(x=x_, y=v_, text=f"<b>{m(v_)}</b>", showarrow=False, yshift=14)
+        fig.update_yaxes(title="MXN por carrito conforme", range=[0, a["absorbido"] * 1.12])
+        mostrar(estilo(fig, "Lo que cuesta cada carrito bueno", 440, f"{m(a['absorbido'])} → {m(d['absorbido'])}"),
+                "Resumen", "Costo por conforme")
+    c1, c2 = st.columns([1.3, 1])
+    with c1:
+        seguro(cascada)
+    with c2:
+        seguro(por_conforme)
+
+    seccion("Cada indicador, en pesos")
+    filas = [
+        ("Scrap", "94.44 % → 37.5 %", m(a["costo_scrap"]), m(d["costo_scrap"]), m(a["costo_scrap"] - d["costo_scrap"]) + " / semana", True),
+        ("Carritos conformes", "1 → 25", m(res_a), m(res_d), f"+{m(res_d - res_a)} / semana (resultado)", True),
+        ("Costo de no calidad", "por cada 100 carritos producidos", m(nc_a), m(nc_d), m(nc_a - nc_d) + " menos", True),
+        ("Costo unitario (todo lo producido)", "18 → 40 carritos", m(a["unitario"]), m(d["unitario"]),
+         m(a["unitario"] - d["unitario"]) + " por carrito", True),
+        ("Mano de obra por carrito conforme", "misma nómina, 25× más carritos buenos", m(a["mo"] / a["conformes"]),
+         m(d["mo"] / d["conformes"]), m(a["mo"] / a["conformes"] - d["mo"] / d["conformes"]) + " por carrito", True),
+        ("Materia prima por carrito conforme", "menos material desperdiciado", m(a["mp"] / a["conformes"]),
+         m(d["mp"] / d["conformes"]), m(a["mp"] / a["conformes"] - d["mp"] / d["conformes"]) + " por carrito", True),
+        ("Precio de venta con 30 % de utilidad", "lo que tendría que cobrarse", m(a["precio"]), m(d["precio"]),
+         "Competitivo", True),
+        ("Producto terminado en almacén", "1 → 14 carritos (2.8 días)", m(1 * a["unitario"]), m(14 * d["unitario"]),
+         "Capital inmovilizado: +" + m(14 * d["unitario"] - a["unitario"]), False),
+        ("Costo total semanal", "más carritos producidos", m(a["total"]), m(d["total"]), "+" + m(d["total"] - a["total"]) + " / semana",
+         False),
+    ]
+    html = "".join(
+        f"<tr><td><b>{e(n)}</b><br><span style='color:{TINTA2};font-size:.82rem'>{e(dt)}</span></td>"
+        f"<td class='am'>{e(x)}</td><td class='dm'>{e(y)}</td>"
+        f"<td><span class='badge {'b-ok' if ok else 'b-mal'}'>{'Ganancia' if ok else 'Costo'}</span> {e(z)}</td></tr>"
+        for n, dt, x, y, z, ok in filas)
+    st.markdown(_plano(f"""<style>.tmx {{width:100%;border-collapse:separate;border-spacing:0;background:white;
+        border:1px solid #e3e7ef;border-radius:16px;overflow:hidden;font-size:.95rem}}
+        .tmx th {{background:{MARINO};color:white;text-align:left;padding:12px;font-family:Montserrat}}
+        .tmx td {{padding:10px 12px;border-top:1px solid #eef1f5;vertical-align:middle}}
+        .tmx td.am {{color:#6b7482;font-family:Montserrat;font-weight:700}}
+        .tmx td.dm {{color:{MARINO};font-family:Montserrat;font-weight:800}}</style>
+        <table class="tmx"><tr><th>Indicador</th><th>Antes (AM)</th><th>Después (DM)</th><th>Impacto</th></tr>{html}</table>"""),
+                unsafe_allow_html=True)
+    nota(f"Cifras de «6.4 Costos AM vs DM». Para comparar ganancia o pérdida, ambas semanas se valúan al mismo precio de "
+         f"venta ({m(precio)}, el precio con 30 % de utilidad de la semana 3). Costo de no calidad = % de scrap × costo "
+         f"unitario de producción.")

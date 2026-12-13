@@ -8,10 +8,11 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from paginas import datos_fases as D
+from paginas import spc
 from ui import (AMBAR_MARCA, AQUA, BIEN, C_EST, GRIS, MAL, MARINO, NARANJA_MARCA, RAIZ, TINTA2, VINO, chips, e, estilo,
                 ficha, galeria, kgrid, kpi, mini_hero, mostrar, seccion, secciones, seguro, tabla)
 
-OPC = ["Plan de control", "Matriz de riesgos", "Auditoría interna"]
+OPC = ["Plan de control", "Gráficas de control", "Matriz de riesgos", "Auditoría interna"]
 
 
 def render():
@@ -44,6 +45,9 @@ def render():
                            "Tiempo: verificar fricción y lubricar", "Empaque: checklist"], "🔎"), unsafe_allow_html=True)
 
     elif SEC == OPC[1]:
+        graficas_control()
+
+    elif SEC == OPC[2]:
         def pesas():
             d = sorted(D.RIESGOS, key=lambda r: r[1])
             fig = go.Figure()
@@ -107,3 +111,34 @@ def render():
                           "💡"), unsafe_allow_html=True)
         with st.expander("🔎 Ver informe de auditoría (hoja de no conformidades)"):
             galeria([("k_auditoria_nc.png", "Informe de auditoría interna · ITM")], cols=1)
+
+
+def graficas_control():
+    sem = secciones("ctrl_sem", ["Semana 2 · antes de la mejora", "Semana 3 · con mejoras (en vivo)"])
+    ver_spec = st.toggle("Mostrar límites de especificación (240–720 s)", value=False, key="ctrl_spec")
+    if sem.startswith("Semana 2"):
+        et, val = spc.serie_am()
+        color, origen = "#8a93a3", "Estación 5 (cuello de botella) · 14 carros completos · 2.1 Base de Datos Semana AM"
+    else:
+        et, val, hora, err = spc.serie_dm()
+        if err or not val:
+            st.warning(f"No pude leer el Google Sheet ahora: {err}")
+            return
+        color, origen = MARINO, f"Estación 3 (cuello de botella) · {len(val)} carros · Google Sheet, actualizado {hora}"
+
+    def graf():
+        fig, r = spc.figura(et, val, color, (240, 720) if ver_spec else None)
+        estilo(fig, f"Carta I-MR del tiempo de ciclo · {sem.split(' ·')[0]}", 600, origen)
+        fig.update_layout(showlegend=False, margin=dict(r=130))
+        mostrar(fig, "Controlar", f"I-MR {sem}")
+        return r
+    r = seguro(graf) or spc.imr(val)
+    n_f, n_r = int(r["fuera"].sum()), int(r["racha"].any())
+    kgrid(kpi("Media (X̄)", f"{r['media']:.2f}", "s", f"n = {len(val)} carros", None, MARINO),
+          kpi("σ corto plazo", f"{r['s']:.2f}", "s", f"MR̄ / 1.128 = {r['mrb']:.2f} / 1.128", None, AQUA),
+          kpi("Límites de control", f"{r['lci']:.0f} – {r['lcs']:.0f}", "s", f"Ancho {r['lcs'] - r['lci']:.0f} s", None,
+              NARANJA_MARCA),
+          kpi("Puntos fuera de control", n_f, "", f"Carta I, prueba 1 (±3σ) · carta MR: {int(r['fuera_mr'].sum())}", ("ok", "Estable") if n_f == 0 else ("alerta", "Revisar"),
+              BIEN if n_f == 0 else MAL),
+          kpi("Rachas (9 del mismo lado)", n_r, "", "Prueba 2", ("ok", "Sin rachas") if n_r == 0 else ("alerta", "Tendencia"),
+              BIEN if n_r == 0 else MAL))

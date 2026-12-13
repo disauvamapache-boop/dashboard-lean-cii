@@ -15,12 +15,13 @@ import procesamiento as pr
 from ui import *  # noqa: F401,F403
 from ui import FIGURAS, TABLAS
 
-TITULO = "Mejorar · Post producción"
+TITULO = "Mejorar · Semana con mejoras"
 SUBTITULO = "Smart Motion Vehicle — Desempeño de la línea en la semana de producción con mejoras"
-OPC = ['Resumen ejecutivo', 'Tiempos y desempeño', 'Producción y productividad', 'Defectos y calidad', 'Desperdicios y eficiencia', 'Datos', 'Exportar']
+OPC = ['Resultados de la semana', 'Tiempos y desempeño', 'Producción y productividad', 'Defectos y calidad', 'Desperdicios y eficiencia', 'Datos', 'Exportar']
 
 
-def render():
+def render(SEC: str | None = None):
+    """SEC = sección a mostrar (la elige la página Mejorar)."""
     BYTES, HORA, FUENTE, error = datos.obtener_bytes()
     if error:
         st.error(f"No pude leer el Google Sheet: {error}")
@@ -47,7 +48,7 @@ def render():
                        f"Takt {TAKT:.0f} s", f"{FUENTE} · {HORA}"]
                       + ([f"Filtrado: días {', '.join(map(str, sel))}"] if sel != todos else [])),
                 unsafe_allow_html=True)
-    SEC = secciones("post", OPC)
+    SEC = SEC or OPC[0]
 
 
     # =============================================================================
@@ -60,13 +61,14 @@ def render():
         lt_med = R["lead_time"]["Lead time (s)"].mean() / 60
         wip_fin = int(R["wip_dia"].iloc[-1]) if len(R["wip_dia"]) else 0
         kgrid(
-            kpi("Carros terminados", P["Inspeccionadas (E4)"], "pz", f"Iniciados: {P['Iniciadas']}", None, MARINO),
+            kpi("Carros terminados", P["Inspeccionadas (E4)"], "pz", f"Iniciados: {P['Iniciadas']} · probados: {P['Probadas']}", None, MARINO),
             kpi("Carros conformes", P["Conformes"], "pz", f"{f1(pct_conf)} % de los probados",
                 ("ok", "Cumple") if pct_conf >= 95 else ("alerta", "Bajo la meta"), BIEN),
             kpi("Productividad", f1(R["productividad"], 2), "carros/h", f"Requerida por takt: {R['capacidad_takt']:.0f}/h",
                 ("ok", "Al ritmo") if R["productividad"] >= R["capacidad_takt"] else ("alerta", "Bajo el takt"), NARANJA_MARCA),
             kpi("Cuello de botella", cb, "", f"Ciclo medio {f1(CR.loc[cb, 'Media'])} s vs takt {TAKT:.0f} s",
-                ("alerta", f"{CR.loc[cb, '% del takt']:.0f} % del takt"), MAL),
+                (("ok" if CR.loc[cb, "% del takt"] <= 100 else "alerta"), f"{CR.loc[cb, '% del takt']:.0f} % del takt"),
+                BIEN if CR.loc[cb, "% del takt"] <= 100 else MAL),
             kpi("Lead time promedio", f1(lt_med), "min", "Del inicio del carro a su salida de E4", None, AMBAR_MARCA),
             kpi("WIP al cierre", wip_fin, "pz", f"Día {dias[-1]} (registro en observaciones)", None, VINO),
             kpi("Scrap / no conforme", R["scrap"]["piezas"], "pz", f"{f1(R['scrap']['pct'])} % · programados a retrabajo",
@@ -86,7 +88,7 @@ def render():
                 hovertemplate="%{x}<br>Ciclo medio: %{y:.1f} s<extra></extra>"))
             linea_takt(fig, TAKT)
             estilo(fig, "Ciclo promedio por estación vs takt", 440, sub="Barra de error = ±1 desviación estándar")
-            fig.update_yaxes(title="Segundos", range=[0, max(r["Media"] + r["Desv"]) * 1.2])
+            fig.update_yaxes(title="Segundos", range=[0, max(max(r["Media"] + r["Desv"]), TAKT) * 1.15])
             mostrar(fig, "Resumen", "Ciclo promedio por estación vs takt")
 
         with izq:
@@ -147,9 +149,10 @@ def render():
         if "TVA" in D["metricas"].columns:
             tva_hoja = pd.to_numeric(D["metricas"]["TVA"], errors="coerce").sum()
         kgrid(
-            kpi("Tiempo de fabricación medio", f1(lt["Tiempo de fabricación (s)"].mean() / 60, 2), "min",
-                f"{f1(lt['Tiempo de fabricación (s)'].mean())} s de trabajo por carro (E1–E4)"
-                + (f" · TVA en Métricas Lean: {f1(tva_hoja)} s" if np.isfinite(tva_hoja) and tva_hoja > 0 else ""), None, VA_C),
+            kpi("Tiempo de fabricación por carro", f1(lt["Tiempo de fabricación (s)"].mean()), "s",
+                "E3 (ensamble final) + E4 (inspección y empaque)", None, VA_C),
+            kpi("Ritmo de salida", f1(R["ritmo_salida_s"]), "s / carro",
+                f"≈ {f1(3600 / R['ritmo_salida_s'])} carros por hora de jornada", None, BIEN),
             kpi("Lead time medio", f1(lt["Lead time (s)"].mean() / 60, 2), "min",
                 f"Mín {f1(lt['Lead time (s)'].min() / 60)} · Máx {f1(lt['Lead time (s)'].max() / 60)} min", None, AMBAR_MARCA),
             kpi("Lead time mediano", f1(lt["Lead time (s)"].median() / 60, 2), "min", "Menos sensible a extremos", None, MARINO),
@@ -170,9 +173,9 @@ def render():
             fig.update_xaxes(tickangle=-60)
             mostrar(fig, "Tiempos y desempeño", "Lead time por carro")
         seguro(lead_time_carro)
-        st.markdown('<div class="nota">ℹ️ <b>Fabricación</b> = trabajo neto del carro (E1–E4); puede superar al lead time porque '
-                    'las estaciones trabajan en paralelo. <b>Lead time</b> = de la 1.ª operación a la salida de E4, solo en '
-                    'tiempo de turno.</div>', unsafe_allow_html=True)
+        st.markdown('<div class="nota">ℹ️ <b>Fabricación</b> = tiempo del carro en E3 + E4. Sale un carro cada ~ritmo de salida '
+                    'porque E4 empaca un carro mientras E3 arma el siguiente. <b>Lead time</b> = de la 1.ª operación a la '
+                    'salida de E4, solo en tiempo de turno.</div>', unsafe_allow_html=True)
         tabla(lt.assign(**{"Lead time (min)": (lt["Lead time (s)"] / 60).round(2),
                            "Fabricación (min)": (lt["Tiempo de fabricación (s)"] / 60).round(2)}).round(2),
               "Tiempos y desempeño", "Lead time por carro", alto=260)
@@ -331,7 +334,7 @@ def render():
             fig.add_hline(y=R["capacidad_takt"], line=dict(color=MAL, dash="dash", width=2),
                           annotation_text=f"Requerido por takt: {R['capacidad_takt']:.0f} carros/h", annotation_font=dict(color=MAL))
             estilo(fig, "Productividad diaria", 400, sub="Con la duración real de cada jornada")
-            fig.update_yaxes(title="Carros por hora", range=[0, R["capacidad_takt"] * 1.25])
+            fig.update_yaxes(title="Carros por hora", range=[0, max(R["capacidad_takt"], pdia["Productividad (carros/h)"].max()) * 1.25])
             mostrar(fig, "Producción y productividad", "Productividad diaria")
 
         def capacidad_estacion():

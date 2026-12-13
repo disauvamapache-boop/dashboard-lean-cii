@@ -1,4 +1,4 @@
-"""FASE 4 · MEJORAR — pre producción (mejoras diseñadas) y post producción (semana con mejoras, en vivo del Google Sheet)."""
+"""FASE 4 · MEJORAR — DOE, validación, balanceo, VSM, empaque y resultados de la semana con mejoras (en vivo)."""
 from __future__ import annotations
 
 import numpy as np
@@ -11,20 +11,19 @@ from paginas import datos_fases as D
 from ui import (AMBAR_MARCA, AQUA, BIEN, C_EST, GRIS, MAL, MARINO, NARANJA_MARCA, RAIZ, TINTA2, VINO, cgrid, chips, cmp,
                 estilo, galeria, imagen, kgrid, kpi, mini_hero, mostrar, nota, seccion, secciones, seguro)
 
-OPC_MEJORAR = ["Pre producción", "Post producción (semana con mejoras · en vivo)"]
-OPC_PRE = ["Diseño de experimentos", "Validación (DCA)", "Balanceo de línea", "VSM y layout", "Empaque"]
+OPC_DISENO = ["Diseño de experimentos", "Validación (DCA)", "Balanceo de línea", "VSM y layout", "Empaque"]
+OPC = OPC_DISENO + list(pag_post.OPC)  # orden lógico: diseñar → validar → implementar → resultados de la semana
 
 
 def render():
     mini_hero("Fase 4 · Mejorar", "Lo que cambiamos y lo que logramos",
-              "Pre producción: mejoras diseñadas. Post producción: la semana con mejoras, en vivo desde Google Sheets.")
-    SEC = secciones("mejorar", OPC_MEJORAR)
-    if SEC == OPC_MEJORAR[1]:
-        pag_post.render()
+              "Del diseño de experimentos a la semana con mejoras, en vivo desde Google Sheets.")
+    sub = secciones("mejorar", OPC)
+    if sub in pag_post.OPC:
+        pag_post.render(sub)
         return
-    sub = secciones("pre", OPC_PRE)
 
-    if sub == OPC_PRE[0]:
+    if sub == OPC_DISENO[0]:
         kgrid(kpi("Diseño", "2⁵⁻¹", "", "16 corridas · resolución V", None, MARINO),
               kpi("Factores", 5, "X vitales", "Grosor, cinta, longitud, holgura, popote", None, NARANJA_MARCA),
               kpi("Respuestas", 3, "Y", "Transformación de Johnson (normalidad)", ("ok", "Supuestos OK"), AQUA),
@@ -48,7 +47,7 @@ def render():
         galeria([(f"p_doe_anova_{y}.png", f"ANOVA · {resp}"), (f"p_doe_resid_{y}.png", "Residuos (Johnson)"),
                  (f"p_doe_johnson_{y}.png", "Transformación de Johnson"), ("p_optimizador.png", "Optimizador de respuestas")])
 
-    elif sub == OPC_PRE[1]:
+    elif sub == OPC_DISENO[1]:
         def medias(datos, titulo, sub_, color):
             fig = go.Figure()
             for niv, n, m, s in datos:
@@ -71,8 +70,8 @@ def render():
                  ("p_dca_pista_tukey.png", "Tukey · pista"), ("p_dca_hilo_tukey.png", "Tukey · tipo de hilo"),
                  ("p_dca_pista_resid.png", "Residuos · pista"), ("p_dca_hilo_valores.png", "Valores individuales · hilo")])
 
-    elif sub == OPC_PRE[2]:
-        cual = secciones("bal", ["Implementado (semana 3 · takt 360 s)", "Propuesto (3 estaciones · C = 452 s)"])
+    elif sub == OPC_DISENO[2]:
+        cual = secciones("bal", ["Implementado (semana 3)", "Propuesto (3 estaciones · C = 452 s)"])
         datos, lim = (D.BALANCEO_SEM3, 360) if cual.startswith("Impl") else (D.BALANCEO_PROP, 452)
 
         def apilado():
@@ -87,10 +86,13 @@ def render():
             tot = pd.DataFrame(datos, columns=["e", "est", "t"]).groupby("est")["t"].sum()
             for est, v in tot.items():
                 fig.add_annotation(x=est, y=v, text=f"<b>{v:.0f} s</b>", showarrow=False, yshift=12)
-            fig.add_hline(y=lim, line=dict(color=MAL, dash="dash", width=2), annotation_text=f"<b>{lim} s</b>",
+            fig.add_hline(y=lim, line=dict(color=NARANJA_MARCA, dash="dot", width=2),
+                          annotation_text=f"<b>Ciclo objetivo del balanceo {lim} s</b>", annotation_font_color=NARANJA_MARCA,
+                          annotation_position="top right", annotation_yshift=18)
+            fig.add_hline(y=720, line=dict(color=MAL, dash="dash", width=2), annotation_text="<b>Takt 720 s</b>",
                           annotation_font_color=MAL)
             fig.update_layout(barmode="stack", bargap=0.45)
-            fig.update_yaxes(title="Segundos", range=[0, max(tot.max(), lim) * 1.18])
+            fig.update_yaxes(title="Segundos", range=[0, 800])
             mostrar(estilo(fig, "Carga por estación", 440, "Cada bloque es un elemento de trabajo (pasa el cursor)"),
                     "Mejorar", "Balanceo")
         a, b = st.columns([1.5, 1])
@@ -102,18 +104,19 @@ def render():
                   cmp("Área de producción", f"{D.LAYOUT['am']}", f"{D.LAYOUT['dm']}", "m²",
                       f"−{100 * (1 - D.LAYOUT['dm'] / D.LAYOUT['am']):.1f} %", True))
 
-    elif sub == OPC_PRE[3]:
+    elif sub == OPC_DISENO[3]:
         v = D.VSM_DM
         kgrid(kpi("Takt time", "720", "s", "Jornada 1 h · 5 carritos/día", None, MARINO),
               kpi("Cuello de botella", "E3", "", "481.69 s = 67 % del takt", ("ok", "Cumple takt"), BIEN),
               kpi("Lead time (1 carrito)", f"{v['lead_dias']}", "días", f"TVA {v['tva']:,.2f} s", None, NARANJA_MARCA),
-              kpi("25 carritos OK", f"{v['lt25_sem']}", "semanas", "Antes: 26.9 semanas", ("ok", "−91 %"), BIEN),
+              kpi("25 carritos OK", f"{v['lt25_sem']}", "semanas", f"{v['lt25_dias']} días · antes: 26.9 semanas", ("ok", "−93 %"), BIEN),
               kpi("Sistema", "Pull", "", "Supermercados kanban + carril FIFO", None, AQUA))
-        vista = secciones("vsm_dm", ["Actual (con mejoras)", "Futuro propuesto", "Layout antes vs después"])
+        vista = secciones("vsm_dm", ["Actual (con mejoras)", "Actual visual", "Futuro propuesto", "Layout antes vs después"])
         if vista.startswith("Layout"):
             galeria([("c_layout_am.png", "Antes · 4.5291 m²"), ("c_layout_dm.png", "Después · 3.1788 m²")])
         else:
-            imagen(RAIZ / "assets" / {"Actual (con mejoras)": "v_vsm_dm.png", "Futuro propuesto": "v_vsm_futuro.png"}[vista], vista)
+            imagen(RAIZ / "assets" / {"Actual (con mejoras)": "v_vsm_dm.png", "Actual visual": "v_vsm_dm_visual.png",
+                                      "Futuro propuesto": "v_vsm_futuro.png"}[vista], vista)
 
     else:
         def dona():

@@ -336,7 +336,7 @@ def render():
         V = D["vsm"]
         est = pd.DataFrame(V["estaciones"])
         cb = est.loc[est["tc"].idxmax()]
-        kgrid(kpi("Lead time", "9.73", "días", "VSM actualizado · el Charter registra 9.16 días", None, AMBAR),
+        kgrid(kpi("Lead time", "9.73", "días", "VSM antes de la mejora", None, AMBAR),
               kpi("Tiempo de valor agregado", f"{V['tva_s']:,.2f}", "s", "TVA del VSM", None, MARINO),
               kpi("Takt time", f"{V['takt_s']}", "s", "Jornada 45 min · 2,700 s disponibles", None, AQUA),
               kpi("Cuello de botella", cb["estacion"], "", f"TC {cb['tc']:.2f} s · {100 * cb['tc'] / V['takt_s']:.0f} % del takt",

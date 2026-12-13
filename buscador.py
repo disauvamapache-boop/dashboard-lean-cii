@@ -23,8 +23,8 @@ def _e(pag, titulo, desc, kw, claves=None):
     return {"pag": pag, "titulo": titulo, "desc": desc, "kw": kw, "claves": claves or {}}
 
 
-M_PRE = {"sec_mejorar": fz.OPC_MEJORAR[0]}
-M_POST = {"sec_mejorar": fz.OPC_MEJORAR[1]}
+M_PRE = {}
+M_POST = {}
 
 INDICE = [
     # INICIO
@@ -66,37 +66,39 @@ INDICE = [
         "pca componentes principales scree cargas biplot", "pareto retrabajo desperdicios scrap materia prima",
         "amef fmea npr riesgo proceso diseño producto aiag vda", "diseño optimo optimizador deseabilidad minitab"])],
     # MEJORAR · PRE
-    *[_e("mejorar", f"Pre producción · {o}", "Fase Mejorar · mejoras diseñadas antes de producir", k,
-         {**M_PRE, "sec_pre": o}) for o, k in zip(fz.OPC_PRE, [
+    *[_e("mejorar", o, "Fase Mejorar · mejoras diseñadas antes de producir", k,
+         {"sec_mejorar": o}) for o, k in zip(fz.OPC_DISENO, [
             "doe diseño de experimentos factorial fraccionado 2^5-1 anova efectos johnson optimizador minitab",
-            "dca validacion tipo de hilo papel pista tukey", "balanceo rebalanceo linea estaciones takt 360 452 eficiencia",
+            "dca validacion tipo de hilo papel pista tukey", "balanceo rebalanceo linea estaciones takt 720 452 eficiencia",
             "vsm actual futuro layout kanban supermercado pull fifo lead time area", "empaque carton plastico sustentable"])],
     # MEJORAR · POST
-    _e("mejorar", "Post producción · Resumen ejecutivo", "KPIs y hallazgos automáticos de la semana con mejoras",
-       "post produccion resumen kpi hallazgos semana mejoras en vivo google sheet", {**M_POST, "sec_post": post.OPC[0]}),
-    _e("mejorar", "Post producción · Tiempos y desempeño", "Tiempo de ciclo por estación, lead time, esperas, paros",
-       "tiempo de ciclo takt 360 lead time fabricacion espera abastecimiento inspeccion empaque paros jornada cuello de botella e3",
-       {**M_POST, "sec_post": post.OPC[1]}),
-    _e("mejorar", "Post producción · Producción y productividad", "Iniciadas, terminadas, conformes, piezas/hora, WIP",
+    _e("mejorar", "Resultados de la semana con mejoras", "KPIs y hallazgos automáticos de la semana con mejoras",
+       "post produccion resumen kpi hallazgos semana mejoras en vivo google sheet", {"sec_mejorar": post.OPC[0]}),
+    _e("mejorar", "Semana con mejoras · Tiempos y desempeño", "Tiempo de ciclo por estación, lead time, esperas, paros",
+       "tiempo de ciclo takt 720 lead time fabricacion espera abastecimiento inspeccion empaque paros jornada cuello de botella e3",
+       {"sec_mejorar": post.OPC[1]}),
+    _e("mejorar", "Semana con mejoras · Producción y productividad", "Iniciadas, terminadas, conformes, piezas/hora, WIP",
        "produccion productividad piezas hora iniciadas terminadas conformes wip inventario en proceso capacidad",
-       {**M_POST, "sec_post": post.OPC[2]}),
-    _e("mejorar", "Post producción · Defectos y calidad", "Pareto de defectos, scrap, retrabajos, pruebas en rampa",
+       {"sec_mejorar": post.OPC[2]}),
+    _e("mejorar", "Semana con mejoras · Defectos y calidad", "Pareto de defectos, scrap, retrabajos, pruebas en rampa",
        "defectos scrap retrabajo pareto calidad distancia desviacion pruebas rampa no conforme tornillo tuerca",
-       {**M_POST, "sec_post": post.OPC[3]}),
-    _e("mejorar", "Post producción · Desperdicios y eficiencia", "Transportes, movimientos, VA / NVA, mudas",
-       "desperdicios mudas transporte movimientos va nva valor agregado eficiencia", {**M_POST, "sec_post": post.OPC[4]}),
-    _e("mejorar", "Post producción · Datos", "Tablas y calidad de los datos", "datos tablas bitacora calidad de datos csv",
-       {**M_POST, "sec_post": post.OPC[5]}),
-    _e("mejorar", "Post producción · Exportar", "Reporte HTML de respaldo", "exportar reporte html descargar respaldo",
-       {**M_POST, "sec_post": post.OPC[6]}),
+       {"sec_mejorar": post.OPC[3]}),
+    _e("mejorar", "Semana con mejoras · Desperdicios y eficiencia", "Transportes, movimientos, VA / NVA, mudas",
+       "desperdicios mudas transporte movimientos va nva valor agregado eficiencia", {"sec_mejorar": post.OPC[4]}),
+    _e("mejorar", "Semana con mejoras · Datos", "Tablas y calidad de los datos", "datos tablas bitacora calidad de datos csv",
+       {"sec_mejorar": post.OPC[5]}),
+    _e("mejorar", "Semana con mejoras · Exportar", "Reporte HTML de respaldo", "exportar reporte html descargar respaldo",
+       {"sec_mejorar": post.OPC[6]}),
     # CONTROLAR
     *[_e("controlar", o, "Fase Controlar", k, {"sec_controlar": o}) for o, k in zip(fc.OPC, [
-        "plan de control cartas x-r p np reaccion", "matriz de riesgos npr acciones",
+        "plan de control cartas x-r p np reaccion",
+        "graficas de control carta i-mr individuales rango movil tiempo de ciclo semana 2 semana 3 spc python estabilidad",
+        "matriz de riesgos npr acciones",
         "auditoria iso 9001 19011 no conformidades hallazgos madurez"])],
     # RESUMEN
     *[_e("resumen", f"Resumen DMAIC · {o}", "Antes (AM) vs después (DM)", k, {"sec_resumen": o})
       for o, k in zip(rs.OPC, ["antes am semana 2 linea base", "despues dm semana 3 resultados en vivo",
-                               "comparativo am dm costos fallas capacidad vsm layout lead time",
+                               "comparativo am dm costos fallas capacidad vsm layout lead time wip inventario graficas de control i-mr",
                                "tabla ctq antes despues meta cumple"])],
 ]
 
