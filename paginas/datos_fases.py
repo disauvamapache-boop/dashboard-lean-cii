@@ -73,7 +73,7 @@ BALANCEO_SEM3 = [  # 4.4 Balanceo (takt 360 s): elemento, estación, tiempo
     ("Parte 4", "E1", 40.34), ("Parte 7", "E1", 272.45), ("Parte 5", "E1", 25.49), ("Parte 6", "E2", 137.88),
     ("Parte 1", "E2", 43.13), ("Parte 2", "E2", 43.13), ("Ensamble 2", "E2", 62.57), ("Ensamble A", "E2", 54.12),
     ("Parte 3", "E3", 143.19), ("Ensamble 1", "E3", 97.58), ("Ensamble B", "E3", 39.44), ("Ensamble C", "E3", 49.94),
-    ("Hilo", "E3", 13.4)]
+    ("Hilo", "E3", 13.4), ("Inspección y empaque", "E4", 77.03)]  # E4: TC del VSM actual (semana 3)
 BALANCEO_PROP = [  # 4.9 Nuevo balanceo (C = 452 s)
     ("Parte 7", "E1", 252.25), ("Parte 3", "E1", 161.1), ("Parte 1", "E1", 38.03), ("Parte 6", "E2", 168.14),
     ("Ensamble A", "E2", 75.05), ("Parte 4", "E2", 62.12), ("Parte 5", "E2", 61.31), ("Ensamble 2", "E2", 79.44),
