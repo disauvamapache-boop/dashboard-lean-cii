@@ -344,8 +344,10 @@ def calcular(d: dict, takt=TAKT_S, dist_cm=DIST_TRANSPORTE_CM, jornada_plan=JORN
     dia_fin = (ops[(ops["Estación"] == "E3") & ops["Ciclo"].notna()].groupby("Ciclo")["Día"].max())
     ct4 = pd.DataFrame()
     if not e4.empty:
-        ct4 = (e4.groupby(["Carro", "Código", "Día"])
+        # Se agrupa solo por carro: si un renglón trae otro «Día» por error, el carro no se parte en dos.
+        ct4 = (e4.groupby(["Carro", "Código"])
                .apply(lambda g: pd.Series({
+                   "Día": int(g["Día"].max()),
                    "Tiempo de ciclo (s)": g["Tiempo (s)"].sum(skipna=True),
                    "Inspección (s)": g.loc[g["Categoría"] == "Inspección", "Tiempo (s)"].sum(),
                    "Transporte (s)": g.loc[g["Categoría"] == "Transporte", "Tiempo (s)"].sum(),
@@ -682,6 +684,11 @@ def revisar(d: dict, R: dict) -> list[str]:
         inc = ct4[(ct4["Núm. transportes"] < 2) | (ct4["Inspección (s)"] < 30)]["Código"].tolist()
         if inc:
             notas.append(f"Estación 4: <b>{', '.join(inc)}</b> tiene(n) el registro incompleto (faltan operaciones).")
+        dias = e4.groupby("Código")["Día"].nunique()
+        for cod in dias[dias > 1].index:
+            dd = sorted(e4.loc[e4["Código"] == cod, "Día"].unique())
+            notas.append(f"En «Estacion 4», el carro <b>{cod}</b> tiene renglones con distinto «Día» ({', '.join(map(str, dd))}). "
+                         f"Se tomó como un solo carro; revisa la columna «Día» de esos renglones.")
         pr_ = d.get("pruebas", pd.DataFrame())
         if len(pr_):
             extra = sorted(set(e4["Código"]) - set(pr_["Código"]))
