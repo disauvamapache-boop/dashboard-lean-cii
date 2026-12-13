@@ -85,8 +85,6 @@ INDICE = [
        {"sec_mejorar": post.OPC[3]}),
     _e("mejorar", "Semana con mejoras · Desperdicios y eficiencia", "Transportes, movimientos, VA / NVA, mudas",
        "desperdicios mudas transporte movimientos va nva valor agregado eficiencia", {"sec_mejorar": post.OPC[4]}),
-    _e("mejorar", "Semana con mejoras · Datos", "Tablas y calidad de los datos", "datos tablas bitacora calidad de datos csv",
-       {"sec_mejorar": post.OPC[5]}),
     _e("mejorar", "Semana con mejoras · Exportar", "Reporte HTML de respaldo", "exportar reporte html descargar respaldo",
        {"sec_mejorar": post.OPC[6]}),
     # CONTROLAR
