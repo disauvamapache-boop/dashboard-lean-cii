@@ -4,7 +4,7 @@
   "problema": "El proceso de ensamble del Smart Motion Vehicle presenta una capacidad insuficiente para cumplir con especificaciones establecidas",
   "evidencia": [
    "Scrap= 94.44% equivalente a 17 de 18 carros",
-   "Capacidad a Largo plazo: Pp 0.19 y Ppk -0.13 (clase 4, < 0.67)"
+   "Capacidad a largo plazo: Pp 1.03 y Ppk 0.04 (Cp 0.92 · Cpk 0.04)"
   ],
   "enfoque": [
    "Optimización de tiempo",
@@ -12,8 +12,8 @@
    "Mejora de proceso"
   ],
   "ys": [
-   "Y1: Tiempo de ciclo del proceso ( LIE: 296.66 s,LSE = 540 s , Takt Time=540 s)",
-   "Y2: Nivel de defectos del proceso (PPM de ciclos >  540s) — línea base: 708997.50 PPM"
+   "Y1: Tiempo de ciclo del proceso (LIE = 240 s, LSE = 720 s, Takt Time = 540 s)",
+   "Y2: Nivel de defectos del proceso (PPM de ciclos > 720 s) — línea base: 448,453.41 PPM"
   ],
   "xs": [
    "X1: Tiempo de abastecimiento / reabastecimiento de material (nominal 900 s; +217.24 s por ciclo afectado)",
@@ -27,13 +27,13 @@
   "ctq_producto": "Variables de producto (CTQ): distancia recorrida 200 ± 5 cm, desviación lateral ± 5 cm, scrap ≤ 5 %",
   "metas": [
    "Cp y Cpk ≥ 1.33 (LSE = 720 s)",
-   "Reducir de 708997.50   PPM a 3.4 PPM (Z = 6σ)",
+   "Reducir de 448,453.41 PPM a 3.4 PPM (Z = 6σ)",
    "Distancia 200 ± 5 cm; desviación lateral ± 5 cm",
    "Scrap ≤ 5 %; productividad ≥ 5 pzas/hora"
   ],
   "alcance": "Inicio: Kitting / abastecimiento de material · Fin: carrito probado y empacado (Est. 6)",
   "dentro_fuera": "Dentro: diseño de proceso y línea (Kitting + 6 estaciones), análisis estadístico y control de calidad,  logística/empaque, documentación (SOP/BOM), balanceo de línea y abastecimiento Kanban.\nFuera: fabricación de materia prima por proveedores, uso por el cliente final, automatización/motorización y expansión a otras líneas de producto.",
-  "beneficios": "Beneficios: cumplir el Takt Time de 540 s y la productividad ≥ 5 pzas/hora; recuperar en promedio 217.24 s en cada ciclo con reabastecimiento; eliminar los cuellos de botella de las Est. 3, 5 y 6 aprovechando la holgura de las Est. 1, 2 y 4 (p. ej., Est. 4: 233 s vs. 540 s); reducir esperas, WIP, retrabajo y scrap (≤ 5 %); reducir el Lead Time actual de 2,705.88 s; mayor satisfacción del cliente.\nCostos actuales: $43,166.40  MXN/semana · $1,726.66  MXN/unidad.  Costos de la mejora: bajos — contenedores y tarjetas Kanban, hojas de trabajo estandarizado, capacitación y horas-hombre del equipo; no requiere inversión en maquinaria.",
+  "beneficios": "Beneficios: cumplir el Takt Time de 540 s y la productividad ≥ 5 pzas/hora; recuperar en promedio 217.24 s en cada ciclo con reabastecimiento; eliminar los cuellos de botella de las Est. 3, 5 y 6 aprovechando la holgura de las Est. 1, 2 y 4 (p. ej., Est. 4: 233 s vs. 540 s); reducir esperas, WIP, retrabajo y scrap (≤ 5 %); reducir el Lead Time actual de 9.73 días; mayor satisfacción del cliente.\nCostos actuales: $34,902.11 MXN/semana · $1,939.01 MXN/unidad.  Costos de la mejora: bajos — contenedores y tarjetas Kanban, hojas de trabajo estandarizado, capacitación y horas-hombre del equipo; no requiere inversión en maquinaria.",
   "hitos": [
    [
     "Definir:",
@@ -162,7 +162,7 @@
      ],
      [
       "Lead Time total (VSM)",
-      "9.16 días"
+      "9.73 días"
      ],
      [
       "TVA",
@@ -173,12 +173,12 @@
       "Estación 5 (691.86 s)"
      ],
      [
-      "Capacidad por estación (LSE = 540 s)",
-      "Largo plazo: Pp 0.19 y Ppk -0.13 (clase 4, < 0.67);"
+      "Capacidad del proceso (LSE = 720 s)",
+      "Largo plazo: Pp 1.03 y Ppk 0.04 · corto plazo: Cp 0.92 y Cpk 0.04"
      ],
      [
       "Defectos del proceso completo",
-      "708997.50 PPM largo plazo"
+      "448,453.41 PPM largo plazo"
      ],
      [
       "Paros por reabastecimiento",
@@ -190,7 +190,7 @@
      ],
      [
       "Costo total semanal / unitario",
-      "$43,166.40  MXN/semana · $1,726.66  MXN/unidad."
+      "$34,902.11 MXN/semana · $1,939.01 MXN/unidad."
      ]
     ],
     "texto": ""
@@ -3136,7 +3136,7 @@
    "Tiempo disponible diario": "2,700 s",
    "Takt time": "540 s"
   },
-  "lead_time_dias": 9.16,
+  "lead_time_dias": 9.73,
   "tva_s": 3060.94,
   "takt_s": 540,
   "cliente": "5 carritos/día · 0.2 carritos buenos/día",

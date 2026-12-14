@@ -103,10 +103,10 @@ def render():
 
         seccion("El problema en cifras")
         kgrid(kpi("Scrap", "94.44", "%", "17 de 18 carros (E6)", ("alerta", "Meta ≤ 5 %"), MAL),
-              kpi("Capacidad", "−0.13", "Ppk", "Pp 0.19 · clase 4", ("alerta", "Meta ≥ 1.33"), VINO),
-              kpi("Defectos", "708,998", "PPM", "Ciclos fuera de especificación", ("alerta", "Meta 3.4 PPM"), NARANJA),
+              kpi("Capacidad", "0.04", "Ppk", "Pp 1.03 · LSE 720 s", ("alerta", "Meta ≥ 1.33"), VINO),
+              kpi("Defectos", "448,453", "PPM", "Ciclos > 720 s", ("alerta", "Meta 3.4 PPM"), NARANJA),
               kpi("Cuello de botella", "E5", "", "691.86 s vs takt 540 s", ("alerta", "128 % del takt"), AMBAR),
-              kpi("Costo unitario", "$1,726.66", "MXN", "$43,166.40 MXN por semana", None, MARINO))
+              kpi("Costo unitario", "$1,939.01", "MXN", "$34,902.11 MXN por semana", None, MARINO))
 
         a, b = st.columns([1, 1])
         with a:
